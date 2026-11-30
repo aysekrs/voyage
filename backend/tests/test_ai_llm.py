@@ -178,3 +178,14 @@ def test_400de_reasoning_effort_da_cikarilir(sahte_httpx, monkeypatch):
     veri, _ = llm_cagir(["x"], BUGUN)
     assert veri == {"people_count": 2}
     assert "reasoning_effort" not in sahte_httpx.cagrilar[1]["json"]
+
+
+def test_404_alan_model_atlanir_siradaki_denenir(sahte_httpx, monkeypatch):
+    """Kapatılmış eski model (404) yüzünden yedek model boşa gitmesin."""
+    monkeypatch.setenv("LLM_MODEL", "eski-model,yeni-model")
+    sahte_httpx.cevaplar.append(SahteCevap(404, {"error": "model kapatildi"}))
+    sahte_httpx.cevaplar.append(SahteCevap(200, llm_cevabi('{"people_count": 2}')))
+    veri, hata = llm_cagir(["2 kişi"], BUGUN)
+    assert hata is None and veri == {"people_count": 2}
+    assert [c["json"]["model"] for c in sahte_httpx.cagrilar] == ["eski-model", "yeni-model"]
+

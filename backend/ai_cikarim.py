@@ -361,8 +361,10 @@ def llm_cagir(kullanici_mesajlari: list[str], bugun: date,
                 cevap = None
                 hatalar.append(f"{model}: {zaman_asimi:.0f} saniyede cevap vermedi")
                 break  # zaman aşımında aynı modeli bekletme, sıradakine geç
-            except Exception as hata:  # ağ hatası
-                return None, f"LLM çağrısı başarısız: {type(hata).__name__}: {hata}"
+            except Exception as hata:  # ağ hatası (ör. sunucu bağlantıyı kesti)
+                cevap = None
+                hatalar.append(f"{model}: bağlantı hatası ({type(hata).__name__})")
+                break  # sıradaki modeli dene
             if cevap.status_code in GECICI_HATALAR and deneme == 0:
                 time.sleep(1)
                 continue
@@ -373,8 +375,12 @@ def llm_cagir(kullanici_mesajlari: list[str], bugun: date,
         if cevap.status_code in GECICI_HATALAR:
             hatalar.append(f"{model}: HTTP {cevap.status_code} (yoğun/sınır)")
             continue
+        if cevap.status_code == 404:
+            # Bu model yok ya da kapatılmış (ör. eski model): sıradaki modeli dene
+            hatalar.append(f"{model}: HTTP 404 (model bulunamadı/kapatılmış)")
+            continue
         if cevap.status_code >= 400:
-            # Anahtar ya da model adı yanlış: diğer modeller de büyük ihtimalle aynı hatayı verir
+            # Anahtar yanlış (401/403) gibi: diğer modeller de aynı hatayı verir
             return None, f"LLM HTTP {cevap.status_code} ({model}): {cevap.text[:300]}"
         try:
             icerik = cevap.json()["choices"][0]["message"]["content"] or ""

@@ -9,7 +9,9 @@ Kullanım (backend klasöründe, sanal ortam açıkken):
     python ai_test.py --sadece-kural     (LLM'e hiç gitmeden)
 
 Not: Ücretsiz LLM anahtarlarında dakikada istek sınırı vardır; betik her
-cümleden sonra biraz bekler.
+cümleden sonra biraz bekler. LLM bir cümlede hiç cevap vermezse (yoğunluk,
+sınır) 30 saniye bekleyip o cümleyi bir kez daha dener. Sonuçta "cevap
+gelmedi" ile "yanlış anladı" ayrı sayılır.
 """
 import csv
 import json
@@ -26,7 +28,8 @@ from ai_test_cumleleri import MEVCUT_SAAT, ROTA_TESTLERI, SEHIR, YERLER, etkin_s
 from rota_filtre import filtre_ozeti  # noqa: E402
 from rota_istek import kural_tabanli_cevir, llm_ile_cevir  # noqa: E402
 
-BEKLEME_SN = 4
+BEKLEME_SN = 8
+TEKRAR_BEKLEME_SN = 30
 
 
 def ozet(sonuc):
@@ -56,7 +59,7 @@ def main():
         print("UYARI: .env'de LLM ayarı yok; sadece kural tabanlı sonuçlar yazılacak.\n")
 
     satirlar = []
-    sayac = {"llm": 0, "kural": 0}
+    sayac = {"llm": 0, "kural": 0, "cevapsiz": 0}
     for no, (cumle, beklenen) in enumerate(ROTA_TESTLERI, 1):
         kural = kural_tabanli_cevir(cumle, [ad for ad, _ in YERLER])
         kural_gecti, kural_sorun = karsilastir(kural, beklenen)
@@ -67,6 +70,11 @@ def main():
         if llm_var:
             llm = llm_ile_cevir(cumle, SEHIR, YERLER, None, MEVCUT_SAAT)
             if llm is None:
+                print(f"    (LLM cevap vermedi, {TEKRAR_BEKLEME_SN} sn bekleyip tekrar deniyorum...)")
+                time.sleep(TEKRAR_BEKLEME_SN)
+                llm = llm_ile_cevir(cumle, SEHIR, YERLER, None, MEVCUT_SAAT)
+            if llm is None:
+                sayac["cevapsiz"] += 1
                 llm_gecti, llm_sorun = False, ["LLM cevap vermedi (backend uyarısına bak)"]
             else:
                 llm_gecti, llm_sorun = karsilastir(llm, beklenen)
@@ -94,6 +102,12 @@ def main():
     print("\nSONUÇ")
     if llm_var:
         print(f"  LLM  : {sayac['llm']}/{toplam} doğru (%{round(sayac['llm'] / toplam * 100)})")
+        cevapli = toplam - sayac["cevapsiz"]
+        if sayac["cevapsiz"]:
+            print(f"         {sayac['cevapsiz']} cümlede LLM'den cevap gelmedi (yoğunluk/sınır).")
+        if cevapli:
+            print(f"         Cevap verdiği {cevapli} cümlenin {sayac['llm']}'i doğru "
+                  f"(%{round(sayac['llm'] / cevapli * 100)}).")
     print(f"  Kural: {sayac['kural']}/{toplam} doğru (%{round(sayac['kural'] / toplam * 100)})")
 
     dosya = Path(__file__).resolve().parent / "ai_test_sonuclari.csv"
