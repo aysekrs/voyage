@@ -5,7 +5,7 @@ import { createError, getCookie, getHeader, getQuery, getRequestURL, getRouterPa
 export async function tripProxy(
   event: H3Event,
   altYol: string,
-  method: 'GET' | 'POST',
+  method: 'GET' | 'POST' | 'PATCH',
   varsayilanHata: string,
   zamanAsimi = 20000
 ) {
@@ -33,7 +33,7 @@ export async function tripProxy(
     return await $fetch(`${target}/trips/${id}/${altYol}`, {
       method,
       query: sorgu,
-      body: method === 'POST' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
+      body: method !== 'GET' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
       headers: { cookie: `voyage_session=${encodeURIComponent(token)}` },
       // AI isteği LLM'e gider; yoğunlukta yedek modele geçiş sürebilir
       timeout: zamanAsimi,

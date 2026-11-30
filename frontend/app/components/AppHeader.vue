@@ -101,6 +101,7 @@ watch(() => route.fullPath, () => {
               <NuxtLink to="/oneriler" class="menu-oge mobil" role="menuitem">Bana öner</NuxtLink>
               <NuxtLink to="/seyahatler" class="menu-oge" role="menuitem">Seyahatlerim</NuxtLink>
               <NuxtLink to="/seyahatler/yeni" class="menu-oge" role="menuitem">Yeni seyahat</NuxtLink>
+              <NuxtLink to="/profil" class="menu-oge" role="menuitem">Profilim</NuxtLink>
               <hr>
               <button type="button" class="menu-oge" role="menuitem" @click="pencereAc('profil')">Profil ayarları</button>
               <button type="button" class="menu-oge" role="menuitem" @click="pencereAc('oturumlar')">Aktif oturumlar</button>

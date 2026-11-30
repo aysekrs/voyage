@@ -1,5 +1,6 @@
 
 <script setup lang="ts">
+import DurumSecici from './DurumSecici.vue'
 import { computed, ref, watch } from 'vue'
 import UcusSonuclari from './UcusSonuclari.vue'
 import OtelSonuclari from './OtelSonuclari.vue'
@@ -215,6 +216,16 @@ watch(
               {{ geceSayisi }} gece
             </span>
           </div>
+
+          <!-- 6. hafta: seyahat durumu -->
+          <DurumSecici
+            class="overview-status"
+            :trip-id="seyahat.id"
+            :status="seyahat.status"
+            :sehir-secili="!!seyahat.selected_destination_id"
+            :is-owner="seyahat.role === 'owner'"
+            @degisti="durum => { if (seyahat) seyahat.status = durum }"
+          />
         </div>
 
         <div class="overview-decoration" aria-hidden="true">
@@ -889,5 +900,9 @@ watch(
 .sekme-uyari p {
   margin: 0;
   color: var(--v-muted);
+}
+
+.overview-status {
+  margin-top: 16px;
 }
 </style>
