@@ -178,3 +178,57 @@ def test_400de_reasoning_effort_da_cikarilir(sahte_httpx, monkeypatch):
     veri, _ = llm_cagir(["x"], BUGUN)
     assert veri == {"people_count": 2}
     assert "reasoning_effort" not in sahte_httpx.cagrilar[1]["json"]
+
+
+def test_404_alan_model_atlanir_siradaki_denenir(sahte_httpx, monkeypatch):
+    """Kapatılmış eski model (404) yüzünden yedek model boşa gitmesin."""
+    monkeypatch.setenv("LLM_MODEL", "eski-model,yeni-model")
+    sahte_httpx.cevaplar.append(SahteCevap(404, {"error": "model kapatildi"}))
+    sahte_httpx.cevaplar.append(SahteCevap(200, llm_cevabi('{"people_count": 2}')))
+    veri, hata = llm_cagir(["2 kişi"], BUGUN)
+    assert hata is None and veri == {"people_count": 2}
+    assert [c["json"]["model"] for c in sahte_httpx.cagrilar] == ["eski-model", "yeni-model"]
+
+
+# ------------------------------------------------- sohbet mesajları (merhaba, soru)
+
+from ai_cikarim import cikar_ve_sohbet, sohbet_yaniti  # noqa: E402
+
+
+def test_llm_selamlasmaya_dogal_cevap_verir(sahte_httpx):
+    sahte_httpx.cevaplar.append(SahteCevap(200, llm_cevabi(json.dumps({
+        "mesaj_turu": "selamlasma",
+        "sohbet_cevabi": "Merhaba! Nasıl bir tatil düşünüyorsun?"}))))
+    bilgi, kaynak, sohbet = cikar_ve_sohbet(["merhaba"], BUGUN)
+    assert kaynak == "llm" and bilgi == {}
+    assert sohbet_yaniti(sohbet, False, ["origin_city"], []) == "Merhaba! Nasıl bir tatil düşünüyorsun?"
+
+
+def test_seyahat_mesajinda_sohbet_cevabi_kullanilmaz(sahte_httpx):
+    sahte_httpx.cevaplar.append(SahteCevap(200, llm_cevabi(json.dumps({
+        "people_count": 2, "mesaj_turu": "seyahat", "sohbet_cevabi": None}))))
+    _, _, sohbet = cikar_ve_sohbet(["2 kişiyiz"], BUGUN)
+    assert sohbet_yaniti(sohbet, True, ["origin_city"], []) is None
+
+
+def test_gecersiz_sohbet_cevabi_atilir(sahte_httpx):
+    sahte_httpx.cevaplar.append(SahteCevap(200, llm_cevabi(json.dumps({
+        "mesaj_turu": "uydurma_tur", "sohbet_cevabi": "x"}))))
+    _, _, sohbet = cikar_ve_sohbet(["selam"], BUGUN)
+    # LLM türü geçersiz: hazır selam cevabına düşer
+    assert sohbet["tur"] == "selamlasma" and sohbet["cevap"].startswith("Merhaba")
+
+
+def test_llm_yokken_merhaba_hazir_cevap_alir(monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    _, kaynak, sohbet = cikar_ve_sohbet(["merhaba"], BUGUN)
+    assert kaynak == "kural" and sohbet["cevap"].startswith("Merhaba!")
+    _, _, sohbet = cikar_ve_sohbet(["İzmir'den 2 kişi"], BUGUN)
+    assert sohbet is None
+
+
+def test_yarim_kalan_seyahatte_sohbetten_sonra_soru_devam_eder():
+    cevap = sohbet_yaniti({"tur": "selamlasma", "cevap": "Rica ederim!"}, True,
+                          ["budget_try", "interests"], [])
+    assert cevap.startswith("Rica ederim! Kaldığımız yerden devam edelim: Toplam bütçen")
+

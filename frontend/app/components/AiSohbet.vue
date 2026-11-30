@@ -7,6 +7,7 @@ interface Mesaj {
   role: 'user' | 'assistant'
   content: string
   trip_id?: number | null
+  kind?: 'rota' | null
 }
 
 interface Bilgi {
@@ -32,7 +33,20 @@ interface Durum {
 }
 
 // kompakt: sağ alttaki asistan balonunun dar paneli için (sekmeli görünüm)
-const props = withDefaults(defineProps<{ kompakt?: boolean }>(), { kompakt: false })
+// tripId (6. hafta): asistan bir seyahatin sayfasında açıldıysa o seyahat;
+// "müze yerine kafe" gibi mesajlar o seyahatin rotasına uygulanır.
+const props = withDefaults(defineProps<{ kompakt?: boolean; tripId?: number | null }>(), {
+  kompakt: false,
+  tripId: null
+})
+const ROTA_ORNEKLERI = ['Müze yerine kafe olsun', 'Daha sakin bir program istiyorum']
+const yerTutucu = computed(() => props.tripId
+  ? 'Örn. Müze yerine kafe olsun ya da yeni bir seyahat anlat'
+  : "Örn. İzmir'den 2 kişi 15-20 Temmuz, 40 bin TL, tarih ve yemek")
+// Rota değişince seyahat sayfasındaki harita yenilensin (SeyahatRotasi.vue dinler)
+const rotaGuncellendi = useState<{ trip_id: number; version: number; zaman: number } | null>(
+  'rota-guncellendi', () => null
+)
 const emit = defineEmits<{ olusturuldu: [id: number] }>()
 const sekme = ref<'sohbet' | 'kart'>('sohbet')
 
@@ -79,11 +93,12 @@ function bosBilgi(): Bilgi {
   }
 }
 
-// Önce seyahate dönüşmüş eski sohbetler, sonra karşılama, sonra açık sohbet
+// Önce seyahate dönüşmüş eski sohbetler, sonra karşılama, sonra açık sohbet.
+// Rota mesajları (6. hafta) seyahate bağlı olsa da sohbetin akışında, sırasıyla görünür.
 const gorunenMesajlar = computed(() => [
-  ...mesajlar.value.filter(m => m.trip_id),
+  ...mesajlar.value.filter(m => m.trip_id && m.kind !== 'rota'),
   HOSGELDIN,
-  ...mesajlar.value.filter(m => !m.trip_id)
+  ...mesajlar.value.filter(m => !m.trip_id || m.kind === 'rota')
 ])
 const kartVar = computed(() => Object.values(durum.value?.bilgi ?? {}).some(v => v !== null && v !== undefined))
 const agirlikToplami = computed(() =>
@@ -150,12 +165,17 @@ async function gonder(metin?: string) {
   girdi.value = ''
   asagiKaydir()
   try {
-    const veri = await $fetch<{ messages: Mesaj[]; durum: Durum }>('/api/ai/chat', {
+    const veri = await $fetch<{
+      messages: Mesaj[]
+      durum: Durum
+      rota: { trip_id: number; version: number } | null
+    }>('/api/ai/chat', {
       method: 'POST',
-      body: { message: mesaj }
+      body: { message: mesaj, trip_id: props.tripId ?? undefined }
     })
     mesajlar.value = [...mesajlar.value.filter(m => m.id !== gecici.id), ...veri.messages]
     durumuUygula(veri.durum)
+    if (veri.rota) rotaGuncellendi.value = { ...veri.rota, zaman: Date.now() }
   } catch (err: any) {
     mesajlar.value = mesajlar.value.filter(m => m.id !== gecici.id)
     girdi.value = mesaj
@@ -228,8 +248,12 @@ async function onayla() {
       <div ref="liste" class="mesajlar" aria-live="polite">
         <p v-if="yukleniyor" class="b-not">Yükleniyor...</p>
         <template v-for="m in gorunenMesajlar" :key="m.id">
-          <div :class="['balon', m.role === 'user' ? 'kullanici' : 'asistan', { eski: m.trip_id }]">
+          <div :class="['balon', m.role === 'user' ? 'kullanici' : 'asistan', { eski: m.trip_id && m.kind !== 'rota' }]">
             {{ m.content }}
+            <NuxtLink v-if="m.kind === 'rota' && m.role === 'assistant' && m.trip_id !== props.tripId"
+              :to="`/seyahatler/${m.trip_id}?sekme=rota`" class="seyahat-link">
+              Rotayı gör →
+            </NuxtLink>
             <NuxtLink v-if="seyahatMesajiMi(m)" :to="`/seyahatler/${m.trip_id}`" class="seyahat-link">
               Seyahati aç →
             </NuxtLink>
@@ -243,7 +267,12 @@ async function onayla() {
         </button>
       </div>
 
-      <div v-if="!mesajlar.some(m => !m.trip_id) && !yukleniyor" class="ornekler">
+      <div v-if="props.tripId && !yukleniyor" class="rota-ipucu">
+        <p class="b-durak-alt">🗺️ Bu seyahatin rotasını değiştirmek için yazabilirsin:</p>
+        <button v-for="o in ROTA_ORNEKLERI" :key="o" type="button" class="v-cip ornek"
+          :disabled="gonderiliyor" @click="gonder(o)">{{ o }}</button>
+      </div>
+      <div v-else-if="!mesajlar.some(m => !m.trip_id) && !yukleniyor" class="ornekler">
         <p class="b-durak-alt">Örnek cümleler:</p>
         <button v-for="o in ORNEKLER" :key="o" type="button" class="v-cip ornek" @click="gonder(o)">{{ o }}</button>
       </div>
@@ -253,7 +282,7 @@ async function onayla() {
           v-model="girdi"
           rows="2"
           maxlength="1000"
-          placeholder="Örn. İzmir'den 2 kişi 15-20 Temmuz, 40 bin TL, tarih ve yemek"
+          :placeholder="yerTutucu"
           :disabled="gonderiliyor"
           @keydown.enter.exact.prevent="gonder()"
         />
@@ -504,7 +533,8 @@ async function onayla() {
   font-style: italic;
 }
 
-.ornekler {
+.ornekler,
+.rota-ipucu {
   display: flex;
   flex-direction: column;
   align-items: flex-start;

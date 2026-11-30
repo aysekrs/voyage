@@ -560,7 +560,9 @@ app.include_router(city_router)
 # Frontend CORS izni
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3005", "http://127.0.0.1:3005"],
+    # Nuxt varsayılan olarak 3000'de açılır; 3005 eski ayar
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000",
+                   "http://localhost:3005", "http://127.0.0.1:3005"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -1116,3 +1118,9 @@ app.include_router(ai_router)
 # Havalimanı arama (kalkış şehri seçimi)
 from airport_routes import router as airport_router
 app.include_router(airport_router)
+
+# 6. hafta (Kişi B): seyahate bağlı rota ve AI ile rota değiştirme
+from itinerary_routes import router as itinerary_router  # noqa: E402
+app.include_router(itinerary_router)
+from aciklama_routes import router as aciklama_router  # noqa: E402
+app.include_router(aciklama_router)

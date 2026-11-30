@@ -52,7 +52,7 @@ onMounted(async () => {
       airport_code: string | null
       airport_city: string | null
       airport_distance_km: number | null
-    }>(`http://localhost:8000/destinations/${props.destinationId}`)
+    }>(`/api/destinations/${props.destinationId}`)
     if (!sehir.airport_code) {
       varisNotu.value = `${sehir.name} için havalimanı bulunamadı, kodu elle gir.`
       return
@@ -62,7 +62,8 @@ onMounted(async () => {
       varisNotu.value = `${sehir.name} şehrinde havalimanı yok; en yakın: ${sehir.airport_city} (${sehir.airport_code}, ~${sehir.airport_distance_km} km)`
     }
   } catch {
-    // Şehir bilgisi alınamazsa kullanıcı kodu elle girebilir.
+    // Şehir bilgisi alınamazsa kullanıcı kodu elle girebilir; sessiz kalma
+    varisNotu.value = 'Varış havalimanı otomatik bulunamadı, kodu elle gir (örn. VCE).'
   }
 })
 const tarih = ref(props.startDate?.slice(0, 10) || '')

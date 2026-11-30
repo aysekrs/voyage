@@ -17,6 +17,7 @@ from fastapi import Cookie, HTTPException, Path
 
 import cost_calculator as cc
 import fiyat_tahmini as ft
+import aciklama_routes
 from external_api import get_exchange_rate
 from rota_servisi import get_destination_route
 
@@ -383,6 +384,8 @@ def register(app, conn, current_user):
                         ),
                     )
 
+                # 6. hafta (Kişi B): her şehir için "neden uygun?" açıklaması
+                aciklama_routes.sablonlari_yaz(db, trip_id)
                 sonuclar = _sonuclari_getir(db, trip_id)
 
         return {"trip_id": trip_id, "budget_try": butce, "options": sonuclar}

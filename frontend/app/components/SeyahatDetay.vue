@@ -4,6 +4,7 @@ import { computed, ref, watch } from 'vue'
 import UcusSonuclari from './UcusSonuclari.vue'
 import OtelSonuclari from './OtelSonuclari.vue'
 import SehirOnerileri from './SehirOnerileri.vue'
+import SeyahatRotasi from './SeyahatRotasi.vue'
 
 interface SeyahatDetay {
   id: number
@@ -118,12 +119,23 @@ const geceSayisi = computed(() => {
 })
 
 // Sekmeler: şehir seçilmemişse "Şehir seç", seçilmişse "Uçuşlar" ile açılır
-type Sekme = 'sehir' | 'ucus' | 'otel'
+// (6. hafta: adresde ?sekme=rota varsa Rota sekmesi açılır)
+type Sekme = 'sehir' | 'ucus' | 'otel' | 'rota'
 const sekme = ref<Sekme | null>(null)
+const route = useRoute()
 
 watch(seyahat, yeni => {
   if (yeni && sekme.value === null) {
-    sekme.value = yeni.selected_destination_id ? 'ucus' : 'sehir'
+    if (route.query.sekme === 'rota' && yeni.selected_destination_id) sekme.value = 'rota'
+    else sekme.value = yeni.selected_destination_id ? 'ucus' : 'sehir'
+  }
+})
+
+// Asistan balonundan rota değiştirilince Rota sekmesine geç (harita orada yenilenir)
+const rotaGuncellendi = useState<{ trip_id: number } | null>('rota-guncellendi', () => null)
+watch(rotaGuncellendi, yeni => {
+  if (yeni && yeni.trip_id === props.tripId && seyahat.value?.selected_destination_id) {
+    sekme.value = 'rota'
   }
 })
 
@@ -289,6 +301,15 @@ watch(
           <span class="sekme-no">3</span>
           Konaklama
         </button>
+        <button
+          type="button"
+          class="sekme"
+          :class="{ aktif: sekme === 'rota' }"
+          @click="sekme = 'rota'"
+        >
+          <span class="sekme-no">4</span>
+          Rota
+        </button>
       </nav>
 
       <!-- 5. Hafta: Şehir önerileri -->
@@ -317,10 +338,10 @@ watch(
 
       <!-- Şehir seçilmeden uçuş/otel aranamaz -->
       <div
-        v-if="(sekme === 'ucus' || sekme === 'otel') && !seyahat.selected_destination_id"
+        v-if="(sekme === 'ucus' || sekme === 'otel' || sekme === 'rota') && !seyahat.selected_destination_id"
         class="sekme-uyari"
       >
-        <p>Uçuş ve otel aramak için önce bir şehir seçmelisin.</p>
+        <p>{{ sekme === 'rota' ? 'Rota oluşturmak' : 'Uçuş ve otel aramak' }} için önce bir şehir seçmelisin.</p>
         <button type="button" class="v-buton" @click="sekme = 'sehir'">Şehir seç</button>
       </div>
 
@@ -374,6 +395,25 @@ watch(
             :check-out="seyahat.end_date"
             :adults="seyahat.people_count"
           />
+        </div>
+      </div>
+
+      <!-- 6. hafta (Kişi B): Gezi rotası -->
+      <div v-if="sekme === 'rota' && seyahat.selected_destination_id" class="detail-service">
+        <div class="service-heading">
+          <div>
+            <span class="service-eyebrow">GEZİ PLANI</span>
+            <h3>{{ seyahat.destination }} rotası</h3>
+            <p>
+              Gün gün gezilecek yerler ve haritası. Rotayı yazarak değiştirebilirsin.
+            </p>
+          </div>
+
+          <span class="service-mark" aria-hidden="true">⌖</span>
+        </div>
+
+        <div class="service-content">
+          <SeyahatRotasi :key="`${seyahat.id}-${seyahat.selected_destination_id}`" :trip-id="seyahat.id" />
         </div>
       </div>
     </template>

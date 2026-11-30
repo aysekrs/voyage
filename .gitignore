@@ -16,3 +16,6 @@ __pycache__/
 
 # B'nin veritabanı dökümü (kişisel veri, repoya girmez)
 sehir_yer*.sql
+
+# 6. hafta: ai_test.py çıktısı (rapora konur, repoya değil)
+backend/ai_test_sonuclari.csv
