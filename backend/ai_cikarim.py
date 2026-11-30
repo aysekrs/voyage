@@ -294,10 +294,21 @@ Anahtarlar (bilmediğin alanı null bırak, ASLA tahmin etme ya da uydurma):
 
 Mesajlar sırayla gelir; sonraki mesaj öncekini düzeltir ("aslında 3 kişiyiz").
 
+Ayrıca SON mesaj (listedeki en alttaki) için şu iki anahtarı da ekle:
+- mesaj_turu: "seyahat" (seyahat bilgisi veriyor ya da düzeltiyor),
+  "selamlasma" (merhaba, teşekkür, nasılsın...), "soru" (seyahatle ilgili genel bir soru:
+  ne yapılır, ne yenir, hangi mevsim...), "konu_disi" (seyahatle ilgisi yok)
+- sohbet_cevabi: mesaj_turu "seyahat" ise null. Değilse son mesaja Türkçe, samimi, en çok
+  3 cümlelik bir cevap yaz; sonunda kullanıcıyı seyahatini anlatmaya nazikçe davet et.
+  Sen VoyageAI'ın seyahat planlama asistanısın. Konu dışı isteklerde kibarca sadece seyahat
+  planlamada yardım edebildiğini söyle. Fiyat, uçuş saati gibi rakam uydurma; vize ve güncel
+  kurallar gibi değişebilen konularda kesin konuşma, resmi kaynağa bakmasını öner.
+
 Örnek: "İzmir'den Roma'ya 2 kişi 15-20 Temmuz, 40 bin TL, tarih ve yemek"
 -> {{"origin_city": "İzmir", "origin_airport_code": "ADB", "destination": "Roma",
     "budget_try": 40000, "people_count": 2, "start_date": "YYYY-07-15", "end_date": "YYYY-07-20",
-    "nature_weight": 10, "food_weight": 40, "history_weight": 40, "nightlife_weight": 10}}
+    "nature_weight": 10, "food_weight": 40, "history_weight": 40, "nightlife_weight": 10,
+    "mesaj_turu": "seyahat", "sohbet_cevabi": null}}
 """
 
 log = logging.getLogger("voyage.ai")
@@ -402,30 +413,95 @@ def llm_cagir(kullanici_mesajlari: list[str], bugun: date,
     return None, "Hiçbir model cevap vermedi: " + "; ".join(hatalar)
 
 
-def llm_ile_cikar(kullanici_mesajlari: list[str], bugun: date) -> dict | None:
-    """LLM ile çıkarım. Hata olursa sebebi backend penceresine yazılır ve None döner
-    (asistan kurallarla devam eder)."""
-    if not llm_ayarli():
+MESAJ_TURLERI = {"seyahat", "selamlasma", "soru", "konu_disi"}
+
+
+def _sohbet_bilgisi(veri: dict) -> dict | None:
+    """LLM'in son mesaj için verdiği tür ve sohbet cevabı (kontrol edilmiş)."""
+    tur = veri.get("mesaj_turu")
+    cevap = veri.get("sohbet_cevabi")
+    if tur not in MESAJ_TURLERI:
         return None
+    if tur == "seyahat":
+        return {"tur": tur, "cevap": None}
+    if not isinstance(cevap, str) or not 2 <= len(cevap.strip()) <= 600:
+        return None
+    return {"tur": tur, "cevap": cevap.strip()}
+
+
+def llm_ile_cikar_tam(kullanici_mesajlari: list[str], bugun: date) -> tuple[dict | None, dict | None]:
+    """LLM ile çıkarım: (bilgi, sohbet). Hata olursa sebebi backend penceresine yazılır
+    ve (None, None) döner (asistan kurallarla devam eder)."""
+    if not llm_ayarli():
+        return None, None
     veri, hata = llm_cagir(kullanici_mesajlari, bugun)
     if hata:
         log.warning("AI asistan kurallara geçti: %s", hata)
+        return None, None
+    bilgi = {a: veri[a] for a in ALANLAR if veri.get(a) not in (None, "")}
+    return bilgi, _sohbet_bilgisi(veri)
+
+
+def llm_ile_cikar(kullanici_mesajlari: list[str], bugun: date) -> dict | None:
+    return llm_ile_cikar_tam(kullanici_mesajlari, bugun)[0]
+
+
+# LLM yokken sohbet mesajlarına kısa, hazır cevaplar
+SELAM = re.compile(r"\b(merhaba|merhabalar|selam|selamlar|hey|naber|nas[ıi]ls[ıi]n|g[üu]nayd[ıi]n|"
+                   r"iyi (g[üu]nler|ak[şs]amlar|geceler)|kolay gelsin|alo)\b")
+TESEKKUR = re.compile(r"\b(te[şs]ekk[üu]r\w*|sa[ğg] ?ol\w*|eyvallah)\b")
+KIMSIN = re.compile(r"(sen kimsin|ne yapabilirsin|neler yapabilirsin|nas[ıi]l [çc]al[ıi][şs][ıi]yorsun|"
+                    r"yard[ıi]m|ne i[şs]e yar)")
+
+DAVET = ("Nasıl bir seyahat düşündüğünü bir cümleyle anlatabilirsin: nereden, ne zaman, "
+         "kaç kişi, bütçen ve neleri sevdiğin.")
+
+
+def kural_sohbet(son_mesaj: str, son_mesaj_bilgisi: dict) -> dict | None:
+    """Son mesajda seyahat bilgisi yoksa ve selam/teşekkür/soru ise hazır cevap."""
+    if son_mesaj_bilgisi:
         return None
-    return {a: veri[a] for a in ALANLAR if veri.get(a) not in (None, "")}
+    m = kucult(son_mesaj)
+    if KIMSIN.search(m):
+        return {"tur": "soru", "cevap": (
+            "Ben VoyageAI'ın seyahat asistanıyım. Anlattığın seyahatten tarih, bütçe, kişi sayısı "
+            "ve ilgi alanlarını anlarım; sana uygun şehirleri, uçuş-otel seçeneklerini ve gün gün "
+            "gezi rotasını hazırlarım. " + DAVET)}
+    if TESEKKUR.search(m):
+        return {"tur": "selamlasma", "cevap": "Rica ederim! Başka bir şey eklemek istersen buradayım."}
+    if SELAM.search(m):
+        return {"tur": "selamlasma", "cevap": "Merhaba! Ben VoyageAI'ın seyahat asistanıyım. " + DAVET}
+    return None
+
+
+def cikar_ve_sohbet(kullanici_mesajlari: list[str], bugun: date,
+                    sehirler: list[str] | None = None,
+                    kalkis_sozlugu: dict | None = None,
+                    kodlar: set[str] | None = None) -> tuple[dict, str, dict | None]:
+    """Bütün kullanıcı mesajlarından bilgi çıkarır ve son mesaj sohbet mesajıysa
+    ona verilecek cevabı da bulur. (bilgi, kaynak, sohbet) döner."""
+    kural: dict = {}
+    son_bilgi: dict = {}
+    for mesaj in kullanici_mesajlari:  # sonraki mesaj öncekini günceller
+        son_bilgi = kural_tabanli_cikar(mesaj, bugun, sehirler, kalkis_sozlugu, kodlar)
+        kural = birlestir(kural, son_bilgi)
+    llm, sohbet = llm_ile_cikar_tam(kullanici_mesajlari, bugun)
+    if llm is None:
+        son = kullanici_mesajlari[-1] if kullanici_mesajlari else ""
+        return kural, "kural", kural_sohbet(son, son_bilgi)
+    if sohbet is None and kullanici_mesajlari:
+        # LLM tür/cevap vermediyse hazır cevaplara bak
+        sohbet = kural_sohbet(kullanici_mesajlari[-1], son_bilgi)
+    # LLM'in boş bıraktığını kurallarla tamamla
+    return birlestir(kural, llm), "llm", sohbet
 
 
 def cikar(kullanici_mesajlari: list[str], bugun: date,
           sehirler: list[str] | None = None,
           kalkis_sozlugu: dict | None = None, kodlar: set[str] | None = None) -> tuple[dict, str]:
     """Bütün kullanıcı mesajlarından bilgi çıkarır. (bilgi, kaynak) döner."""
-    kural: dict = {}
-    for mesaj in kullanici_mesajlari:  # sonraki mesaj öncekini günceller
-        kural = birlestir(kural, kural_tabanli_cikar(mesaj, bugun, sehirler, kalkis_sozlugu, kodlar))
-    llm = llm_ile_cikar(kullanici_mesajlari, bugun)
-    if llm is None:
-        return kural, "kural"
-    # LLM'in boş bıraktığını kurallarla tamamla
-    return birlestir(kural, llm), "llm"
+    bilgi, kaynak, _ = cikar_ve_sohbet(kullanici_mesajlari, bugun, sehirler, kalkis_sozlugu, kodlar)
+    return bilgi, kaynak
 
 
 # ---------------------------------------------------------------- birleştirme ve kontrol
@@ -571,6 +647,23 @@ SORULAR = {
     "people_count": "Kaç kişi gideceksiniz?",
     "interests": "Seyahatte en çok neyden hoşlanırsın: doğa, yemek, tarih/kültür, gece hayatı?",
 }
+
+
+def sohbet_yaniti(sohbet: dict | None, bilgi_var: bool, eksik: list[str], hatalar: list[str]) -> str | None:
+    """Son mesaj sohbet mesajıysa gösterilecek cevap; değilse None.
+    Seyahat konuşması sürüyorsa cevabın sonuna kalınan yerdeki soru eklenir."""
+    if not sohbet or sohbet.get("tur") == "seyahat" or not sohbet.get("cevap"):
+        return None
+    cevap = sohbet["cevap"]
+    if bilgi_var and cevap.endswith(DAVET):
+        # Seyahati zaten anlatmaya başladı: baştan anlatmaya davet etme
+        cevap = cevap[: -len(DAVET)].rstrip()
+    if bilgi_var and (eksik or hatalar):
+        devam = yanit_uret(eksik, hatalar).removeprefix("Birkaç bilgi daha lazım: ")
+        cevap += " Kaldığımız yerden devam edelim: " + devam
+    elif bilgi_var:
+        cevap += " Bilgilerin kartta hazır; kontrol edip onaylayabilirsin."
+    return cevap
 
 
 def yanit_uret(eksik: list[str], hatalar: list[str]) -> str:

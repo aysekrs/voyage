@@ -21,7 +21,8 @@ from datetime import date
 from fastapi import APIRouter, Cookie, HTTPException, Request
 from pydantic import BaseModel, Field, ValidationError
 
-from ai_cikarim import ALANLAR, baslik_uret, cikar, dogrula, yanit_uret
+from ai_cikarim import (ALANLAR, baslik_uret, cikar_ve_sohbet, dogrula, sohbet_yaniti,
+                        yanit_uret)
 from rota_istek import rota_istegi_mi
 
 router = APIRouter(prefix="/ai", tags=["AI asistan"])
@@ -229,7 +230,7 @@ def mesaj_gonder(
         gecmis = [m["content"] for m in _acik_mesajlar(db, user_id) if m["role"] == "user"]
         sehirler = _sehirler(db)
         sozluk, kodlar = _havalimanlari(db)
-        bilgi, kaynak = cikar(gecmis, bugun, sehirler, sozluk or None, kodlar)
+        bilgi, kaynak, sohbet = cikar_ve_sohbet(gecmis, bugun, sehirler, sozluk or None, kodlar)
         temiz, eksik, hatalar = dogrula(bilgi, bugun, sehirler, sozluk or None, kodlar)
         durum = {
             "bilgi": {a: temiz.get(a) for a in ALANLAR},
@@ -238,9 +239,13 @@ def mesaj_gonder(
             "hazir": not eksik and not hatalar,
             "kaynak": kaynak,
         }
-        cevap = yanit_uret(eksik, hatalar)
-        if temiz.get("varis_notu"):
-            cevap = temiz["varis_notu"] + " " + cevap
+        # "merhaba", "teşekkürler", "Roma'da ne yenir?" gibi mesajlara doğal cevap
+        cevap = sohbet_yaniti(sohbet, any(v is not None for v in durum["bilgi"].values()),
+                              eksik, hatalar)
+        if cevap is None:
+            cevap = yanit_uret(eksik, hatalar)
+            if temiz.get("varis_notu"):
+                cevap = temiz["varis_notu"] + " " + cevap
         asistan_mesaji = db.execute(
             """INSERT INTO ai_messages (user_id, role, content, extracted_json)
                VALUES (%s, 'assistant', %s, %s) RETURNING id, trip_id, role, content, created_at""",
