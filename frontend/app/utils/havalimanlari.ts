@@ -33,5 +33,5 @@ const GECISLER = [
 
 export function sehirGecisi(id: number) {
   const [a, b, c] = GECISLER[Math.abs(id) % GECISLER.length]!
-  return `radial-gradient(circle at 78% 22%, rgba(255,255,255,.75) 0 14%, transparent 15%), linear-gradient(140deg, ${a} 0%, ${b} 55%, ${c} 100%)`
+  return `linear-gradient(140deg, ${a} 0%, ${b} 55%, ${c} 100%)`
 }
