@@ -560,7 +560,9 @@ app.include_router(city_router)
 # Frontend CORS izni
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3005", "http://127.0.0.1:3005"],
+    # Nuxt varsayılan olarak 3000'de açılır; 3005 eski ayar
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000",
+                   "http://localhost:3005", "http://127.0.0.1:3005"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
