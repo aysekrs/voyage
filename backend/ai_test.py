@@ -47,6 +47,9 @@ def ozet(sonuc):
 
 
 def main():
+    # Windows PowerShell'de ✔/✘ karakterleri hata vermesin
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     sadece_kural = "--sadece-kural" in sys.argv
     llm_var = llm_ayarli() and not sadece_kural
     if not llm_var and not sadece_kural:
