@@ -2,7 +2,7 @@
 // 5. Hafta: Sonuç ekranı. Tüm aday şehirlerin maliyeti ve puanı.
 // İyileştirmeler: sade kartlar (döküm "Detay"da), fotoğraf, filtre/sıralama,
 // en fazla 3 şehri yan yana karşılaştırma, tahmini fiyat rozetleri, eskime uyarısı.
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 
 interface Oneri {
   id: number
@@ -84,6 +84,36 @@ function karsilastirmayaEkle(id: number) {
     karsilastirilan.value = [...karsilastirilan.value, id]
   }
   if (karsilastirilan.value.length < 2) karsilastirmaAcik.value = false
+}
+
+// Karşılaştırma ekranın ortasında açılan pencerede gösterilir
+const kapatButonu = ref<HTMLButtonElement | null>(null)
+
+function karsilastirmayiAc() {
+  if (karsilastirmaListesi.value.length < 2) return
+  karsilastirmaAcik.value = true
+  nextTick(() => kapatButonu.value?.focus())
+}
+
+function escIleKapat(e: KeyboardEvent) {
+  if (e.key === 'Escape') karsilastirmaAcik.value = false
+}
+
+watch(karsilastirmaAcik, acik => {
+  if (!import.meta.client) return
+  document.body.style.overflow = acik ? 'hidden' : ''
+  if (acik) window.addEventListener('keydown', escIleKapat)
+  else window.removeEventListener('keydown', escIleKapat)
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', escIleKapat)
+})
+
+async function karsilastirmadanSec(o: Oneri) {
+  await sec(o)
+  karsilastirmaAcik.value = false
 }
 
 // Karşılaştırma tablosunun satırları; en iyi değer vurgulanır
@@ -300,7 +330,7 @@ onMounted(getir)
         </select>
       </label>
       <span class="sonuc-sayisi">
-        {{ filtrelenmis.length }} sonuç · yan yana görmek için kartlarda <strong>☐ Karşılaştır</strong>'ı işaretle
+        {{ filtrelenmis.length }} sonuç · yan yana görmek için kartlarda <strong>+ Karşılaştır</strong>'a bas
       </span>
     </div>
 
@@ -308,64 +338,13 @@ onMounted(getir)
       Bu filtrelere uyan şehir yok. Filtreleri gevşetmeyi dene.
     </p>
 
-    <!-- Karşılaştırma tablosu -->
-    <section v-if="karsilastirmaAcik && karsilastirmaListesi.length >= 2" class="karsilastirma v-kart">
-      <div class="karsilastirma-ust">
-        <h4>Karşılaştırma</h4>
-        <button type="button" class="v-buton-ikincil kucuk" @click="karsilastirmaAcik = false">Kapat</button>
-      </div>
-      <div class="tablo-kap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col"></th>
-              <th v-for="o in karsilastirmaListesi" :key="o.id" scope="col">
-                <div
-                  class="tablo-foto"
-                  :style="fotolar[o.destination_id]?.url
-                    ? { backgroundImage: `url(${fotolar[o.destination_id]!.url})` }
-                    : { background: sehirGecisi(o.destination_id) }"
-                />
-                {{ o.city }}
-                <small>{{ o.country }}</small>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="satir in KARSILASTIRMA_SATIRLARI" :key="satir.anahtar">
-              <th scope="row">{{ satir.ad }}</th>
-              <td
-                v-for="o in karsilastirmaListesi"
-                :key="o.id"
-                :class="{ eniyi: enIyiMi(satir, o), eksi: satir.anahtar === 'remaining_budget' && Number(o.remaining_budget) < 0 }"
-              >
-                {{ satir.para ? tl(o[satir.anahtar]) : `%${Math.round(Number(o[satir.anahtar]))}` }}
-              </td>
-            </tr>
-            <tr v-if="isOwner">
-              <th scope="row"></th>
-              <td v-for="o in karsilastirmaListesi" :key="o.id">
-                <button
-                  type="button"
-                  class="v-buton-ikincil kucuk"
-                  :disabled="o.is_selected || secilenId !== null"
-                  @click="sec(o)"
-                >
-                  {{ o.is_selected ? '✓ Seçildi' : 'Bunu seç' }}
-                </button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
 
     <div class="kartlar">
       <article
         v-for="oneri in gorunenler"
         :key="oneri.id"
         class="kart"
-        :class="{ secili: oneri.is_selected }"
+        :class="{ secili: oneri.is_selected, listede: karsilastirilan.includes(oneri.id) }"
       >
         <div
           class="kart-foto"
@@ -384,15 +363,17 @@ onMounted(getir)
               <h4>{{ oneri.city }}</h4>
               <span class="ulke">{{ oneri.country }}</span>
             </div>
-            <label class="karsilastir-kutu" :class="{ pasif: !karsilastirilan.includes(oneri.id) && karsilastirilan.length >= KARSILASTIRMA_EN_FAZLA }">
-              <input
-                type="checkbox"
-                :checked="karsilastirilan.includes(oneri.id)"
-                :disabled="!karsilastirilan.includes(oneri.id) && karsilastirilan.length >= KARSILASTIRMA_EN_FAZLA"
-                @change="karsilastirmayaEkle(oneri.id)"
-              >
-              Karşılaştır
-            </label>
+            <button
+              type="button"
+              class="karsilastir-dugme"
+              :class="{ ekli: karsilastirilan.includes(oneri.id) }"
+              :aria-pressed="karsilastirilan.includes(oneri.id)"
+              :disabled="!karsilastirilan.includes(oneri.id) && karsilastirilan.length >= KARSILASTIRMA_EN_FAZLA"
+              :title="!karsilastirilan.includes(oneri.id) && karsilastirilan.length >= KARSILASTIRMA_EN_FAZLA ? 'En fazla 3 şehir karşılaştırılabilir' : ''"
+              @click="karsilastirmayaEkle(oneri.id)"
+            >
+              {{ karsilastirilan.includes(oneri.id) ? '✓ Listede' : '+ Karşılaştır' }}
+            </button>
           </header>
 
           <div class="ana-rakam">
@@ -474,22 +455,98 @@ onMounted(getir)
 
     <!-- Karşılaştırma çubuğu -->
     <div v-if="karsilastirilan.length" class="karsilastir-cubuk" role="region" aria-label="Karşılaştırma">
-      <span>
-        {{ karsilastirilan.length }} şehir seçildi
-        <small>(en fazla {{ KARSILASTIRMA_EN_FAZLA }})</small>
-      </span>
+      <div class="cubuk-sol">
+        <span class="cubuk-yazi">
+          {{ karsilastirilan.length < 2 ? 'Karşılaştırmak için 1 şehir daha seç' : `${karsilastirilan.length} şehir hazır` }}
+          <small>(en fazla {{ KARSILASTIRMA_EN_FAZLA }})</small>
+        </span>
+        <div class="cubuk-sehirler">
+          <span v-for="o in karsilastirmaListesi" :key="o.id" class="cubuk-sehir">
+            {{ o.city }}
+            <button type="button" :aria-label="`${o.city} listeden çıkar`" @click="karsilastirmayaEkle(o.id)">✕</button>
+          </span>
+        </div>
+      </div>
       <div class="cubuk-butonlar">
-        <button type="button" class="v-buton-ikincil kucuk" @click="karsilastirilan = []; karsilastirmaAcik = false">Temizle</button>
+        <button type="button" class="temizle" @click="karsilastirilan = []; karsilastirmaAcik = false">Temizle</button>
         <button
           type="button"
           class="v-buton kucuk"
           :disabled="karsilastirilan.length < 2"
-          @click="karsilastirmaAcik = true"
+          @click="karsilastirmayiAc"
         >
-          Karşılaştır
+          Karşılaştır ({{ karsilastirilan.length }})
         </button>
       </div>
     </div>
+
+    <!-- Karşılaştırma penceresi (ekranın ortasında açılır) -->
+    <Teleport to="body">
+      <div
+        v-if="karsilastirmaAcik && karsilastirmaListesi.length >= 2"
+        class="pencere-arka"
+        @click.self="karsilastirmaAcik = false"
+      >
+        <section
+          class="karsilastirma"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="karsilastirma-baslik"
+        >
+      <div class="karsilastirma-ust">
+        <div>
+          <h4 id="karsilastirma-baslik">Şehirleri karşılaştır</h4>
+          <p>Yeşil olan değer o satırdaki en iyisi.</p>
+        </div>
+        <button ref="kapatButonu" type="button" class="kapat" aria-label="Kapat" @click="karsilastirmaAcik = false">✕</button>
+      </div>
+      <div class="tablo-kap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th v-for="o in karsilastirmaListesi" :key="o.id" scope="col">
+                <div
+                  class="tablo-foto"
+                  :style="fotolar[o.destination_id]?.url
+                    ? { backgroundImage: `url(${fotolar[o.destination_id]!.url})` }
+                    : { background: sehirGecisi(o.destination_id) }"
+                />
+                {{ o.city }}
+                <small>{{ o.country }}</small>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="satir in KARSILASTIRMA_SATIRLARI" :key="satir.anahtar">
+              <th scope="row">{{ satir.ad }}</th>
+              <td
+                v-for="o in karsilastirmaListesi"
+                :key="o.id"
+                :class="{ eniyi: enIyiMi(satir, o), eksi: satir.anahtar === 'remaining_budget' && Number(o.remaining_budget) < 0 }"
+              >
+                {{ satir.para ? tl(o[satir.anahtar]) : `%${Math.round(Number(o[satir.anahtar]))}` }}
+              </td>
+            </tr>
+            <tr v-if="isOwner">
+              <th scope="row"></th>
+              <td v-for="o in karsilastirmaListesi" :key="o.id">
+                <button
+                  type="button"
+                  class="v-buton kucuk"
+                  :disabled="o.is_selected || secilenId !== null"
+                  @click="karsilastirmadanSec(o)"
+                >
+                  {{ o.is_selected ? '✓ Seçili' : secilenId === o.id ? 'Seçiliyor…' : 'Bu şehri seç' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+        </section>
+      </div>
+    </Teleport>
   </div>
 </template>
 
@@ -666,23 +723,37 @@ onMounted(getir)
   font-size: 13px;
 }
 
-.karsilastir-kutu {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--v-muted);
+.karsilastir-dugme {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid #dcd5ef;
+  border-radius: 999px;
+  background: white;
+  color: var(--v-lilac-deep);
+  font: inherit;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.karsilastir-kutu input {
-  accent-color: var(--v-lilac-deep);
+.karsilastir-dugme:hover:not(:disabled) {
+  background: #f5f2fc;
 }
 
-.karsilastir-kutu.pasif {
-  opacity: 0.45;
-  cursor: default;
+.karsilastir-dugme.ekli {
+  border-color: var(--v-lilac-deep);
+  background: var(--v-lilac-deep);
+  color: white;
+}
+
+.karsilastir-dugme:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kart.listede {
+  border-color: var(--v-lilac-deep);
 }
 
 .ana-rakam {
@@ -837,14 +908,53 @@ onMounted(getir)
   justify-self: center;
 }
 
-/* Karşılaştırma */
+/* Karşılaştırma penceresi */
+.pencere-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(41, 48, 66, 0.45);
+  backdrop-filter: blur(3px);
+}
+
 .karsilastirma {
-  padding: 18px;
+  width: min(900px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 30px 80px rgba(41, 48, 66, 0.3);
+  color: var(--v-ink);
+  font-family: var(--v-font);
+}
+
+.karsilastirma-ust p {
+  margin: 4px 0 0;
+  color: var(--v-muted);
+  font-size: 13px;
+}
+
+.kapat {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--v-line);
+  border-radius: 50%;
+  background: white;
+  color: var(--v-ink);
+  font-size: 16px;
+  cursor: pointer;
 }
 
 .karsilastirma-ust {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 12px;
 }
@@ -934,7 +1044,49 @@ td.eksi {
 
 .cubuk-butonlar {
   display: flex;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+}
+
+.cubuk-sol {
+  display: grid;
+  gap: 6px;
+}
+
+.cubuk-sehirler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cubuk-sehir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 13px;
+}
+
+.cubuk-sehir button,
+.temizle {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cubuk-sehir button {
+  padding: 0 4px;
+  opacity: 0.75;
+}
+
+.temizle {
+  font-size: 13px;
+  text-decoration: underline;
+  opacity: 0.8;
 }
 
 @media (max-width: 760px) {
