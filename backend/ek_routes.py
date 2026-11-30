@@ -11,10 +11,18 @@
     GET    /explore/cities/{destination_id}/center -> şehrin orta noktası
            (yerlerin enlem/boylam ortalaması; hava durumu için)
 
+    GET    /trips/{trip_id}/summary            -> yazdırılabilir seyahat özeti için
+           seyahat + seçilen şehrin maliyeti + kaydedilen uçuş/otel + kişiler
+
 main.py'deki conn() ve current_user() register() ile içeri verilir.
 """
+from datetime import date
+
 from fastapi import Cookie, HTTPException, Path
 from pydantic import BaseModel, Field
+
+import trip_durumu
+from trip_options import TAHMINI_HAVAYOLU, TAHMINI_OTEL_EKI
 
 
 class UyeEkle(BaseModel):
@@ -197,3 +205,85 @@ def register(app, conn, current_user):
         if not satir:
             raise HTTPException(404, "Şehir bulunamadı.")
         return satir
+
+    # ---------------- Seyahat özeti (yazdırma) ----------------
+
+    @app.get("/trips/{trip_id}/summary", tags=["Trips"])
+    def ozet(
+        trip_id: int = Path(gt=0),
+        voyage_session: str | None = Cookie(default=None),
+    ):
+        payload, _ = current_user(voyage_session)
+        ben = int(payload["sub"])
+        with conn() as db:
+            trip = db.execute(
+                """
+                SELECT t.id, t.title, t.destination, t.selected_destination_id,
+                       t.start_date, t.end_date, t.origin_city, t.origin_airport_code,
+                       t.budget_try, t.people_count, t.status, tm.role,
+                       s.ulke AS country
+                FROM trips t
+                JOIN trip_members tm ON tm.trip_id = t.id AND tm.user_id = %s
+                LEFT JOIN sehirler s ON s.sehir_id = t.selected_destination_id
+                WHERE t.id = %s
+                """,
+                (ben, trip_id),
+            ).fetchone()
+            if not trip:
+                raise HTTPException(404, "Seyahat bulunamadı.")
+            trip["status"] = trip_durumu.gorunen_durum(trip["status"], trip["end_date"], date.today())
+
+            secenek = ucuslar = otel = None
+            if trip["selected_destination_id"]:
+                secenek = db.execute(
+                    """
+                    SELECT flight_cost, accommodation_cost, food_cost, activity_cost,
+                           local_transport_cost, total_cost, remaining_budget,
+                           preference_score, budget_fit_score, overall_score,
+                           flight_source, accommodation_source, food_source
+                    FROM trip_options
+                    WHERE trip_id = %s AND destination_id = %s
+                    ORDER BY id DESC LIMIT 1
+                    """,
+                    (trip_id, trip["selected_destination_id"]),
+                ).fetchone()
+                # Kullanıcının kaydettiği son uçuşlar (tahmini satırlar hariç)
+                ucuslar = db.execute(
+                    """
+                    SELECT DISTINCT ON (direction)
+                           direction, airline, from_airport, to_airport,
+                           departure_time, arrival_time, price_per_person, currency
+                    FROM flights
+                    WHERE trip_id = %s AND destination_id = %s
+                      AND airline IS DISTINCT FROM %s
+                    ORDER BY direction, id DESC
+                    """,
+                    (trip_id, trip["selected_destination_id"], TAHMINI_HAVAYOLU),
+                ).fetchall()
+                otel = db.execute(
+                    """
+                    SELECT hotel_name, stars, nightly_price, currency
+                    FROM accommodations
+                    WHERE trip_id = %s AND destination_id = %s
+                      AND hotel_name NOT LIKE %s
+                    ORDER BY id DESC LIMIT 1
+                    """,
+                    (trip_id, trip["selected_destination_id"], f"%{TAHMINI_OTEL_EKI}"),
+                ).fetchone()
+            kisiler = db.execute(
+                """
+                SELECT u.email, tm.role FROM trip_members tm
+                JOIN users u ON u.id = tm.user_id
+                WHERE tm.trip_id = %s
+                ORDER BY (tm.role = 'owner') DESC, u.email
+                """,
+                (trip_id,),
+            ).fetchall()
+        return {
+            "trip": trip,
+            "option": secenek,
+            "flights": ucuslar or [],
+            "accommodation": otel,
+            "members": kisiler,
+        }
+
