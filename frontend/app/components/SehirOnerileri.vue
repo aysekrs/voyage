@@ -299,7 +299,9 @@ onMounted(getir)
           <option v-for="u in ulkeler" :key="u" :value="u">{{ u }}</option>
         </select>
       </label>
-      <span class="sonuc-sayisi">{{ filtrelenmis.length }} sonuç</span>
+      <span class="sonuc-sayisi">
+        {{ filtrelenmis.length }} sonuç · yan yana görmek için kartlarda <strong>☐ Karşılaştır</strong>'ı işaretle
+      </span>
     </div>
 
     <p v-if="oneriler.length && !filtrelenmis.length" class="v-bilgi">
