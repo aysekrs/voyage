@@ -316,13 +316,16 @@ def llm_modelleri() -> list[str]:
 
 
 def llm_cagir(kullanici_mesajlari: list[str], bugun: date,
-              zaman_asimi: float = 12) -> tuple[dict | None, str | None]:
+              zaman_asimi: float = 12,
+              sistem_istemi: str | None = None) -> tuple[dict | None, str | None]:
     """OpenAI uyumlu /chat/completions çağrısı. (json_sözlük, hata_mesajı) döner.
 
     * Model yoğunsa (429/503 gibi geçici hata) 1 sn bekleyip bir kez daha dener,
       yine olmazsa LLM_MODEL'deki sıradaki modele geçer.
     * Bazı servisler response_format'ı desteklemez; 400 alınırsa onsuz tekrar denenir.
     * LLM_REASONING_EFFORT (örn. Gemini için "low") verilirse isteğe eklenir.
+    * sistem_istemi verilirse seyahat bilgisi istemi yerine o kullanılır
+      (6. hafta: rota isteği ve şehir açıklaması aynı fonksiyonu kullanır).
     """
     if not llm_ayarli():
         return None, "LLM_API_KEY, LLM_BASE_URL ve LLM_MODEL .env'de tanımlı değil."
@@ -338,7 +341,7 @@ def llm_cagir(kullanici_mesajlari: list[str], bugun: date,
             "temperature": 0,
             "response_format": {"type": "json_object"},
             "messages": [
-                {"role": "system", "content": SISTEM_ISTEMI.format(bugun=bugun.isoformat())},
+                {"role": "system", "content": sistem_istemi or SISTEM_ISTEMI.format(bugun=bugun.isoformat())},
                 {"role": "user", "content": "\n".join(f"- {m}" for m in kullanici_mesajlari)},
             ],
         }

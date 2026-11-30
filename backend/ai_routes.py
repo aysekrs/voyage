@@ -5,6 +5,11 @@ POST   /ai/chat     -> kullanıcı mesajı gönder, asistan cevabı + anlaşıla
 DELETE /ai/chat     -> açık sohbeti sil (yeni sohbet)
 POST   /ai/onayla   -> onay kartındaki (düzeltilmiş) bilgilerle seyahati oluştur
 
+6. hafta: mesajla birlikte trip_id gelirse (asistan bir seyahatin sayfasında
+açıldıysa) ve mesaj bir rota isteğiyse ("müze yerine kafe"), mesaj o seyahatin
+rotasına uygulanır (itinerary_routes.rota_istegini_uygula) ve yeni rota sürümü
+kaydedilir. Bu mesajlar seyahate bağlı tutulur; açık sohbeti etkilemez.
+
 Seyahati A'nın POST /trips kodu oluşturur (aynı kontroller, trip_members ve
 trip_preferences kayıtları). Ardından sohbetin mesajlarına trip_id yazılır.
 """
@@ -17,6 +22,7 @@ from fastapi import APIRouter, Cookie, HTTPException, Request
 from pydantic import BaseModel, Field, ValidationError
 
 from ai_cikarim import ALANLAR, baslik_uret, cikar, dogrula, yanit_uret
+from rota_istek import rota_istegi_mi
 
 router = APIRouter(prefix="/ai", tags=["AI asistan"])
 
@@ -29,6 +35,8 @@ def _main():
 
 class MesajGirdisi(BaseModel):
     message: str = Field(min_length=1, max_length=1000)
+    # Asistan bir seyahatin sayfasındayken o seyahatin id'si
+    trip_id: int | None = Field(default=None, gt=0)
 
 
 class OnayGirdisi(BaseModel):
@@ -118,7 +126,7 @@ def _gecmis(db, user_id: int, limit: int = 80):
     """Ekranda gösterilecek son mesajlar: seyahate dönüşmüş eski sohbetler dahil."""
     satirlar = db.execute(
         """
-        SELECT id, trip_id, role, content, created_at
+        SELECT id, trip_id, role, content, extracted_json, created_at
         FROM ai_messages
         WHERE user_id = %s
         ORDER BY created_at DESC, id DESC
@@ -137,9 +145,49 @@ def _durum(mesajlar) -> dict:
     return {"bilgi": {}, "eksik": [], "hatalar": [], "hazir": False, "kaynak": None}
 
 
+def _tur(m) -> str | None:
+    """Rota mesajları extracted_json'da {"tur": "rota"} taşır."""
+    try:
+        veri = json.loads(m.get("extracted_json") or "null")
+    except (TypeError, ValueError):
+        return None
+    return veri.get("tur") if isinstance(veri, dict) else None
+
+
 def _cikti(m) -> dict:
     return {"id": m["id"], "role": m["role"], "content": m["content"],
-            "trip_id": m.get("trip_id"), "created_at": m["created_at"].isoformat()}
+            "trip_id": m.get("trip_id"), "kind": _tur(m),
+            "created_at": m["created_at"].isoformat()}
+
+
+def _rota_mesaji(db, user_id: int, trip_id: int, metin: str):
+    """Seyahat sayfasından gelen rota isteğini uygular ve iki mesajı (kullanıcı +
+    asistan) seyahate bağlı olarak kaydeder. (mesajlar, rota_bilgisi) döner."""
+    from itinerary_routes import _seyahat, rota_istegini_uygula
+
+    # Üye olmayan biri başkasının seyahatine mesaj yazamasın (404)
+    _seyahat(db, trip_id, user_id, degistirecek=False)
+    kullanici = db.execute(
+        """INSERT INTO ai_messages (user_id, trip_id, role, content, extracted_json)
+           VALUES (%s, %s, 'user', %s, %s)
+           RETURNING id, trip_id, role, content, extracted_json, created_at""",
+        (user_id, trip_id, metin, json.dumps({"tur": "rota"})),
+    ).fetchone()
+    try:
+        sonuc = rota_istegini_uygula(db, trip_id, user_id, metin)
+    except HTTPException as hata:
+        # Şehir seçilmemiş, yetki yok, filtre her yeri sildi...: kullanıcıya açıkla
+        sonuc = {"changed": False, "reply": str(hata.detail), "source": None}
+    surum = sonuc.get("itinerary", {}).get("version") if sonuc.get("changed") else None
+    asistan = db.execute(
+        """INSERT INTO ai_messages (user_id, trip_id, role, content, extracted_json)
+           VALUES (%s, %s, 'assistant', %s, %s)
+           RETURNING id, trip_id, role, content, extracted_json, created_at""",
+        (user_id, trip_id, sonuc["reply"],
+         json.dumps({"tur": "rota", "version": surum, "kaynak": sonuc.get("source")})),
+    ).fetchone()
+    rota = {"trip_id": trip_id, "version": surum, "source": sonuc.get("source")} if surum else None
+    return [_cikti(kullanici), _cikti(asistan)], rota
 
 
 @router.get("/chat")
@@ -162,13 +210,20 @@ def mesaj_gonder(
     # LLM çağrısı maliyetli olabilir: dakikada en çok 20 mesaj.
     _main().enforce_rate_limit(request, "ai_chat", email, ip_limit=40, account_limit=20)
 
+    metin = data.message.strip()
+    if data.trip_id and rota_istegi_mi(metin):
+        with _main().conn() as db:
+            mesajlar, rota = _rota_mesaji(db, user_id, data.trip_id, metin)
+            durum = _durum(_acik_mesajlar(db, user_id))
+        return {"messages": mesajlar, "durum": durum, "rota": rota}
+
     bugun = date.today()
     with _main().conn() as db:
         _yetimleri_temizle(db, user_id)
         kullanici_mesaji = db.execute(
             """INSERT INTO ai_messages (user_id, role, content)
                VALUES (%s, 'user', %s) RETURNING id, trip_id, role, content, created_at""",
-            (user_id, data.message.strip()),
+            (user_id, metin),
         ).fetchone()
 
         gecmis = [m["content"] for m in _acik_mesajlar(db, user_id) if m["role"] == "user"]
@@ -192,7 +247,7 @@ def mesaj_gonder(
             (user_id, cevap, json.dumps(durum, ensure_ascii=False)),
         ).fetchone()
 
-    return {"messages": [_cikti(kullanici_mesaji), _cikti(asistan_mesaji)], "durum": durum}
+    return {"messages": [_cikti(kullanici_mesaji), _cikti(asistan_mesaji)], "durum": durum, "rota": None}
 
 
 @router.delete("/chat")

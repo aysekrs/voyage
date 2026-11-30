@@ -1116,3 +1116,9 @@ app.include_router(ai_router)
 # Havalimanı arama (kalkış şehri seçimi)
 from airport_routes import router as airport_router
 app.include_router(airport_router)
+
+# 6. hafta (Kişi B): seyahate bağlı rota ve AI ile rota değiştirme
+from itinerary_routes import router as itinerary_router  # noqa: E402
+app.include_router(itinerary_router)
+from aciklama_routes import router as aciklama_router  # noqa: E402
+app.include_router(aciklama_router)

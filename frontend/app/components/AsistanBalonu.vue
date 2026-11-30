@@ -14,6 +14,11 @@ const ipucu = ref(false)
 const sohbet = ref<{ yukle: () => Promise<void> } | null>(null)
 
 const gizli = computed(() => route.path === '/asistan' || route.path.startsWith('/login'))
+// 6. hafta: bir seyahatin sayfasındaysak asistan o seyahatin rotasını değiştirebilir
+const seyahatId = computed(() => {
+  const eslesme = route.path.match(/^\/seyahatler\/(\d+)/)
+  return eslesme ? Number(eslesme[1]) : null
+})
 
 watch(acik, (deger) => {
   if (deger) {
@@ -121,7 +126,7 @@ async function seyahatOlustu(id: number) {
               Giriş yap
             </NuxtLink>
           </div>
-          <AiSohbet v-else-if="birKezAcildi" ref="sohbet" kompakt @olusturuldu="seyahatOlustu" />
+          <AiSohbet v-else-if="birKezAcildi" ref="sohbet" kompakt :trip-id="seyahatId" @olusturuldu="seyahatOlustu" />
         </div>
       </section>
     </Transition>

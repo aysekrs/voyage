@@ -18,6 +18,9 @@ interface Oneri {
   budget_fit_score: number | string
   overall_score: number | string
   is_selected: boolean
+  // 6. hafta (Kişi B): "Bu şehir neden uygun?"
+  ai_explanation?: string | null
+  ai_explanation_source?: 'llm' | 'kural' | null
 }
 
 const props = defineProps<{ tripId: number; isOwner: boolean }>()
@@ -29,6 +32,7 @@ const hesaplaniyor = ref(false)
 const secilenId = ref<number | null>(null)
 const hata = ref('')
 const hepsiniGoster = ref(false)
+const aciklamaYaziliyor = ref(false)
 
 const ILK_GOSTERILEN = 6
 
@@ -91,6 +95,27 @@ async function hesapla() {
   } finally {
     hesaplaniyor.value = false
   }
+  if (oneriler.value.length) aciklamalariIyilestir()
+}
+
+// 6. hafta (Kişi B): kartlar hemen kurallarla yazılmış açıklamayla gelir;
+// arkadan yapay zekâ ilk şehirler için daha doğal açıklama yazar.
+// Hata olursa kurallarla yazılan açıklama kalır, kullanıcıya hata gösterilmez.
+async function aciklamalariIyilestir() {
+  aciklamaYaziliyor.value = true
+  try {
+    const veri = await istek(`/api/trips/${props.tripId}/options/aciklama`, 'POST')
+    const yeni = new Map<number, string>(
+      (veri.explanations ?? []).map((a: { id: number; ai_explanation: string }) => [a.id, a.ai_explanation])
+    )
+    oneriler.value = oneriler.value.map(o =>
+      yeni.has(o.id) ? { ...o, ai_explanation: yeni.get(o.id), ai_explanation_source: 'llm' } : o
+    )
+  } catch {
+    // sessizce geç
+  } finally {
+    aciklamaYaziliyor.value = false
+  }
 }
 
 async function sec(oneri: Oneri) {
@@ -117,7 +142,8 @@ onMounted(getir)
         {{ oneriler.length }} şehir genel puana göre sıralandı.
         Genel puan = %60 ilgi alanı uyumu + %40 bütçe uyumu.
       </p>
-      <p v-else-if="!yukleniyor" class="aciklama">
+      <p v-if="aciklamaYaziliyor" class="aciklama ai-yaziyor">✨ Yapay zekâ açıklamaları yazıyor…</p>
+      <p v-else-if="!oneriler.length && !yukleniyor" class="aciklama">
         Henüz öneri hesaplanmadı. Bütçene ve ilgi alanlarına göre
         tüm şehirleri hesaplamak için butona bas.
       </p>
@@ -160,6 +186,11 @@ onMounted(getir)
             <span>puan</span>
           </div>
         </header>
+
+        <p v-if="oneri.ai_explanation" class="neden">
+          <span class="neden-baslik">{{ oneri.ai_explanation_source === 'llm' ? '✨ ' : '' }}Neden {{ oneri.city }}?</span>
+          {{ oneri.ai_explanation }}
+        </p>
 
         <div class="rakamlar">
           <div>
@@ -226,6 +257,28 @@ onMounted(getir)
 </template>
 
 <style scoped>
+.neden {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f5f2fc;
+  color: #4a4f63;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.neden-baslik {
+  display: block;
+  margin-bottom: 2px;
+  color: #6d5aa6;
+  font-weight: 800;
+}
+
+.ai-yaziyor {
+  color: #6d5aa6;
+  font-weight: 700;
+}
+
 .oneriler {
   display: grid;
   gap: 16px;
