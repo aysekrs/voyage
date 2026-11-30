@@ -816,6 +816,8 @@ def update_trip(
                         WHEN status = 'taslak' THEN 'planlandı'
                         ELSE status
                     END,
+                    -- Tarih/bütçe/kişi değişti: kayıtlı öneriler artık eski
+                    options_stale = true,
                     updated_at = NOW()
                 WHERE id = %s
                   AND EXISTS (
@@ -981,6 +983,16 @@ def update_preferences(
             )
         ).fetchone()
 
+        # Tercih puanları değişti: kullanıcının seyahatlerindeki öneri puanları eski
+        db.execute(
+            """
+            UPDATE trips SET options_stale = true
+            WHERE id IN (SELECT trip_id FROM trip_members
+                         WHERE user_id = %s AND role = 'owner')
+            """,
+            (user_id,),
+        )
+
         db.commit()
 
     return row
@@ -1049,6 +1061,8 @@ def save_trip_flight(
                     data.data_source
                 )
             ).fetchone()
+            # Yeni uçuş önerilerdeki fiyatları değiştirir
+            db.execute("UPDATE trips SET options_stale = true WHERE id = %s", (trip_id,))
 
     return flight
 
@@ -1111,6 +1125,8 @@ def save_trip_accommodation(
                     data.data_source
                 )
             ).fetchone()
+            # Yeni otel önerilerdeki fiyatları değiştirir
+            db.execute("UPDATE trips SET options_stale = true WHERE id = %s", (trip_id,))
 
     return accommodation
 
@@ -1143,3 +1159,8 @@ app.include_router(aciklama_router)
 import dashboard_routes  # noqa: E402
 
 dashboard_routes.register(app, conn, current_user)
+
+# İyileştirmeler - Favori şehirler, seyahat katılımcıları, şehir merkezi, bkz. ek_routes.py
+import ek_routes  # noqa: E402
+
+ek_routes.register(app, conn, current_user)
