@@ -174,8 +174,11 @@ watch(
 <template>
   <section class="trip-detail">
 
-    <div v-if="yukleniyor" class="detail-state">
-      Seyahat bilgileri yükleniyor...
+    <div v-if="yukleniyor" class="iskelet-alan" aria-busy="true" aria-label="Seyahat bilgileri yükleniyor">
+      <div class="v-iskelet" style="height: 260px; border-radius: 22px" />
+      <div class="iskelet-paneller">
+        <div v-for="n in 3" :key="n" class="v-iskelet" style="height: 130px; border-radius: 24px" />
+      </div>
     </div>
 
     <div v-else-if="hata" class="detail-state error-state">
@@ -719,6 +722,13 @@ watch(
 
 .ozet-link:hover {
   background: white;
+}
+
+.iskelet-paneller {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
 }
 
 /* Bütçe / hava / kişiler panelleri */

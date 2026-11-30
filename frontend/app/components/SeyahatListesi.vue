@@ -178,8 +178,8 @@ onMounted(seyahatleriGetir)
     </div>
 
     <!-- Durum mesajları -->
-    <div v-if="yukleniyor" class="state-box">
-      Seyahatlerin yükleniyor...
+    <div v-if="yukleniyor" class="iskelet-liste" aria-busy="true" aria-label="Seyahatlerin yükleniyor">
+      <div v-for="n in 3" :key="n" class="v-iskelet" style="height: 120px; border-radius: 20px" />
     </div>
 
     <div v-if="hata" class="state-box error-box" role="alert">
@@ -306,6 +306,11 @@ onMounted(seyahatleriGetir)
 </template>
 
 <style scoped>
+.iskelet-liste {
+  display: grid;
+  gap: 14px;
+}
+
 .trips-page {
   --ink: #293042;
   --muted: #758097;
