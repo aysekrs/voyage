@@ -39,10 +39,10 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 122,Anvers,Meir Caddesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
 247,Asvan,Philae Tapınağı,ucretli,550,EGP,https://egymonuments.gov.eg/archaeological-sites/philae/,2026-12-01,Yabancı yetişkin
 248,Asvan,Asvan Botanik Bahçesi,arastirilacak,,,,,
-201,Barselona,Sagrada Família,arastirilacak,,,,,
-202,Barselona,Park Güell,arastirilacak,,,,,
-203,Barselona,Casa Batlló,arastirilacak,,,,,
-204,Barselona,La Pedrera,arastirilacak,,,,,
+201,Barselona,Sagrada Família,ucretli,26,EUR,https://sagradafamilia.org/en/prices,2026-12-01,Temel bilet (sesli rehber uygulaması dahil)
+202,Barselona,Park Güell,ucretli,18,EUR,https://parkguell.barcelona/en/planning-your-visit/prices-and-times,2026-12-01,"Genel giriş, anıtsal alan"
+203,Barselona,Casa Batlló,ucretli,29,EUR,https://www.casabatllo.es/en/online-tickets/,2026-12-01,"En düşük online bilet (""from"")"
+204,Barselona,La Pedrera,ucretli,29,EUR,https://www.lapedrera.com/en,2026-12-01,"En düşük gündüz bileti (""from"")"
 205,Barselona,La Boqueria Pazarı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: pazar
 206,Barselona,Barceloneta Plajı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: halk plajı
 207,Barselona,Gotik Mahalle,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
@@ -51,7 +51,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 77,Berlin,Reichstag Binası,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: kubbe ziyareti ücretsiz, önceden kayıt gerekir"
 78,Berlin,Berlin Duvarı Anıtı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava anıt alanı
 79,Berlin,East Side Gallery,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava galeri
-80,Berlin,Müze Adası,arastirilacak,,,,,
+80,Berlin,Müze Adası,ucretli,24,EUR,https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/plan-your-visit/tickets-admission/,2026-12-01,"Museumsinsel günlük bileti, tüm müzeler"
 81,Berlin,Tiergarten,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 82,Berlin,Tempelhofer Feld,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 83,Berlin,Kreuzberg,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
@@ -182,8 +182,8 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 43,Lyon,Vieux Lyon,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
 44,Lyon,Les Halles de Lyon Paul Bocuse,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: yemek pazarı
 45,Lyon,Parc de la Tête d'Or,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
-209,Madrid,Prado Müzesi,arastirilacak,,,,,
-210,Madrid,Kraliyet Sarayı,arastirilacak,,,,,
+209,Madrid,Prado Müzesi,ucretli,15,EUR,https://www.museodelprado.es/en/visit/opening-times-and-prices,2026-12-01,Genel giriş; kapanıştan önceki son 2 saat koleksiyon ücretsiz
+210,Madrid,Kraliyet Sarayı,ucretli,18,EUR,https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid,2026-12-01,Standart bireysel giriş (rehbersiz)
 211,Madrid,Retiro Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 212,Madrid,Plaza Mayor,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 213,Madrid,Mercado de San Miguel,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: yemek pazarı
@@ -251,9 +251,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 194,Porto,Jardins do Palácio de Cristal,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 195,Porto,Galerias de Paris Caddesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
 100,Potsdam,Sanssouci Sarayı,arastirilacak,,,,,
-51,Roma,Kolezyum,arastirilacak,,,,,
-52,Roma,Roma Forumu,arastirilacak,,,,,
-53,Roma,Pantheon,arastirilacak,,,,,
+51,Roma,Kolezyum,ucretli,18,EUR,https://colosseo.it/en/tickets/24h-only-arena/,2026-12-01,24 saatlik bilet: Kolezyum + Roma Forumu + Palatin
+52,Roma,Roma Forumu,ucretsiz,0,EUR,https://colosseo.it/en/tickets/24h-only-arena/,2026-12-01,Kolezyum 24 saatlik biletine dahil; çift sayılmasın diye 0
+53,Roma,Pantheon,ucretli,7,EUR,https://direzionemuseiroma.cultura.gov.it/en/pantheon/,2026-12-01,1 Temmuz 2026 itibarıyla tam bilet
 54,Roma,Trevi Çeşmesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: çeşme
 55,Roma,İspanyol Merdivenleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: merdiven/meydan
 56,Roma,Villa Borghese Bahçeleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
@@ -289,25 +289,25 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 66,Venedik,Büyük Kanal,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kanal
 38,Versay,Versay Sarayı,arastirilacak,,,,,
 39,Versay,Versay Sarayı Bahçeleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: bahçeler (müzikli çeşme günleri hariç ücretsiz)
-251,Viyana,Schönbrunn Sarayı,arastirilacak,,,,,
-252,Viyana,Belvedere Sarayı,arastirilacak,,,,,
+251,Viyana,Schönbrunn Sarayı,ucretli,42,EUR,https://www.schoenbrunn.at/en/,2026-12-01,Palace Ticket
+252,Viyana,Belvedere Sarayı,ucretli,23,EUR,https://www.belvedere.at/en/visit/upper-belvedere,2026-12-01,Üst Belvedere tek giriş
 253,Viyana,Aziz Stefan Katedrali,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: katedral girişi ücretsiz (rehberli tur/kule ücretli)
-254,Viyana,Hofburg Sarayı,arastirilacak,,,,,
-255,Viyana,Viyana Devlet Operası,arastirilacak,,,,,
+254,Viyana,Hofburg Sarayı,ucretli,27,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Sisi Müzesi + İmparatorluk Daireleri biletiyle aynı
+255,Viyana,Viyana Devlet Operası,ucretli,18,EUR,https://www.wiener-staatsoper.at/en/guided-tours/,2026-12-01,"Standart rehberli tur, yetişkin (27+)"
 256,Viyana,Prater,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: eğlence parkı alanı (oyuncaklar ayrıca ücretli)
 257,Viyana,Naschmarkt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
 258,Viyana,Stadtpark,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 259,Viyana,MuseumsQuartier,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kültür kompleksi avlusu
 260,Viyana,Graben,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
 261,Viyana,Donauinsel,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: ada/park
-277,Viyana,Albertina,arastirilacak,,,,,
-285,Viyana,Spanische Hofreitschule,arastirilacak,,,,,
-290,Viyana,Jüdisches Museum Wien,arastirilacak,,,,,
-294,Viyana,Sisi Museum,arastirilacak,,,,,
+277,Viyana,Albertina,ucretli,20.9,EUR,https://shop.albertina.at/en/tickets/admission/,2026-12-01,Albertina tek giriş
+285,Viyana,Spanische Hofreitschule,ucretli,17,EUR,https://www.srs.at/en/,2026-12-01,"Sabah antrenmanı izleme, en düşük (""from"")"
+290,Viyana,Jüdisches Museum Wien,ucretli,12,EUR,http://www.jmw.at/de/besucherinfo,2026-12-01,Tek bilet iki mekânı kapsar (4 gün geçerli)
+294,Viyana,Sisi Museum,ucretli,27,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Sisi Müzesi + İmparatorluk Daireleri + Gümüş Koleksiyonu
 299,Viyana,Architekturzentrum Wien,arastirilacak,,,,,
-303,Viyana,Kaisergruft,arastirilacak,,,,,
+303,Viyana,Kaisergruft,ucretli,15,EUR,https://www.kaisergruft.at/en/,2026-12-01,Yetişkin giriş
 306,Viyana,Heldenplatz,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-310,Viyana,Kaiserliche Schatzkammer,arastirilacak,,,,,
+310,Viyana,Kaiserliche Schatzkammer,ucretli,16,EUR,https://www.kaiserliche-schatzkammer.at/en/visit/visitors-information/entrance-fees/,2026-12-01,Online fiyat (gişede 18 €)
 312,Viyana,Literaturmuseum,arastirilacak,,,,,
 313,Viyana,Café Central,arastirilacak,,,,,
 317,Viyana,Arnold Schönberg Center,arastirilacak,,,,,
