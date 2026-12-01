@@ -8,7 +8,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 132,Amsterdam,Albert Cuyp Pazarı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
 133,Amsterdam,De Pijp,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 134,Amsterdam,NEMO Bilim Müzesi,ucretli,21.5,EUR,https://tickets.nemosciencemuseum.nl/en/tickets,2026-12-01,18 yaş ve üstü
-135,Amsterdam,A'DAM Lookout,arastirilacak,,,,,
+135,Amsterdam,A'DAM Lookout,ucretli,16.5,EUR,https://www.adamlookout.com/en/tickets/,2026-12-01,"Online (gişede 18,50 €)"
 282,Amsterdam,Museum Van Loon,arastirilacak,,,,,
 283,Amsterdam,Houseboat Museum,arastirilacak,,,,,
 287,Amsterdam,Rembrandthuis,ucretli,19.5,EUR,https://www.rembrandthuis.nl/en/plan-your-visit/,2026-12-01,"Sitede ""19,50 €'dan başlayan"" bilet"
@@ -35,7 +35,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 18,Antalya,Konyaaltı Plajı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: halk plajı
 119,Anvers,Grote Markt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 120,Anvers,Anvers Merkez İstasyonu,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tren istasyonu
-121,Anvers,MAS Müzesi,arastirilacak,,,,,
+121,Anvers,MAS Müzesi,ucretli,10,EUR,https://mas.be/en/page/tickets,2026-12-01,Yetişkin; bulvar ve panorama ücretsiz
 122,Anvers,Meir Caddesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
 247,Asvan,Philae Tapınağı,ucretli,550,EGP,https://egymonuments.gov.eg/archaeological-sites/philae/,2026-12-01,Yabancı yetişkin
 248,Asvan,Asvan Botanik Bahçesi,arastirilacak,,,,,
@@ -56,7 +56,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 82,Berlin,Tempelhofer Feld,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 83,Berlin,Kreuzberg,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 84,Berlin,Markthalle Neun,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: yemek pazarı
-279,Berlin,Museum für Naturkunde,arastirilacak,,,,,
+279,Berlin,Museum für Naturkunde,ucretli,11,EUR,https://www.museumfuernaturkunde.berlin/en/plan-your-visit/,2026-12-01,Yetişkin
 284,Berlin,Stasimuseum,arastirilacak,,,,,
 288,Berlin,Berliner Unterwelten-Museum,arastirilacak,,,,,
 292,Berlin,Deutschlandmuseum,arastirilacak,,,,,
@@ -76,25 +76,25 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 363,Berlin,Geschichtsspeicher Fichtebunker,arastirilacak,,,,,
 364,Berlin,Luisenbad,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kütüphane
 370,Berlin,Polizeimuseum,arastirilacak,,,,,
-373,Berlin,Panoramapunkt,arastirilacak,,,,,
+373,Berlin,Panoramapunkt,ucretli,9,EUR,https://panoramapunkt.de/en/prices-tickets/,2026-12-01,Standart
 166,Bern,Zytglogge Saat Kulesi,arastirilacak,,,,,
 167,Bern,Bern Eski Şehir,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi şehir merkezi
 168,Bern,Gül Bahçesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
-225,Bilbao,Guggenheim Müzesi,arastirilacak,,,,,
+225,Bilbao,Guggenheim Müzesi,ucretli,15,EUR,https://tickets.guggenheim-bilbao.eus/,2026-12-01,"Genel giriş, sesli rehber dahil"
 50,Bordeaux,Place de la Bourse,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 197,Braga,Bom Jesus do Monte,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kutsal alan (füniküler ayrıca ücretli)
 110,Brugge,Brugge Markt Meydanı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-111,Brugge,Belfort Kulesi,arastirilacak,,,,,
+111,Brugge,Belfort Kulesi,ucretli,15,EUR,https://www.museabrugge.be/en/visit/locations/belfort,2026-12-01,Kış sezonu (yaz ve hafta sonu 16 €)
 112,Brugge,Minnewater Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 113,Brugge,Rozenhoedkaai,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: rıhtım
 114,Brugge,Begijnhof,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: avlu ve bahçe
 101,Brüksel,Grand-Place,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-102,Brüksel,Atomium,arastirilacak,,,,,
+102,Brüksel,Atomium,ucretli,17,EUR,https://atomium.be/atomium-price,2026-12-01,"Yetişkin, Design Museum dahil"
 103,Brüksel,Manneken Pis,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: heykel/sokak
 104,Brüksel,Kraliyet Galerileri Saint-Hubert,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: pasaj
 105,Brüksel,Cinquantenaire Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 106,Brüksel,Mont des Arts,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park/teras
-107,Brüksel,Magritte Müzesi,arastirilacak,,,,,
+107,Brüksel,Magritte Müzesi,ucretli,13,EUR,https://fine-arts-museum.be/en/visit/planning-my-visit/admission-prices,2026-12-01,Magritte Müzesi tek
 108,Brüksel,Sablon Meydanı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 109,Brüksel,Place Saint-Géry,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 169,Cenevre,Jet d'Eau,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl kıyısı
@@ -104,9 +104,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 75,Como,Como Gölü Kıyısı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl kıyısı
 238,Dahşur,Kırmızı Piramit,ucretli,200,EGP,https://egymonuments.gov.eg/en/archaeological-sites/dahshur/,2026-12-01,"Yabancı yetişkin, Dahşur alanı"
 147,Delft,Delft Markt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-124,Dinant,Dinant Kalesi,arastirilacak,,,,,
-95,Dresden,Frauenkirche,arastirilacak,,,,,
-96,Dresden,Zwinger Sarayı,arastirilacak,,,,,
+124,Dinant,Dinant Kalesi,ucretli,15,EUR,https://www.citadellededinant.be/en/tarifs-horaires,2026-12-01,HistoPad dahil; teleferik bakımda
+95,Dresden,Frauenkirche,ucretsiz,0,EUR,https://www.frauenkirche-dresden.de/welcome,2026-12-01,Açık kilise saatlerinde giriş ücretsiz; kubbe ayrı ücretli
+96,Dresden,Zwinger Sarayı,ucretli,18,EUR,https://www.skd.museum/en/besuch/zwinger-mit-semperbau/,2026-12-01,"Zwinger bileti, tüm müzeler"
 249,Ebu Simbel,Ebu Simbel Tapınakları,ucretli,750,EGP,https://egymonuments.gov.eg/archaeological-sites/abu-simbel/,2026-12-01,Yabancı yetişkin (22 Şubat ve 22 Ekim 1200 EGP)
 200,Faro,Ria Formosa Doğa Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: doğa parkı
 59,Floransa,Uffizi Galerisi,ucretli,25,EUR,https://www.uffizi.it/en/tickets,2026-12-01,Gün içinde alınan tek bilet (önceden alınırsa 29 €)
@@ -114,9 +114,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 61,Floransa,Ponte Vecchio,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: köprü
 62,Floransa,Piazzale Michelangelo,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: seyir terası
 98,Frankfurt,Römerberg,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-99,Frankfurt,Palmengarten,arastirilacak,,,,,
+99,Frankfurt,Palmengarten,ucretli,10,EUR,https://www.palmengarten.de/de/ihr-besuch/palmengarten.html,2026-12-01,Sergi nedeniyle 7 Şubat 2027ye kadar 10 € (normalde 9 €)
 25,Gaziantep,Zeugma Mozaik Müzesi,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2047-gaziantep-zeugma-mosaic-museum/2047/4,2026-12-01,T.C. vatandaşı yetişkin
-115,Gent,Gravensteen Kalesi,arastirilacak,,,,,
+115,Gent,Gravensteen Kalesi,ucretli,15,EUR,https://historischehuizen.stad.gent/en/gravensteen/bezoek/plan-je-bezoek/information-prices,2026-12-01,"Bireysel, sesli rehber dahil"
 116,Gent,Graslei ve Korenlei,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: rıhtım
 117,Gent,Saint Bavo Katedrali,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: katedral girişi ücretsiz (Gent Sunağı ücretli)
 118,Gent,Patershol,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
@@ -126,20 +126,20 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 219,Granada,Elhamra Sarayı,ucretli,21,EUR,https://www.alhambra-patronato.es/notas-prensa/la-alhambra-actualiza-sus-tarifas-en-agosto,2026-12-01,Alhambra General gündüz bileti
 220,Granada,Albaicín,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
 272,Graz,Schlossberg,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tepe/park (yürüyerek)
-273,Graz,Kunsthaus Graz,arastirilacak,,,,,
-162,Grindelwald,First Cliff Walk,arastirilacak,,,,,
+273,Graz,Kunsthaus Graz,ucretli,13,EUR,https://www.museum-joanneum.at/en/kunsthaus-graz/your-visit/admission,2026-12-01,"Yetişkin, günlük"
+162,Grindelwald,First Cliff Walk,ucretli,38,CHF,https://www.jungfrau.ch/en-gb/grindelwaldfirst/,2026-12-01,"First teleferiği, en düşük (""from""); Cliff Walk ücretsiz, teleferik gerekli"
 163,Grindelwald,Bachalpsee,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl (yürüyüş yolu)
 145,Haarlem,Grote Markt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-146,Haarlem,Frans Hals Müzesi,arastirilacak,,,,,
+146,Haarlem,Frans Hals Müzesi,ucretli,18.5,EUR,https://franshalsmuseum.nl/en/tickets-and-opening-hours,2026-12-01,Yetişkin
 271,Hallstatt,Hallstatt Eski Şehir,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi köy merkezi
 89,Hamburg,Elbphilharmonie,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: Plaza seyir terası ücretsiz
 90,Hamburg,Speicherstadt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi depo bölgesi
 91,Hamburg,Planten un Blomen,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 92,Hamburg,Reeperbahn,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
 267,Innsbruck,Altın Çatı,arastirilacak,,,,,
-268,Innsbruck,Bergisel Kayakla Atlama Tepesi,arastirilacak,,,,,
-269,Innsbruck,Nordkette,arastirilacak,,,,,
-160,Interlaken,Harder Kulm,arastirilacak,,,,,
+268,Innsbruck,Bergisel Kayakla Atlama Tepesi,ucretli,12,EUR,https://www.bergisel.info/at/ticketshop.php,2026-12-01,"Stadyum + asansör, yetişkin online"
+269,Innsbruck,Nordkette,ucretli,59,EUR,https://nordkette.com/en/service/tariffs/,2026-12-01,Innsbruck-Hafelekar gidiş-dönüş
+160,Interlaken,Harder Kulm,ucretli,22,CHF,https://www.jungfrau.ch/en-gb/harder-kulm/,2026-12-01,"Harderbahn, en düşük (""from"")"
 161,Interlaken,Höhematte Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 226,Kahire,Mısır Müzesi,ucretli,550,EGP,https://egymonuments.gov.eg/en/museums/egyptian-museum,2026-12-01,Yabancı yetişkin
 227,Kahire,Kahire Kalesi,ucretli,200,EGP,https://egymonuments.gov.eg/en/museums/national-military-museum/,2026-12-01,"Yabancı yetişkin, Kahire Kalesi alan bileti"
@@ -152,15 +152,15 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 93,Köln,Köln Katedrali,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: katedral girişi ücretsiz (kule ücretli)
 94,Köln,Hohenzollern Köprüsü,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: köprü
 199,Lagos,Praia do Camilo,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: halk plajı
-140,Lahey,Mauritshuis,arastirilacak,,,,,
+140,Lahey,Mauritshuis,ucretli,21,EUR,https://www.mauritshuis.nl/en/visit/groups-and-guided-tours,2026-12-01,Yetişkin 2026
 141,Lahey,Binnenhof,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: avlu
 142,Lahey,Scheveningen Plajı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: halk plajı
 164,Lauterbrunnen,Staubbach Şelalesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: şelale (açık alan)
-165,Lauterbrunnen,Trümmelbach Şelaleleri,arastirilacak,,,,,
+165,Lauterbrunnen,Trümmelbach Şelaleleri,ucretli,18,CHF,https://www.truemmelbachfaelle.ch/e/information_anreise.html,2026-12-01,Yetişkin; Nisan-Kasım açık
 148,Leiden,Hortus Botanicus,arastirilacak,,,,,
 123,Leuven,Grote Markt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
-274,Linz,Ars Electronica Center,arastirilacak,,,,,
-149,Lisse,Keukenhof Bahçeleri,arastirilacak,,,,,
+274,Linz,Ars Electronica Center,ucretli,14,EUR,https://ars.electronica.art/center/en/faq/,2026-12-01,"Yetişkin, 24 saat geçerli"
+149,Lisse,Keukenhof Bahçeleri,ucretli,21,EUR,https://www.keukenhof.nl/en/visit/order-your-tickets,2026-12-01,Online en düşük (gişede 27 €); yalnızca Mart-Mayıs açık
 176,Lizbon,Belém Kulesi,ucretli,15,EUR,https://www.museusemonumentos.pt/en/pagina/tickets,2026-12-01,Normal bilet
 177,Lizbon,Jerónimos Manastırı,ucretli,18,EUR,https://www.museusemonumentos.pt/en/pagina/tickets,2026-12-01,Normal bilet
 178,Lizbon,São Jorge Kalesi,ucretli,17,EUR,https://castelodesaojorge.pt/en/plan-your-visit/choose-your-ticket/,2026-12-01,Yetişkin
@@ -170,7 +170,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 182,Lizbon,Bairro Alto,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 183,Lizbon,Parque Eduardo VII,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 184,Lizbon,LX Factory,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: alışveriş/sanat alanı
-172,Lozan,Olimpiyat Müzesi,arastirilacak,,,,,
+172,Lozan,Olimpiyat Müzesi,ucretli,20,CHF,https://www.olympics.com/museum/visit/practical-information/,2026-12-01,"Tüm sergiler, yetişkin 16+"
 243,Luksor,Karnak Tapınağı,ucretli,600,EGP,https://egymonuments.gov.eg/en/archaeological-sites/karnak,2026-12-01,"Yabancı yetişkin, Karnak Tapınağı"
 244,Luksor,Luksor Tapınağı,ucretli,500,EGP,https://egymonuments.gov.eg/en/monuments/luxor-temple,2026-12-01,Yabancı yetişkin
 245,Luksor,Krallar Vadisi,ucretli,750,EGP,https://egymonuments.gov.eg/en/archaeological-sites/valley-of-the-kings,2026-12-01,Yabancı yetişkin
@@ -178,7 +178,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 156,Luzern,Kapellbrücke,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: köprü
 157,Luzern,Aslan Anıtı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 158,Luzern,Luzern Gölü,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl kıyısı
-159,Luzern,İsviçre Ulaşım Müzesi,arastirilacak,,,,,
+159,Luzern,İsviçre Ulaşım Müzesi,ucretli,37,CHF,https://www.verkehrshaus.ch/en/your-visit/plan-a-visit/prices-and-tickets,2026-12-01,Müze girişi (günlük kart 62 CHF)
 43,Lyon,Vieux Lyon,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
 44,Lyon,Les Halles de Lyon Paul Bocuse,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: yemek pazarı
 45,Lyon,Parc de la Tête d'Or,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
@@ -194,13 +194,13 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 67,Milano,Duomo di Milano,ucretli,22,EUR,https://ticket.duomomilano.it/en/eventi/duomo-terraces-museum-stairs/,2026-12-01,Combo: katedral + merdivenle teras + müze
 68,Milano,Galleria Vittorio Emanuele II,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: pasaj
 69,Milano,Navigli,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kanal bölgesi
-173,Montreux,Chillon Şatosu,arastirilacak,,,,,
+173,Montreux,Chillon Şatosu,ucretli,15,CHF,https://www.chillon.ch/en/visit/,2026-12-01,Yetişkin 16+; 2027den itibaren 18 CHF
 22,Muğla,Ölüdeniz,arastirilacak,,,,,
 23,Muğla,Saklıkent Kanyonu,arastirilacak,,,,,
 224,Málaga,Alcazaba,arastirilacak,,,,,
 85,Münih,Marienplatz,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 86,Münih,Englischer Garten,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
-87,Münih,Nymphenburg Sarayı,arastirilacak,,,,,
+87,Münih,Nymphenburg Sarayı,ucretli,16,EUR,https://www.schloss-nymphenburg.de/englisch/tourist/admiss.htm,2026-12-01,Gesamtkarte kış (yaz 20 €)
 88,Münih,Viktualienmarkt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
 125,Namur,Namur Kalesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kale alanı (yer altı galerileri ayrıca ücretli)
 71,Napoli,Napoli Tarihi Merkezi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi merkez
@@ -250,7 +250,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 193,Porto,Palácio da Bolsa,arastirilacak,,,,,
 194,Porto,Jardins do Palácio de Cristal,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 195,Porto,Galerias de Paris Caddesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
-100,Potsdam,Sanssouci Sarayı,arastirilacak,,,,,
+100,Potsdam,Sanssouci Sarayı,ucretli,14,EUR,https://www.spsg.de/en/palaces-gardens/object/sanssouci-palace,2026-12-01,Tek bilet (sanssouci+ 22 €)
 51,Roma,Kolezyum,ucretli,18,EUR,https://colosseo.it/en/tickets/24h-only-arena/,2026-12-01,24 saatlik bilet: Kolezyum + Roma Forumu + Palatin
 52,Roma,Roma Forumu,ucretsiz,0,EUR,https://colosseo.it/en/tickets/24h-only-arena/,2026-12-01,Kolezyum 24 saatlik biletine dahil; çift sayılmasın diye 0
 53,Roma,Pantheon,ucretli,7,EUR,https://direzionemuseiroma.cultura.gov.it/en/pantheon/,2026-12-01,1 Temmuz 2026 itibarıyla tam bilet
@@ -265,9 +265,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 139,Rotterdam,Museumpark,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 237,Sakkara,Basamaklı Piramit,ucretli,600,EGP,https://egymonuments.gov.eg/en/archaeological-sites/saqqara,2026-12-01,"Yabancı yetişkin, Sakkara alan bileti (Djoser piramidinin içi ayrıca 280 EGP)"
 263,Salzburg,Mirabell Sarayı ve Bahçeleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: saray bahçeleri
-264,Salzburg,Mozart'ın Doğduğu Ev,arastirilacak,,,,,
+264,Salzburg,Mozart'ın Doğduğu Ev,ucretli,18,EUR,https://mozarteum.at/en/mozart-museums/mozarts-birthplace,2026-12-01,Yetişkin (Wohnhaus ile kombi 25 €)
 265,Salzburg,Getreidegasse,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
-266,Salzburg,Hellbrunn Sarayı,arastirilacak,,,,,
+266,Salzburg,Hellbrunn Sarayı,ucretli,16.5,EUR,https://www.hellbrunn.at/en/info/opening-hours-prices-arrival,2026-12-01,"Su oyunları + saray, 2026; kışın kapalı"
 215,Sevilla,Sevilla Alcázar Sarayı,ucretli,15.5,EUR,https://alcazarsevilla.org/prepara-la-visita/,2026-12-01,Genel giriş
 216,Sevilla,Sevilla Katedrali,ucretli,13,EUR,https://www.catedraldesevilla.es/en/cultural-visit/schedules-and-rates/,2026-12-01,"Katedral + Giralda, online (gişede 14 €)"
 217,Sevilla,Plaza de España,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
@@ -278,7 +278,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 188,Sintra,Monserrate Sarayı,ucretli,12,EUR,https://www.parquesdesintra.pt/en/parks-monuments/park-and-palace-of-monserrate/,2026-12-01,"Park + saray, yetişkin"
 74,Sorrento,Marina Grande,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: liman
 49,Strazburg,Petite France,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
-143,Utrecht,Dom Kulesi,arastirilacak,,,,,
+143,Utrecht,Dom Kulesi,ucretli,14.5,EUR,https://www.domtoren.nl/en/plan-your-visit/prices/,2026-12-01,"Yetişkin, merdivenle tur"
 144,Utrecht,Oudegracht,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kanal
 221,Valensiya,Bilim ve Sanat Şehri,arastirilacak,,,,,
 222,Valensiya,Turia Bahçeleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
@@ -319,9 +319,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 353,Viyana,Pfadfindermuseum,arastirilacak,,,,,
 368,Viyana,Bezirksmuseum Hernals,arastirilacak,,,,,
 372,Viyana,Hundertwasserhaus,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: bina dış cephesi
-275,Wachau,Melk Manastırı,arastirilacak,,,,,
+275,Wachau,Melk Manastırı,ucretli,16,EUR,https://www.stiftmelk.at/en/visit-experience/opening-hours-prices-guided-tours/,2026-12-01,"Yetişkin, 2026"
 150,Zaandam,Zaanse Schans,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava köy alanı (içindeki müzeler ayrıca ücretli)
-174,Zermatt,Gornergrat,arastirilacak,,,,,
+174,Zermatt,Gornergrat,ucretli,96,CHF,https://www.gornergrat.ch/en/pages/faq-tickets,2026-12-01,"Zermatt-Gornergrat gidiş-dönüş, kış sezonu (yaz 132 CHF)"
 175,Zermatt,Matterhorn Müzesi,arastirilacak,,,,,
 151,Zürih,Zürih Gölü,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl kıyısı
 152,Zürih,Grossmünster,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kilise girişi ücretsiz (kule ücretli)
@@ -338,11 +338,11 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 8,İstanbul,Ortaköy Sahili,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: sahil
 9,İstanbul,Yıldız Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 10,İstanbul,Kadıköy Çarşısı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: çarşı
-276,İstanbul,Miniatürk Müzesi,arastirilacak,,,,,
+276,İstanbul,Miniatürk Müzesi,ucretli,330,TRY,https://www.yenicaggazetesi.com/ibbden-muzelere-ozel-yaz-kampanyasi-1044916h.htm,2026-12-01,"Yerli tekil giriş (İBB açıklaması, haber kaynağı)"
 278,İstanbul,ARTER,arastirilacak,,,,,
-280,İstanbul,Masumiyet Müzesi,arastirilacak,,,,,
+280,İstanbul,Masumiyet Müzesi,ucretli,375,TRY,https://www.ekonomist.com.tr/kultur/masumiyet-muzesi-gercek-mi-iste-muzenin-ucret-bilgileri-ve-ziyaret-saatleri-71143,2026-12-01,T.C. vatandaşı tam bilet (haber kaynağı)
 297,İstanbul,Adam Mickiewicz Müzesi,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: müze evi, giriş ücretsiz"
-304,İstanbul,Yıldız Sarayı,arastirilacak,,,,,
+304,İstanbul,Yıldız Sarayı,ucretli,850,TRY,https://www.gazetebirlik.com/kultur-sanat/miili-saraylarda-yeni-tarife-donemi-basladi/288202,2026-12-01,"Milli Saraylar tarifesi (2025; Mayıs 2026da güncellendi, kontrol edilmeli)"
 323,İstanbul,Bayram Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
 326,İstanbul,Kara Mustafa Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
 328,İstanbul,Osmanlı Bankası Müzesi,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: SALT Galata içinde, giriş ücretsiz"
@@ -352,7 +352,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 345,İstanbul,Milyon Taşı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 346,İstanbul,Hatice Turhan Sultan Türbesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: türbe
 349,İstanbul,Koca Sinan Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
-354,İstanbul,Askeri Müze,arastirilacak,,,,,
+354,İstanbul,Askeri Müze,ucretli,160,TRY,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,2026-12-01,DİKKAT: 1 Haziran 2026dan itibaren restorasyon için kapalı
 356,İstanbul,Yılanlı Sütun,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 359,İstanbul,Yıldız Seramik Fabrikası,arastirilacak,,,,,
 360,İstanbul,İstanbul Fotoğraf Müzesi,arastirilacak,,,,,
