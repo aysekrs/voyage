@@ -157,7 +157,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 142,Lahey,Scheveningen Plajı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: halk plajı
 164,Lauterbrunnen,Staubbach Şelalesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: şelale (açık alan)
 165,Lauterbrunnen,Trümmelbach Şelaleleri,ucretli,18,CHF,https://www.truemmelbachfaelle.ch/e/information_anreise.html,2026-12-01,Yetişkin; Nisan-Kasım açık
-148,Leiden,Hortus Botanicus,arastirilacak,,,,,
+148,Leiden,Hortus Botanicus,ucretli,13.5,EUR,https://tickets.hortusleiden.nl/en/tickets,2026-12-01,Online (gişede 14 €)
 123,Leuven,Grote Markt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 274,Linz,Ars Electronica Center,ucretli,14,EUR,https://ars.electronica.art/center/en/faq/,2026-12-01,"Yetişkin, 24 saat geçerli"
 149,Lisse,Keukenhof Bahçeleri,ucretli,21,EUR,https://www.keukenhof.nl/en/visit/order-your-tickets,2026-12-01,Online en düşük (gişede 27 €); yalnızca Mart-Mayıs açık
@@ -274,13 +274,13 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 218,Sevilla,Triana,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 185,Sintra,Pena Sarayı,ucretli,20,EUR,https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/,2026-12-01,Essential Visit (park + saray)
 186,Sintra,Quinta da Regaleira,ucretli,20,EUR,https://www.regaleira.pt/en/visitas,2026-12-01,"Yetişkin 18-64, 2026 tarifesi"
-187,Sintra,Moors Kalesi,arastirilacak,,,,,
+187,Sintra,Moors Kalesi,ucretli,12,EUR,https://www.lisbontourism.org/?p=1418,2026-12-01,"Yetişkin 18-64 (rehber sitesi, resmi değil)"
 188,Sintra,Monserrate Sarayı,ucretli,12,EUR,https://www.parquesdesintra.pt/en/parks-monuments/park-and-palace-of-monserrate/,2026-12-01,"Park + saray, yetişkin"
 74,Sorrento,Marina Grande,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: liman
 49,Strazburg,Petite France,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
 143,Utrecht,Dom Kulesi,ucretli,14.5,EUR,https://www.domtoren.nl/en/plan-your-visit/prices/,2026-12-01,"Yetişkin, merdivenle tur"
 144,Utrecht,Oudegracht,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kanal
-221,Valensiya,Bilim ve Sanat Şehri,arastirilacak,,,,,
+221,Valensiya,Bilim ve Sanat Şehri,ucretli,9.9,EUR,https://www.visitvalencia.com/en/product/283,2026-12-01,Museu de les Ciències yetişkin (Valencia turizm ofisi); Oceanogràfic ayrı
 222,Valensiya,Turia Bahçeleri,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 223,Valensiya,Merkez Pazarı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: pazar
 63,Venedik,San Marco Meydanı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
@@ -322,7 +322,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 275,Wachau,Melk Manastırı,ucretli,16,EUR,https://www.stiftmelk.at/en/visit-experience/opening-hours-prices-guided-tours/,2026-12-01,"Yetişkin, 2026"
 150,Zaandam,Zaanse Schans,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava köy alanı (içindeki müzeler ayrıca ücretli)
 174,Zermatt,Gornergrat,ucretli,96,CHF,https://www.gornergrat.ch/en/pages/faq-tickets,2026-12-01,"Zermatt-Gornergrat gidiş-dönüş, kış sezonu (yaz 132 CHF)"
-175,Zermatt,Matterhorn Müzesi,arastirilacak,,,,,
+175,Zermatt,Matterhorn Müzesi,ucretli,12,CHF,https://zermatt.swiss/en/p/ticket-matterhorn-museum-01tVj000004sJmZIAU,2026-12-01,"En düşük (""from"")"
 151,Zürih,Zürih Gölü,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: göl kıyısı
 152,Zürih,Grossmünster,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kilise girişi ücretsiz (kule ücretli)
 153,Zürih,Lindenhof,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
@@ -356,7 +356,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 356,İstanbul,Yılanlı Sütun,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 359,İstanbul,Yıldız Seramik Fabrikası,arastirilacak,,,,,
 360,İstanbul,İstanbul Fotoğraf Müzesi,arastirilacak,,,,,
-365,İstanbul,Binbirdirek Sarnıcı,arastirilacak,,,,,
+365,İstanbul,Binbirdirek Sarnıcı,arastirilacak,,,,2026-12-01,Yalnızca özel etkinliklerde açık; düzenli bilet yok
 369,İstanbul,Ortaköy Sanat Galerisi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: galeri
 11,İzmir,Efes Antik Kenti,ucretli,200,TRY,https://turkishmuseums.com/museum/detail/2094-izmir-ephesus/2094/4,2026-12-01,T.C. vatandaşı yetişkin; Yamaç Evler ayrıca ücretli
 12,İzmir,Kemeraltı Çarşısı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: çarşı
