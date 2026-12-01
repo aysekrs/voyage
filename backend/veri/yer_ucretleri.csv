@@ -1,17 +1,17 @@
 yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
-126,Amsterdam,Rijksmuseum,arastirilacak,,,,,
-127,Amsterdam,Van Gogh Müzesi,arastirilacak,,,,,
-128,Amsterdam,Anne Frank Evi,arastirilacak,,,,,
+126,Amsterdam,Rijksmuseum,ucretli,25,EUR,https://www.rijksmuseum.nl/en/visit/faq,2026-12-01,"Yetişkin (2027 itibarıyla 26,50 €)"
+127,Amsterdam,Van Gogh Müzesi,ucretli,24,EUR,https://tickets.vangoghmuseum.nl/,2026-12-01,Yetişkin
+128,Amsterdam,Anne Frank Evi,ucretli,16.5,EUR,https://www.annefrank.org/en/museum/tickets/,2026-12-01,"Yetişkin, 1 € rezervasyon ücreti dahil (2027 itibarıyla 17 €)"
 129,Amsterdam,Dam Meydanı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 130,Amsterdam,Vondelpark,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 131,Amsterdam,Jordaan,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 132,Amsterdam,Albert Cuyp Pazarı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
 133,Amsterdam,De Pijp,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
-134,Amsterdam,NEMO Bilim Müzesi,arastirilacak,,,,,
+134,Amsterdam,NEMO Bilim Müzesi,ucretli,21.5,EUR,https://tickets.nemosciencemuseum.nl/en/tickets,2026-12-01,18 yaş ve üstü
 135,Amsterdam,A'DAM Lookout,arastirilacak,,,,,
 282,Amsterdam,Museum Van Loon,arastirilacak,,,,,
 283,Amsterdam,Houseboat Museum,arastirilacak,,,,,
-287,Amsterdam,Rembrandthuis,arastirilacak,,,,,
+287,Amsterdam,Rembrandthuis,ucretli,19.5,EUR,https://www.rembrandthuis.nl/en/plan-your-visit/,2026-12-01,"Sitede ""19,50 €'dan başlayan"" bilet"
 289,Amsterdam,Wereldmuseum Amsterdam,arastirilacak,,,,,
 295,Amsterdam,foam,arastirilacak,,,,,
 307,Amsterdam,Willet-Holthuysen,arastirilacak,,,,,
@@ -21,14 +21,14 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 330,Amsterdam,Verzetsmuseum,arastirilacak,,,,,
 331,Amsterdam,Museum Suriname,arastirilacak,,,,,
 339,Amsterdam,The Amsterdam Dungeon,arastirilacak,,,,,
-340,Amsterdam,Amsterdam Cheese Museum,arastirilacak,,,,,
+340,Amsterdam,Amsterdam Cheese Museum,ucretsiz,0,,https://cheesemuseumamsterdam.com/,2026-10-24,"Giriş ücretsiz (kaynak: cheesemuseumamsterdam.com, kontrol: 2026-10-24)"
 343,Amsterdam,Multatuli Museum,arastirilacak,,,,,
 344,Amsterdam,Hollandsche Schouwburg,arastirilacak,,,,,
 348,Amsterdam,Museum Het Schip,arastirilacak,,,,,
 355,Amsterdam,Huis Marseille,arastirilacak,,,,,
 357,Amsterdam,Amsterdamse Bos - Oeverlanden - Uitkijkpunt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi seyir noktası
-361,Amsterdam,Allard Pierson Museum,arastirilacak,,,,,
-367,Amsterdam,Amsterdam Tulip Museum,arastirilacak,,,,,
+361,Amsterdam,Allard Pierson Museum,ucretli,15.5,EUR,https://www.allardpierson.nl/en/visit/,2026-10-24,Standart yetişkin (kontrol: 2026-10-24)
+367,Amsterdam,Amsterdam Tulip Museum,ucretli,7,EUR,https://amsterdamtulipmuseum.com/pages/visit-faq,2026-10-24,Yetişkin (kontrol: 2026-10-24)
 15,Antalya,Kaleiçi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi mahalle
 16,Antalya,Düden Şelalesi,arastirilacak,,,,,
 17,Antalya,Aspendos Antik Tiyatrosu,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/1963-antalya-aspendos-orenyeri/1963/1,2026-12-01,T.C. vatandaşı yetişkin
@@ -211,23 +211,23 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 40,Nice,Promenade des Anglais,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: sahil yolu
 41,Nice,Colline du Château,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park/seyir tepesi
 42,Nice,Cours Saleya Pazarı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
-26,Paris,Eyfel Kulesi,arastirilacak,,,,,
-27,Paris,Louvre Müzesi,arastirilacak,,,,,
+26,Paris,Eyfel Kulesi,ucretli,23.5,EUR,https://www.toureiffel.paris/en/rates-opening-times,2026-12-01,"Yetişkin, 2. kat asansörle (zirve 36,70 €, merdivenle 2. kat 14,80 €)"
+27,Paris,Louvre Müzesi,ucretli,32,EUR,https://www.louvre.fr/en/visit/hours-admission,2026-12-01,AEA dışı yetişkin (AEA vatandaşları 22 €)
 28,Paris,Notre-Dame Katedrali,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: katedral girişi ücretsiz
 29,Paris,Montmartre,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 30,Paris,Sacré-Cœur Bazilikası,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: bazilika girişi ücretsiz (kubbe ücretli)
 31,Paris,Lüksemburg Bahçesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 32,Paris,Tuileries Bahçesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
-33,Paris,Sainte-Chapelle,arastirilacak,,,,,
-34,Paris,Orsay Müzesi,arastirilacak,,,,,
+33,Paris,Sainte-Chapelle,ucretli,22,EUR,https://www.sainte-chapelle.fr/en/,2026-12-01,Tam bilet yetişkin
+34,Paris,Orsay Müzesi,ucretli,16,EUR,https://www.musee-orsay.fr/en/Visit/rates,2026-12-01,"Tam bilet yetişkin, çevrim içi (gişede 14 €)"
 35,Paris,Le Marais,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 36,Paris,Latin Mahallesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mahalle
 37,Paris,Père Lachaise Mezarlığı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: mezarlık
-281,Paris,Conciergerie,arastirilacak,,,,,
+281,Paris,Conciergerie,ucretli,13,EUR,https://www.paris-conciergerie.fr/en/,2026-12-01,Tam bilet yetişkin
 286,Paris,Musée de l'Armée,arastirilacak,,,,,
 291,Paris,Maison de Victor Hugo,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kalıcı koleksiyon ücretsiz (Paris belediye müzesi)
-296,Paris,Catacombes de Paris,arastirilacak,,,,,
-305,Paris,Musée des Arts et Métiers,arastirilacak,,,,,
+296,Paris,Catacombes de Paris,ucretli,31,EUR,https://www.catacombes.paris.fr/en,2026-12-01,"Tam bilet yetişkin, sesli rehber dahil"
+305,Paris,Musée des Arts et Métiers,ucretli,12,EUR,https://www.arts-et-metiers.net/musee/tarifs,2026-12-01,"Tam bilet yetişkin, kalıcı sergi"
 308,Paris,Robinier du square René Viviani,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi ağaç
 309,Paris,Point zéro des Routes de France,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan işareti
 314,Paris,Musée national Gustave Moreau,arastirilacak,,,,,
@@ -236,9 +236,9 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 321,Paris,Cité des Enfants (5-12 ans),arastirilacak,,,,,
 329,Paris,Musée de l'Assistance Publique Hôpitaux de Paris,arastirilacak,,,,,
 335,Paris,Cité des Sciences et de l'Industrie,arastirilacak,,,,,
-337,Paris,Espace Dali,arastirilacak,,,,,
+337,Paris,Espace Dali,ucretli,16,EUR,https://www.daliparis.com/en/,2026-12-01,Tam bilet yetişkin (sitede 1 Nisan 2024 tarifesi)
 352,Paris,Belvédère de la Sibylle,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi seyir noktası
-362,Paris,Musée des Arts Décoratifs,arastirilacak,,,,,
+362,Paris,Musée des Arts Décoratifs,ucretli,15,EUR,https://madparis.fr/General-admission,2026-12-01,"Tam bilet yetişkin, kalıcı koleksiyon"
 366,Paris,Fontaine Médicis,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi çeşme
 371,Paris,Musée Edith Piaf,arastirilacak,,,,,
 70,Pisa,Pisa Kulesi,arastirilacak,,,,,
@@ -311,7 +311,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 312,Viyana,Literaturmuseum,arastirilacak,,,,,
 313,Viyana,Café Central,arastirilacak,,,,,
 317,Viyana,Arnold Schönberg Center,arastirilacak,,,,,
-320,Viyana,Wiener Kriminalmuseum,arastirilacak,,,,,
+320,Viyana,Wiener Kriminalmuseum,ucretli,12.5,EUR,https://wien.kriminalmuseum.at/de/besucherinformation/,2026-10-24,Yetişkin (kontrol: 2026-10-24)
 322,Viyana,Museum des Blindenwesens,arastirilacak,,,,,
 327,Viyana,Museum of Art Fakes Fälschermuseum,arastirilacak,,,,,
 338,Viyana,Bank Austria Kunstforum,arastirilacak,,,,,
