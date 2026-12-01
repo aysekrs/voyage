@@ -6,6 +6,7 @@ import UcusSonuclari from './UcusSonuclari.vue'
 import OtelSonuclari from './OtelSonuclari.vue'
 import SehirOnerileri from './SehirOnerileri.vue'
 import SeyahatRotasi from './SeyahatRotasi.vue'
+import SeyahatMasraflari from './SeyahatMasraflari.vue'
 
 interface SeyahatDetay {
   id: number
@@ -132,13 +133,14 @@ const geceSayisi = computed(() => {
 
 // Sekmeler: şehir seçilmemişse "Şehir seç", seçilmişse "Uçuşlar" ile açılır
 // (6. hafta: adresde ?sekme=rota varsa Rota sekmesi açılır)
-type Sekme = 'sehir' | 'ucus' | 'otel' | 'rota'
+type Sekme = 'sehir' | 'ucus' | 'otel' | 'rota' | 'masraf'
 const sekme = ref<Sekme | null>(null)
 const route = useRoute()
 
 watch(seyahat, yeni => {
   if (yeni && sekme.value === null) {
     if (route.query.sekme === 'rota' && yeni.selected_destination_id) sekme.value = 'rota'
+    else if (route.query.sekme === 'masraf') sekme.value = 'masraf'
     else sekme.value = yeni.selected_destination_id ? 'ucus' : 'sehir'
   }
 })
@@ -364,6 +366,15 @@ watch(
           <span class="sekme-no">4</span>
           Rota
         </button>
+        <button
+          type="button"
+          class="sekme"
+          :class="{ aktif: sekme === 'masraf' }"
+          @click="sekme = 'masraf'"
+        >
+          <span class="sekme-no">5</span>
+          Masraflar
+        </button>
       </nav>
 
       <!-- 5. Hafta: Şehir önerileri -->
@@ -449,6 +460,25 @@ watch(
             :check-out="seyahat.end_date"
             :adults="seyahat.people_count"
           />
+        </div>
+      </div>
+
+      <!-- 7. hafta (Kişi B): Ortak masraf (şehir seçilmeden de kullanılabilir) -->
+      <div v-if="sekme === 'masraf'" class="detail-service">
+        <div class="service-heading">
+          <div>
+            <span class="service-eyebrow">ORTAK MASRAF</span>
+            <h3>Kim ne ödedi, kim kime borçlu?</h3>
+            <p>
+              Yolculuktaki harcamaları ekle; borçlar en az sayıda ödemeyle kapanacak şekilde hesaplanır.
+            </p>
+          </div>
+
+          <span class="service-mark" aria-hidden="true">₺</span>
+        </div>
+
+        <div class="service-content">
+          <SeyahatMasraflari :key="seyahat.id" :trip-id="seyahat.id" />
         </div>
       </div>
 

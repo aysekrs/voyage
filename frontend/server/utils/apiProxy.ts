@@ -5,7 +5,7 @@ import { createError, getCookie, getHeader, getRequestURL, readBody, type H3Even
 export async function apiProxy(
   event: H3Event,
   yol: string,
-  method: 'GET' | 'POST' | 'DELETE',
+  method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   varsayilanHata: string,
   oturumGerekli = true
 ) {
@@ -24,7 +24,7 @@ export async function apiProxy(
   try {
     return await $fetch(`${target}${yol}`, {
       method,
-      body: method === 'POST' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
+      body: method === 'POST' || method === 'PUT' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
       headers: token ? { cookie: `voyage_session=${encodeURIComponent(token)}` } : {},
       timeout: 15000,
       retry: 0

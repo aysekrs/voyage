@@ -179,6 +179,17 @@ def register(app, conn, current_user):
                     raise HTTPException(404, "Bu kişi seyahatte değil.")
                 if hedef == "owner":
                     raise HTTPException(422, "Seyahat sahibi çıkarılamaz.")
+                # 7. hafta (Kişi B): masrafı ya da ödemesi olan kişi çıkarılırsa
+                # borç hesabı bozulur; veritabanı da buna izin vermez (RESTRICT).
+                from expense_routes import uye_kullaniliyor
+                uye = db.execute(
+                    "SELECT id FROM trip_members WHERE trip_id = %s AND user_id = %s",
+                    (trip_id, user_id),
+                ).fetchone()
+                if uye and uye_kullaniliyor(db, uye["id"]):
+                    raise HTTPException(
+                        409, "Bu kişinin masrafı ya da ödemesi var; önce Masraflar'dan onları sil."
+                    )
                 db.execute(
                     "DELETE FROM trip_members WHERE trip_id = %s AND user_id = %s",
                     (trip_id, user_id),
