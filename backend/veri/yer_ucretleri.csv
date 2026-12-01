@@ -292,7 +292,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 251,Viyana,Schönbrunn Sarayı,ucretli,42,EUR,https://www.schoenbrunn.at/en/,2026-12-01,Palace Ticket
 252,Viyana,Belvedere Sarayı,ucretli,23,EUR,https://www.belvedere.at/en/visit/upper-belvedere,2026-12-01,Üst Belvedere tek giriş
 253,Viyana,Aziz Stefan Katedrali,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: katedral girişi ücretsiz (rehberli tur/kule ücretli)
-254,Viyana,Hofburg Sarayı,ucretli,27,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Sisi Müzesi + İmparatorluk Daireleri biletiyle aynı
+254,Viyana,Hofburg Sarayı,ucretli,27,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Sisi Müzesi + İmparatorluk Daireleri + Gümüş Koleksiyonu tek bilet
 255,Viyana,Viyana Devlet Operası,ucretli,18,EUR,https://www.wiener-staatsoper.at/en/guided-tours/,2026-12-01,"Standart rehberli tur, yetişkin (27+)"
 256,Viyana,Prater,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: eğlence parkı alanı (oyuncaklar ayrıca ücretli)
 257,Viyana,Naschmarkt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık pazar
@@ -303,7 +303,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 277,Viyana,Albertina,ucretli,20.9,EUR,https://shop.albertina.at/en/tickets/admission/,2026-12-01,Albertina tek giriş
 285,Viyana,Spanische Hofreitschule,ucretli,17,EUR,https://www.srs.at/en/,2026-12-01,"Sabah antrenmanı izleme, en düşük (""from"")"
 290,Viyana,Jüdisches Museum Wien,ucretli,12,EUR,http://www.jmw.at/de/besucherinfo,2026-12-01,Tek bilet iki mekânı kapsar (4 gün geçerli)
-294,Viyana,Sisi Museum,ucretli,27,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Sisi Müzesi + İmparatorluk Daireleri + Gümüş Koleksiyonu
+294,Viyana,Sisi Museum,ucretsiz,0,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Hofburg (254) ile aynı bilet (Sisi Müzesi + İmparatorluk Daireleri); çift sayılmasın diye 0
 299,Viyana,Architekturzentrum Wien,arastirilacak,,,,,
 303,Viyana,Kaisergruft,ucretli,15,EUR,https://www.kaisergruft.at/en/,2026-12-01,Yetişkin giriş
 306,Viyana,Heldenplatz,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
