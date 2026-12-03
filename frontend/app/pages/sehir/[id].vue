@@ -19,7 +19,6 @@ interface Yer {
   price_currency?: string | null
 }
 
-const API_URL = 'http://127.0.0.1:8000'
 const { fotolar, getir: fotoGetir } = useSehirFotografi()
 const route = useRoute()
 const sehirId = Number(route.params.id)
@@ -71,7 +70,10 @@ function ucretYaz(yer: Yer) {
 
 function haritadaGoster(id: number) {
   secilenYerId.value = id
-  document.getElementById('harita')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  // Geniş ekranda harita zaten yanda duruyor; dar ekranda haritaya kaydır
+  if (window.matchMedia('(max-width: 980px)').matches) {
+    document.getElementById('harita')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
 }
 
 const foto = computed(() => fotolar.value[sehirId])
@@ -84,8 +86,9 @@ onMounted(async () => {
   }
   try {
     const [s, y] = await Promise.all([
-      $fetch<Sehir>(`${API_URL}/destinations/${sehirId}`),
-      $fetch<Yer[]>(`${API_URL}/destinations/${sehirId}/places`)
+      // Nuxt sunucusu üzerinden (sabit backend adresi yok)
+      $fetch<Sehir>(`/api/destinations/${sehirId}`),
+      $fetch<Yer[]>(`/api/sehirler/${sehirId}/yerler`)
     ])
     sehir.value = s
     yerler.value = y
@@ -106,7 +109,13 @@ onMounted(async () => {
   <div class="kap sehir-sayfa">
     <NuxtLink to="/" class="geri">← Keşfet'e dön</NuxtLink>
 
-    <p v-if="yukleniyor" class="durum">Yükleniyor…</p>
+    <!-- Yüklenirken iskelet -->
+    <div v-if="yukleniyor" aria-busy="true" aria-label="Şehir yükleniyor">
+      <div class="v-iskelet iskelet-baslik" />
+      <div class="iskelet-izgara">
+        <div v-for="n in 6" :key="n" class="v-iskelet iskelet-yer" />
+      </div>
+    </div>
     <p v-else-if="hata" class="durum hata">{{ hata }}</p>
 
     <template v-else-if="sehir">
@@ -127,7 +136,10 @@ onMounted(async () => {
           </div>
         </div>
 
-        <NuxtLink :to="{ path: '/seyahatler/yeni', query: { destination: sehir.name } }" class="v-buton">✈ Bu şehre seyahat planla</NuxtLink>
+        <div class="baslik-butonlar">
+          <FavoriButonu :sehir="sehir" buyuk />
+          <NuxtLink :to="{ path: '/seyahatler/yeni', query: { destination: sehir.name } }" class="v-buton">✈ Bu şehre seyahat planla</NuxtLink>
+        </div>
 
         <a
           v-if="foto?.page_url"
@@ -140,8 +152,9 @@ onMounted(async () => {
         </a>
       </header>
 
-      <!-- Gezilecek yerler -->
-      <section class="bolum">
+      <!-- Gezilecek yerler (solda liste, sağda yapışkan harita) -->
+      <div class="liste-harita">
+      <section class="bolum liste">
         <div class="bolum-ust">
           <h2 class="v-baslik">Gezilecek yerler</h2>
           <div class="kategori-seridi">
@@ -169,7 +182,12 @@ onMounted(async () => {
         <p v-if="!filtrelenmis.length" class="durum">Bu kategoride yer yok.</p>
 
         <div class="yer-izgara">
-          <article v-for="yer in filtrelenmis" :key="yer.id" class="yer-kart v-kart">
+          <article
+            v-for="yer in filtrelenmis"
+            :key="yer.id"
+            class="yer-kart v-kart"
+            :class="{ secili: secilenYerId === yer.id }"
+          >
             <span class="yer-ikon" aria-hidden="true">{{ kategoriBilgisi(yer.category)?.ikon ?? '📍' }}</span>
             <div class="yer-yazi">
               <h3>{{ yer.name }}</h3>
@@ -191,14 +209,17 @@ onMounted(async () => {
         </div>
       </section>
 
-      <!-- B'nin bileşenleri -->
-      <section id="harita" class="bolum bilesen v-kart">
-        <SehirHaritasi
-          :city-id="sehir.id"
-          :selected-place-id="secilenYerId"
-          @konumlar-yuklendi="haritadaOlanYerler = $event"
-        />
-      </section>
+      <!-- B'nin harita bileşeni -->
+      <aside id="harita" class="bolum harita-kolon">
+        <div class="harita-yapiskan bilesen v-kart">
+          <SehirHaritasi
+            :city-id="sehir.id"
+            :selected-place-id="secilenYerId"
+            @konumlar-yuklendi="haritadaOlanYerler = $event"
+          />
+        </div>
+      </aside>
+      </div>
 
       <section class="bolum bilesen v-kart">
         <GunlukGeziPlani :key="sehir.id" :city-name="sehir.name" :places="yerler" />
@@ -312,8 +333,63 @@ onMounted(async () => {
 
 .yer-izgara {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.baslik-butonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Liste solda, harita sağda ve kaydırırken yerinde kalır */
+.liste-harita {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.liste-harita > .bolum {
+  min-width: 0;
+}
+
+.harita-yapiskan {
+  position: sticky;
+  top: 88px;
+}
+
+.yer-kart.secili {
+  border-color: var(--v-lilac);
+  box-shadow: 0 0 0 3px rgba(182, 164, 218, 0.3);
+}
+
+.iskelet-baslik {
+  height: 300px;
+  border-radius: 28px;
+}
+
+.iskelet-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.iskelet-yer {
+  height: 150px;
+  border-radius: 20px;
+}
+
+@media (max-width: 980px) {
+  .liste-harita {
+    grid-template-columns: 1fr;
+  }
+
+  .harita-yapiskan {
+    position: static;
+  }
 }
 
 .yer-kart {

@@ -187,19 +187,22 @@ def _eski_tahminleri_sil(db, trip_id: int):
 
 
 def _en_ucuz_ucus(db, kur, trip, sehir, yon: str, km):
-    """Seyahat + şehir için kayıtlı en ucuz uçuş. Yoksa sahte uçuş eklenir
-    (trip_options'ın bağlanacağı bir flights satırı olsun diye)."""
-    ucuslar = db.execute(
+    """Kullanıcının bu şehir için kaydettiği son uçuş (kaynak 'kayitli').
+    Kayıt yoksa tahmini bir uçuş eklenir (kaynak 'tahmini'); trip_options'ın
+    bağlanacağı bir flights satırı olsun diye.
+    (Adı eski; artık en ucuz değil kullanıcının seçtiği uçuş esas alınır.)"""
+    secilen = db.execute(
         """
         SELECT id, price_per_person, currency FROM flights
         WHERE trip_id = %s AND destination_id = %s AND direction = %s
           AND price_per_person IS NOT NULL
+        ORDER BY id DESC
+        LIMIT 1
         """,
         (trip["id"], sehir["sehir_id"], yon),
-    ).fetchall()
-    if ucuslar:
-        en_ucuz = min(ucuslar, key=lambda u: kur.tl(u["price_per_person"], u["currency"]))
-        return en_ucuz["id"], kur.tl(en_ucuz["price_per_person"], en_ucuz["currency"])
+    ).fetchone()
+    if secilen:
+        return secilen["id"], kur.tl(secilen["price_per_person"], secilen["currency"]), "kayitli"
 
     fiyat = ft.ucus_tahmini(km, _yurt_ici(sehir))
     gidis = yon == "outbound"
@@ -220,20 +223,22 @@ def _en_ucuz_ucus(db, kur, trip, sehir, yon: str, km):
             kalkis, fiyat,
         ),
     ).fetchone()
-    return yeni["id"], fiyat
+    return yeni["id"], fiyat, "tahmini"
 
 
 def _en_ucuz_otel(db, kur, trip, sehir):
-    oteller = db.execute(
+    """Kullanıcının bu şehir için kaydettiği son otel; yoksa tahmini otel."""
+    secilen = db.execute(
         """
         SELECT id, nightly_price, currency FROM accommodations
         WHERE trip_id = %s AND destination_id = %s AND nightly_price IS NOT NULL
+        ORDER BY id DESC
+        LIMIT 1
         """,
         (trip["id"], sehir["sehir_id"]),
-    ).fetchall()
-    if oteller:
-        en_ucuz = min(oteller, key=lambda o: kur.tl(o["nightly_price"], o["currency"]))
-        return en_ucuz["id"], kur.tl(en_ucuz["nightly_price"], en_ucuz["currency"])
+    ).fetchone()
+    if secilen:
+        return secilen["id"], kur.tl(secilen["nightly_price"], secilen["currency"]), "kayitli"
 
     fiyat = ft.otel_tahmini(sehir["ulke"])
     yeni = db.execute(
@@ -245,7 +250,7 @@ def _en_ucuz_otel(db, kur, trip, sehir):
         """,
         (trip["id"], sehir["sehir_id"], f"{sehir['ad']}{TAHMINI_OTEL_EKI}", fiyat),
     ).fetchone()
-    return yeni["id"], fiyat
+    return yeni["id"], fiyat, "tahmini"
 
 
 def _rotadaki_ucretler(db, kur, sehir, gun: int) -> list:
@@ -338,9 +343,15 @@ def register(app, conn, current_user):
 
                 for sehir in adaylar:
                     km = _ucus_mesafesi(kalkis, sehir)
-                    gidis_id, gidis_tl = _en_ucuz_ucus(db, kur, trip, sehir, "outbound", km)
-                    donus_id, donus_tl = _en_ucuz_ucus(db, kur, trip, sehir, "return", km)
-                    otel_id, gecelik_tl = _en_ucuz_otel(db, kur, trip, sehir)
+                    gidis_id, gidis_tl, gidis_kaynak = _en_ucuz_ucus(db, kur, trip, sehir, "outbound", km)
+                    donus_id, donus_tl, donus_kaynak = _en_ucuz_ucus(db, kur, trip, sehir, "return", km)
+                    otel_id, gecelik_tl, otel_kaynak = _en_ucuz_otel(db, kur, trip, sehir)
+                    ucus_kaynak = (
+                        "kayitli" if gidis_kaynak == donus_kaynak == "kayitli"
+                        else "kismen" if "kayitli" in (gidis_kaynak, donus_kaynak)
+                        else "tahmini"
+                    )
+                    yemek_kaynak = "sehir" if sehir["gunluk_yemek_maliyeti"] is not None else "tahmini"
 
                     maliyet = cc.maliyet_hesapla(
                         gidis_kisi_basi_tl=gidis_tl,
@@ -369,10 +380,11 @@ def register(app, conn, current_user):
                             flight_cost, accommodation_cost, food_cost,
                             activity_cost, local_transport_cost,
                             total_cost, remaining_budget,
-                            preference_score, budget_fit_score, overall_score
+                            preference_score, budget_fit_score, overall_score,
+                            flight_source, accommodation_source, food_source
                         )
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s,
-                                %s, %s, %s, %s, %s)
+                                %s, %s, %s, %s, %s, %s, %s, %s)
                         """,
                         (
                             trip_id, sehir["sehir_id"], gidis_id, donus_id, otel_id,
@@ -381,14 +393,17 @@ def register(app, conn, current_user):
                             maliyet.local_transport_cost, maliyet.total_cost,
                             round(butce - maliyet.total_cost, 2),
                             tercih, uyum, cc.genel_puan(tercih, uyum),
+                            ucus_kaynak, otel_kaynak, yemek_kaynak,
                         ),
                     )
 
                 # 6. hafta (Kişi B): her şehir için "neden uygun?" açıklaması
                 aciklama_routes.sablonlari_yaz(db, trip_id)
+                # Öneriler artık seyahatin son haline göre hesaplandı.
+                db.execute("UPDATE trips SET options_stale = false WHERE id = %s", (trip_id,))
                 sonuclar = _sonuclari_getir(db, trip_id)
 
-        return {"trip_id": trip_id, "budget_try": butce, "options": sonuclar}
+        return {"trip_id": trip_id, "budget_try": butce, "stale": False, "options": sonuclar}
 
     @app.get("/trips/{trip_id}/options", tags=["Trip options"])
     def listele(
@@ -399,9 +414,14 @@ def register(app, conn, current_user):
         with conn() as db:
             trip = _seyahat_ve_tercih(db, trip_id, int(payload["sub"]), sadece_sahip=False)
             sonuclar = _sonuclari_getir(db, trip_id)
+            eski = db.execute(
+                "SELECT options_stale FROM trips WHERE id = %s", (trip_id,)
+            ).fetchone()
         return {
             "trip_id": trip_id,
             "budget_try": _f(trip["budget_try"]),
+            # True ise seyahat/uçuş/otel öneriler hesaplandıktan sonra değişmiş demektir.
+            "stale": bool(eski and eski["options_stale"]) and bool(sonuclar),
             "options": sonuclar,
         }
 

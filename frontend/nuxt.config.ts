@@ -5,6 +5,9 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   pages: true,
 
+  // Frontend her zaman 3005'te açılsın (backend CORS ayarı da buna göre)
+  devServer: { port: 3005 },
+
   css: ['~/assets/css/main.css', 'leaflet/dist/leaflet.css', '~/assets/css/kisi-b.css'],
 
   app: {

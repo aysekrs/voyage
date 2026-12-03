@@ -19,7 +19,8 @@ const emit = defineEmits<{
   (e: "konumlarYuklendi", ids: number[]): void;
 }>();
 
-const apiUrl = "http://127.0.0.1:8001";
+// Ana backend (8000) üzerinden, Nuxt aktarıcısıyla (ayrı 8001 servisi gerekmez)
+const apiUrl = "/api/harita";
 
 const haritaAlani = ref<HTMLElement | null>(null);
 const yukleniyor = ref(false);
@@ -54,7 +55,7 @@ async function konumlariGetir() {
 
   try {
     const cevap = await fetch(
-      `${apiUrl}/map/places?city_id=${props.cityId}`
+      `${apiUrl}/yerler?city_id=${props.cityId}`
     );
 
     if (!cevap.ok) {

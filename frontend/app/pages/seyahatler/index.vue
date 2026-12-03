@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 6. hafta: Panel (dashboard) — sıradaki seyahat, sayılar, yaklaşan ve geçmiş seyahatler
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import DurumEtiketi from '~/components/DurumEtiketi.vue'
 import SeyahatKarti from '~/components/SeyahatKarti.vue'
 
@@ -37,6 +37,9 @@ interface Panel {
 
 const { kullanici, yenile } = useKullanici()
 const { fotolar, getir: fotoGetir } = useSehirFotografi()
+const { liste: favoriler, yukle: favorileriYukle } = useFavoriler()
+
+watch(favoriler, liste => liste.forEach(f => fotoGetir(f.destination_id, f.city, f.country)), { immediate: true })
 
 const panel = ref<Panel | null>(null)
 const yukleniyor = ref(true)
@@ -80,6 +83,7 @@ onMounted(async () => {
     await navigateTo({ path: '/login', query: { redirect: '/seyahatler' } })
     return
   }
+  favorileriYukle(true)
   await getir()
 })
 </script>
@@ -101,7 +105,13 @@ onMounted(async () => {
       </div>
     </header>
 
-    <p v-if="yukleniyor" class="durum-yazi">Yükleniyor…</p>
+    <!-- Yüklenirken iskelet -->
+    <div v-if="yukleniyor" aria-busy="true" aria-label="Panel yükleniyor">
+      <div class="v-iskelet iskelet-sonraki" />
+      <div class="sayilar">
+        <div v-for="n in 4" :key="n" class="v-iskelet iskelet-sayi" />
+      </div>
+    </div>
     <p v-else-if="hata" class="durum-yazi hata">{{ hata }}</p>
 
     <template v-else-if="panel">
@@ -172,6 +182,27 @@ onMounted(async () => {
           <h2 class="v-baslik">Yaklaşan seyahatler</h2>
           <div class="izgara">
             <SeyahatKarti v-for="s in digerYaklasanlar" :key="s.id" :seyahat="s" />
+          </div>
+        </section>
+
+        <!-- Favori şehirler -->
+        <section v-if="favoriler.length" class="bolum">
+          <h2 class="v-baslik">Favori şehirlerim</h2>
+          <div class="favori-serit">
+            <NuxtLink
+              v-for="f in favoriler"
+              :key="f.destination_id"
+              :to="`/sehir/${f.destination_id}`"
+              class="favori-kart"
+              :style="fotolar[f.destination_id]?.url
+                ? { backgroundImage: `linear-gradient(180deg, rgba(41,48,66,0) 35%, rgba(41,48,66,.75) 100%), url(${fotolar[f.destination_id]!.url})` }
+                : { background: sehirGecisi(f.destination_id) }"
+              :class="{ fotolu: fotolar[f.destination_id]?.url }"
+            >
+              <FavoriButonu class="favori-kalp" :sehir="{ id: f.destination_id, name: f.city, country: f.country }" />
+              <strong>{{ f.city }}</strong>
+              <span>{{ f.country }}</span>
+            </NuxtLink>
           </div>
         </section>
 
@@ -340,6 +371,60 @@ onMounted(async () => {
 /* Bölümler */
 .bolum {
   margin-top: 40px;
+}
+
+.iskelet-sonraki {
+  height: 240px;
+  border-radius: 28px;
+}
+
+.iskelet-sayi {
+  height: 92px;
+  border-radius: 20px;
+}
+
+.favori-serit {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.favori-kart {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 190px;
+  height: 150px;
+  padding: 14px;
+  border-radius: 20px;
+  background-position: center;
+  background-size: cover;
+  color: var(--v-ink);
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.favori-kart.fotolu {
+  color: white;
+}
+
+.favori-kart strong {
+  font-size: 17px;
+}
+
+.favori-kart span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.favori-kalp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
 }
 
 .bolum .v-baslik {
