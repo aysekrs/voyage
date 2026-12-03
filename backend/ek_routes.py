@@ -18,7 +18,7 @@ main.py'deki conn() ve current_user() register() ile içeri verilir.
 """
 from datetime import date
 
-from fastapi import Cookie, HTTPException, Path
+from fastapi import Cookie, HTTPException, Path, Request
 from pydantic import BaseModel, Field
 
 import trip_durumu
@@ -126,11 +126,15 @@ def register(app, conn, current_user):
     @app.post("/trips/{trip_id}/members", status_code=201, tags=["Trip members"])
     def uye_ekle(
         data: UyeEkle,
+        request: Request,
         trip_id: int = Path(gt=0),
         voyage_session: str | None = Cookie(default=None),
     ):
-        payload, _ = current_user(voyage_session)
+        payload, benim_email = current_user(voyage_session)
         ben = int(payload["sub"])
+        # 7. hafta: e-posta deneyerek kimlerin üye olduğunu bulmayı zorlaştır
+        import main
+        main.enforce_rate_limit(request, "uye_ekle", benim_email, ip_limit=20, account_limit=10)
         email = data.email.strip().lower()
         with conn() as db:
             with db.transaction():

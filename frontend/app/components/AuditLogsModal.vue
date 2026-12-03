@@ -180,6 +180,7 @@ function tarihFormat(tStr: string): string {
   position: fixed;
   top: 0; left: 0;
   width: 100vw; height: 100vh;
+  height: 100dvh;
   background: rgba(41, 48, 66, 0.35);
   backdrop-filter: blur(10px);
   display: flex;
@@ -193,6 +194,7 @@ function tarihFormat(tStr: string): string {
   width: 100%;
   max-width: 540px;
   max-height: 85vh;
+  max-height: 85dvh;
   background: #ffffff;
   border: 1px solid #e5e7f0;
   border-radius: 18px;

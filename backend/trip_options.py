@@ -12,13 +12,12 @@ import olmasın diye bunlar register() ile içeri verilir.
 from datetime import datetime, time, timezone
 from decimal import Decimal
 
-import httpx
-from fastapi import Cookie, HTTPException, Path
+from fastapi import Cookie, HTTPException, Path, Request
 
 import cost_calculator as cc
 import fiyat_tahmini as ft
 import aciklama_routes
-from external_api import get_exchange_rate
+import kur_servisi
 from rota_servisi import get_destination_route
 
 # Aday sayılmak için şehirde en az bu kadar yer olmalı
@@ -46,33 +45,14 @@ KATEGORI_ALAN = {
 # ---------------------------------------------------------------
 
 class KurCevirici:
-    def __init__(self):
-        self._kurlar = {"TRY": 1.0}
-
-    def kur(self, para_birimi: str | None) -> float:
-        kod = (para_birimi or "TRY").upper()
-        if kod in self._kurlar:
-            return self._kurlar[kod]
-        try:
-            cevap = httpx.get(
-                f"https://api.frankfurter.dev/v2/rate/{kod}/TRY", timeout=5
-            )
-            cevap.raise_for_status()
-            oran = float(cevap.json()["rate"])
-        except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            try:
-                oran = get_exchange_rate(
-                    from_currency=kod, to_currency="TRY", amount=1
-                )["exchange_rate"]
-            except HTTPException:
-                raise HTTPException(422, f"{kod} para birimi TL'ye çevrilemiyor.")
-        self._kurlar[kod] = oran
-        return oran
+    """Öneri hesabı için kur servisine (kur_servisi.py) ince bir sarmalayıcı.
+    Önbellek, zaman aşımı, tekrar deneme ve yedek kurlar orada."""
 
     def tl(self, tutar, para_birimi: str | None) -> float:
-        if tutar is None:
-            return 0.0
-        return round(float(tutar) * self.kur(para_birimi), 2)
+        try:
+            return kur_servisi.servis.tl(tutar, para_birimi)
+        except kur_servisi.KurBulunamadi:
+            raise HTTPException(422, f"{para_birimi} para birimi TL'ye çevrilemiyor.")
 
 
 def _f(deger):
@@ -307,11 +287,15 @@ def register(app, conn, current_user):
 
     @app.post("/trips/{trip_id}/options", tags=["Trip options"])
     def hesapla(
+        request: Request,
         trip_id: int = Path(gt=0),
         voyage_session: str | None = Cookie(default=None),
     ):
-        payload, _ = current_user(voyage_session)
+        payload, email = current_user(voyage_session)
         user_id = int(payload["sub"])
+        # 7. hafta: ağır bir hesap (88 şehir, dış kur API'si); art arda basılmasın
+        import main
+        main.enforce_rate_limit(request, "oneri_hesapla", email, ip_limit=30, account_limit=10)
         kur = KurCevirici()
 
         with conn() as db:

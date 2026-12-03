@@ -33,6 +33,13 @@ def conn():
 async def lifespan(app: FastAPI):
     if len(JWT_SECRET) < 32:
         raise RuntimeError("JWT_SECRET must have at least 32 characters")
+    # 7. hafta: .env.example'daki örnek metin herkesçe bilinir; onunla
+    # imzalanan oturum çerezini herkes üretebilir.
+    if JWT_SECRET == "en-az-32-karakterlik-rastgele-bir-metin":
+        if not DEV_MODE:
+            raise RuntimeError("JWT_SECRET is the public example value; generate a random one")
+        print("UYARI: JWT_SECRET .env.example'daki örnek metin. Yenisini üretin: "
+              'py -c "import secrets; print(secrets.token_urlsafe(48))"')
     with conn() as db:
         db.execute("""CREATE TABLE IF NOT EXISTS users (
             id BIGSERIAL PRIMARY KEY,
@@ -644,10 +651,13 @@ def find_destination_id(db, destination_name: str) -> int:
 @app.post("/trips", status_code=201)
 def create_trip(
     data: TripCreate,
+    request: Request,
     voyage_session: str | None = Cookie(default=None)
 ):
-    payload, _ = current_user(voyage_session)
+    payload, email = current_user(voyage_session)
     user_id = int(payload["sub"])
+    # 7. hafta: dakikada en fazla 20 seyahat (hesap başına)
+    enforce_rate_limit(request, "seyahat_olustur", email, ip_limit=40, account_limit=20)
 
     with conn() as db:
         with db.transaction():
