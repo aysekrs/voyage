@@ -1,12 +1,13 @@
 
 <script setup lang="ts">
 import DurumSecici from './DurumSecici.vue'
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import UcusSonuclari from './UcusSonuclari.vue'
 import OtelSonuclari from './OtelSonuclari.vue'
 import SehirOnerileri from './SehirOnerileri.vue'
 import SeyahatRotasi from './SeyahatRotasi.vue'
 import SeyahatMasraflari from './SeyahatMasraflari.vue'
+import SeyahatDuzenle from './SeyahatDuzenle.vue'
 
 interface SeyahatDetay {
   id: number
@@ -153,6 +154,38 @@ watch(rotaGuncellendi, yeni => {
   }
 })
 
+// Seyahati bu sayfadan düzenleme (bütçe, kişi, tarih...): açılır pencere
+const duzenleAcik = ref(false)
+const yenileme = ref(0) // artınca bütçe ve hava kartları yeniden yüklenir
+
+function escIleKapat(e: KeyboardEvent) {
+  if (e.key === 'Escape') duzenleAcik.value = false
+}
+
+watch(duzenleAcik, acik => {
+  if (!import.meta.client) return
+  document.body.style.overflow = acik ? 'hidden' : ''
+  if (acik) window.addEventListener('keydown', escIleKapat)
+  else window.removeEventListener('keydown', escIleKapat)
+})
+
+onBeforeUnmount(() => {
+  if (!import.meta.client) return
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', escIleKapat)
+})
+
+async function duzenlemeSonrasi() {
+  duzenleAcik.value = false
+  try {
+    const response = await fetch(`/api/trips/${props.tripId}`, { credentials: 'include' })
+    if (response.ok) seyahat.value = await response.json()
+  } catch {
+    // kayıt zaten yapıldı; bir sonraki açılışta görünür
+  }
+  yenileme.value++
+}
+
 // Şehir önerilerinden biri seçilince detayı tazele ve uçuşlara geç
 async function secimSonrasiYenile() {
   sekme.value = 'ucus'
@@ -257,10 +290,33 @@ watch(
           <div class="decoration-hill hill-front"></div>
         </div>
 
-        <NuxtLink :to="`/seyahatler/${seyahat.id}/ozet`" class="ozet-link yazdirma-gizle">
-          🖨 Özeti yazdır
-        </NuxtLink>
+        <div class="ust-butonlar yazdirma-gizle">
+          <button
+            v-if="seyahat.role === 'owner'"
+            type="button"
+            class="ozet-link"
+            @click="duzenleAcik = true"
+          >
+            ✎ Düzenle
+          </button>
+          <NuxtLink :to="`/seyahatler/${seyahat.id}/ozet`" class="ozet-link">
+            🖨 Özeti yazdır
+          </NuxtLink>
+        </div>
       </div>
+
+      <!-- Seyahati düzenleme penceresi -->
+      <Teleport to="body">
+        <div v-if="duzenleAcik" class="duzenle-arka" @click.self="duzenleAcik = false">
+          <div class="duzenle-pencere" role="dialog" aria-modal="true" aria-label="Seyahati düzenle">
+            <SeyahatDuzenle
+              :trip-id="seyahat.id"
+              @kapat="duzenleAcik = false"
+              @guncellendi="duzenlemeSonrasi"
+            />
+          </div>
+        </div>
+      </Teleport>
 
       <!-- Bilgi alanı -->
       <div class="detail-facts">
@@ -304,14 +360,16 @@ watch(
       <!-- Bütçe, hava durumu ve kişiler -->
       <div class="detail-panels">
         <ButceGostergesi
-          :key="`butce-${seyahat.selected_destination_id}-${sekme}`"
+          :key="`butce-${seyahat.selected_destination_id}-${sekme}-${yenileme}`"
           :trip-id="seyahat.id"
           :budget="seyahat.budget_try"
           :destination-id="seyahat.selected_destination_id"
+          :duzenlenebilir="seyahat.role === 'owner'"
+          @duzenle="duzenleAcik = true"
         />
         <HavaDurumu
           v-if="seyahat.selected_destination_id"
-          :key="`hava-${seyahat.selected_destination_id}`"
+          :key="`hava-${seyahat.selected_destination_id}-${yenileme}`"
           :destination-id="seyahat.selected_destination_id"
           :start-date="seyahat.start_date"
           :end-date="seyahat.end_date"
@@ -736,12 +794,20 @@ watch(
   mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
 }
 
-.ozet-link {
+.ust-butonlar {
   position: absolute;
   top: 16px;
   right: 16px;
   z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.ozet-link {
   padding: 7px 12px;
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.9);
   color: var(--v-ink);
@@ -759,6 +825,27 @@ watch(
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 14px;
   margin-top: 16px;
+}
+
+/* Düzenleme penceresi */
+.duzenle-arka {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(41, 48, 66, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.duzenle-pencere {
+  width: min(760px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(41, 48, 66, 0.3);
 }
 
 /* Bütçe / hava / kişiler panelleri */
