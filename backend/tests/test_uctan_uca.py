@@ -154,6 +154,18 @@ def test_7_ozet_her_seyi_bir_arada_verir(yolculuk):
     assert len(ozet["members"]) == 1
 
 
+def test_7b_hesabi_olmayan_arkadas_misafir_olarak_eklenir(yolculuk):
+    """Kişi B'nin masraf modülü: hesabı olmayan arkadaş sadece adıyla eklenir.
+    (Bazı veritabanlarındaki eski role kuralı 'guest'i reddediyordu.)"""
+    t = yolculuk["trip_id"]
+    cevap = yolculuk["istemci"].post(f"/trips/{t}/guests", json={"display_name": "Burak"})
+    assert cevap.status_code == 201, cevap.text
+    uyeler = yolculuk["istemci"].get(f"/trips/{t}/members").json()["members"]
+    misafir = [u for u in uyeler if u["is_guest"]]
+    assert [u["display_name"] for u in misafir] == ["Burak"]
+    assert misafir[0]["role"] == "guest" and misafir[0]["user_id"] is None
+
+
 def test_8_seyahat_silinince_her_sey_gider(yolculuk):
     t = yolculuk["trip_id"]
     assert yolculuk["istemci"].delete(f"/trips/{t}").status_code in (200, 204)
