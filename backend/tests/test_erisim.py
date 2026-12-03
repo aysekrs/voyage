@@ -59,13 +59,13 @@ def ortam():
         "history_weight": 25,
         "nightlife_weight": 25,
     }
-    cevap = istemci.post("/trips", json=govde, cookies={"voyage_session": sahip["cerez"]})
+    cevap = istemci.post("/trips", json=govde, headers={"cookie": f"voyage_session={sahip['cerez']}"})
     assert cevap.status_code == 201, cevap.text
     seyahat = cevap.json()
     eklendi = istemci.post(
         f"/trips/{seyahat['id']}/members",
         json={"email": katilimci["email"]},
-        cookies={"voyage_session": sahip["cerez"]},
+        headers={"cookie": f"voyage_session={sahip['cerez']}"},
     )
     assert eklendi.status_code == 201, eklendi.text
 
@@ -88,8 +88,8 @@ def ortam():
 
 
 def _istek(ortam, kim, yontem, yol, govde=None):
-    cerez = {"voyage_session": ortam[kim]["cerez"]} if kim else {}
-    return ortam["istemci"].request(yontem, yol, json=govde, cookies=cerez)
+    baslik = {"cookie": f"voyage_session={ortam[kim]['cerez']}"} if kim else {}
+    return ortam["istemci"].request(yontem, yol, json=govde, headers=baslik)
 
 
 def _seyahat_uc_noktalari(ortam):
@@ -216,14 +216,14 @@ def test_sahte_imzali_oturum_reddedilir(ortam):
         algorithm="HS256",
     )
     cevap = ortam["istemci"].get(
-        f"/trips/{ortam['seyahat']['id']}", cookies={"voyage_session": sahte}
+        f"/trips/{ortam['seyahat']['id']}", headers={"cookie": f"voyage_session={sahte}"}
     )
     assert cevap.status_code == 401
 
 
 def test_yabancinin_listesinde_ve_panelinde_gorunmez(ortam):
     t = ortam["seyahat"]["id"]
-    liste = _istek(ortam, "yabanci", "GET", "/trips").json()
+    liste = _istek(ortam, "yabanci", "GET", "/trips").json()["trips"]
     assert all(s["id"] != t for s in liste)
     panel = _istek(ortam, "yabanci", "GET", "/dashboard").json()
     assert panel["stats"]["total"] == 0
