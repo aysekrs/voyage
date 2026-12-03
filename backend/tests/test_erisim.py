@@ -124,7 +124,27 @@ def _seyahat_uc_noktalari(ortam):
         ("POST", f"/trips/{t}/itinerary", {"hours_per_day": 8}),
         ("POST", f"/trips/{t}/itinerary/istek", {"message": "müzeyi çıkar"}),
         ("POST", f"/trips/{t}/itinerary/surum/1/geri-yukle", None),
+        # 7. hafta (Kişi B): ortak masraf
+        ("GET", f"/trips/{t}/expenses", None),
+        ("POST", f"/trips/{t}/expenses", MASRAF),
+        ("PUT", f"/trips/{t}/expenses/1", MASRAF),
+        ("DELETE", f"/trips/{t}/expenses/1", None),
+        ("POST", f"/trips/{t}/guests", {"display_name": "Ali"}),
+        ("DELETE", f"/trips/{t}/guests/1", None),
+        ("POST", f"/trips/{t}/settlements", {"debtor_member_id": 1, "creditor_member_id": 2, "amount_try": 5}),
+        ("DELETE", f"/trips/{t}/settlements/1", None),
     ]
+
+
+MASRAF = {
+    "description": "Test masrafı", "category": "yemek", "amount": 10, "currency": "TRY",
+    "paid_by_member_id": 1, "split_mode": "esit", "member_ids": [1],
+}
+# Katılımcının yapması NORMAL olan değişiklikler (ortak masraf, misafir, ödeme)
+KATILIMCI_YAPABILIR = {
+    ("POST", "/expenses"), ("POST", "/guests"), ("POST", "/settlements"),
+}
+UC_NOKTA_SAYISI = 26
 
 
 # ---------------------------------------------------------------- testler
@@ -137,25 +157,23 @@ def test_sahip_kendi_seyahatini_gorur(ortam):
 
 def test_uygulamadaki_tum_seyahat_uc_noktalari_listede(ortam):
     """Yeni bir seyahat uç noktası eklenip bu teste yazılmazsa test kırmızı yanar."""
-    yollar = {
-        (m, r.path)
-        for r in ortam["main"].app.routes
-        for m in getattr(r, "methods", ())
-        if "{trip_id}" in getattr(r, "path", "") and m != "HEAD"
-    }
-    t = str(ortam["seyahat"]["id"])
-    listede = set()
-    for m, yol, _ in _seyahat_uc_noktalari(ortam):
-        sablon = yol.replace(t, "{trip_id}", 1)
-        sablon = sablon.replace("/options/1/", "/options/{option_id}/")
-        sablon = sablon.replace("/surum/1/", "/surum/{version}/")
-        sablon = sablon.replace(f"/members/{ortam['sahip']['id']}", "/members/{user_id}")
-        listede.add((m, sablon))
-    eksik = yollar - listede
+    import re
+
+    listedeki = [(m, yol) for m, yol, _ in _seyahat_uc_noktalari(ortam)]
+    eksik = []
+    for r in ortam["main"].app.routes:
+        sablon = getattr(r, "path", "")
+        if "{trip_id}" not in sablon:
+            continue
+        kalip = re.compile("^" + re.sub(r"\\{[^}]+\\}", r"\\d+", re.escape(sablon)) + "$")
+        for m in getattr(r, "methods", ()):
+            if m != "HEAD" and not any(m == lm and kalip.match(ly) for lm, ly in listedeki):
+                eksik.append(f"{m} {sablon}")
     assert not eksik, f"Erişim testine eklenmemiş uç noktalar: {sorted(eksik)}"
+    assert len(listedeki) == UC_NOKTA_SAYISI
 
 
-@pytest.mark.parametrize("sira", range(18))
+@pytest.mark.parametrize("sira", range(UC_NOKTA_SAYISI))
 def test_yabanci_hicbir_uc_noktaya_erisemez(ortam, sira):
     uc_noktalari = _seyahat_uc_noktalari(ortam)
     if sira >= len(uc_noktalari):
@@ -167,7 +185,7 @@ def test_yabanci_hicbir_uc_noktaya_erisemez(ortam, sira):
     )
 
 
-@pytest.mark.parametrize("sira", range(18))
+@pytest.mark.parametrize("sira", range(UC_NOKTA_SAYISI))
 def test_oturumsuz_istek_reddedilir(ortam, sira):
     uc_noktalari = _seyahat_uc_noktalari(ortam)
     if sira >= len(uc_noktalari):
@@ -187,7 +205,7 @@ def test_katilimci_seyahati_gorebilir(ortam):
     assert _istek(ortam, "katilimci", "GET", f"/trips/{t}/summary").status_code == 200
 
 
-@pytest.mark.parametrize("sira", range(18))
+@pytest.mark.parametrize("sira", range(UC_NOKTA_SAYISI))
 def test_katilimci_seyahati_degistiremez(ortam, sira):
     uc_noktalari = _seyahat_uc_noktalari(ortam)
     if sira >= len(uc_noktalari):
@@ -195,6 +213,8 @@ def test_katilimci_seyahati_degistiremez(ortam, sira):
     yontem, yol, govde = uc_noktalari[sira]
     if yontem not in DEGISTIREN:
         pytest.skip("okuma isteği")
+    if any(yontem == m and yol.endswith(son) for m, son in KATILIMCI_YAPABILIR):
+        pytest.skip("katılımcının yapabildiği bir işlem (ortak masraf)")
     cevap = _istek(ortam, "katilimci", yontem, yol, govde)
     assert cevap.status_code in (403, 404), (
         f"{yontem} {yol} katılımcıya {cevap.status_code} döndü: {cevap.text[:200]}"

@@ -113,11 +113,13 @@ def register(app, conn, current_user):
                 raise HTTPException(404, "Seyahat bulunamadı.")
             kisiler = db.execute(
                 """
-                SELECT tm.user_id, u.email, tm.role
+                SELECT tm.id AS member_id, tm.user_id, u.email, tm.role,
+                       tm.display_name, (tm.user_id IS NULL) AS is_guest
                 FROM trip_members tm
-                JOIN users u ON u.id = tm.user_id
+                -- 7. hafta: hesabı olmayan misafirlerin user_id'si boş (Kişi B)
+                LEFT JOIN users u ON u.id = tm.user_id
                 WHERE tm.trip_id = %s
-                ORDER BY (tm.role = 'owner') DESC, u.email
+                ORDER BY (tm.role = 'owner') DESC, (tm.user_id IS NULL), u.email, tm.display_name
                 """,
                 (trip_id,),
             ).fetchall()
@@ -287,10 +289,11 @@ def register(app, conn, current_user):
                 ).fetchone()
             kisiler = db.execute(
                 """
-                SELECT u.email, tm.role FROM trip_members tm
-                JOIN users u ON u.id = tm.user_id
+                SELECT u.email, tm.role, tm.display_name, (tm.user_id IS NULL) AS is_guest
+                FROM trip_members tm
+                LEFT JOIN users u ON u.id = tm.user_id
                 WHERE tm.trip_id = %s
-                ORDER BY (tm.role = 'owner') DESC, u.email
+                ORDER BY (tm.role = 'owner') DESC, (tm.user_id IS NULL), u.email, tm.display_name
                 """,
                 (trip_id,),
             ).fetchall()

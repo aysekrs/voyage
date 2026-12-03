@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// Bütçe göstergesi: planlanan bütçe ile seçilen şehrin tahmini toplam maliyeti.
-// (Gerçek harcamalar Kişi B'nin 7. hafta masraf modülüyle eklenecek.)
+// Bütçe göstergesi: planlanan bütçe, seçilen şehrin tahmini toplam maliyeti
+// ve 7. haftadan beri Kişi B'nin masraf modülündeki gerçek harcamalar.
 const props = defineProps<{ tripId: number, budget: number | string | null, destinationId: number | null }>()
 
 interface Secenek {
@@ -14,6 +14,8 @@ interface Secenek {
 }
 
 const secenek = ref<Secenek | null>(null)
+const harcanan = ref<number | null>(null)
+const harcananOran = computed(() => (butce.value > 0 && harcanan.value ? (harcanan.value / butce.value) * 100 : 0))
 const eski = ref(false)
 const yukleniyor = ref(true)
 
@@ -31,6 +33,10 @@ function tl(deger: number) {
 }
 
 onMounted(async () => {
+  // Masraflar (Kişi B): yoksa ya da alınamazsa satır gösterilmez
+  $fetch<{ total_try: number }>(`/api/trips/${props.tripId}/expenses`)
+    .then(v => { harcanan.value = Number(v.total_try) || 0 })
+    .catch(() => { harcanan.value = null })
   try {
     const veri = await $fetch<{ options: Secenek[], stale: boolean }>(`/api/trips/${props.tripId}/options`)
     secenek.value = veri.options.find(o => o.is_selected)
@@ -78,12 +84,22 @@ onMounted(async () => {
       <p class="durum" :class="{ asim: kalan < 0 }">
         {{ kalan >= 0 ? `${tl(kalan)} bütçen kalıyor (%${Math.round(oran)} kullanılıyor)` : `Bütçeyi ${tl(-kalan)} aşıyor` }}
       </p>
+      <div v-if="harcanan" class="harcanan">
+        <span>Şu ana kadar harcanan</span>
+        <strong>{{ tl(harcanan) }}</strong>
+        <div class="cubuk ince" :aria-label="`Bütçenin yüzde ${Math.round(harcananOran)} kadarı harcandı`">
+          <div class="gercek" :class="{ asim: harcananOran > 100 }" :style="{ width: `${Math.min(100, harcananOran)}%` }" />
+        </div>
+      </div>
       <p v-if="eski" class="not">Seyahat değişti; güncel tutar için "Şehir seç" sekmesinde yeniden hesapla.</p>
     </template>
 
-    <p v-else class="not">
-      Bütçen {{ tl(butce) }}. Şehir önerilerini hesaplayınca tahmini maliyet burada görünür.
-    </p>
+    <template v-else>
+      <p class="not">
+        Bütçen {{ tl(butce) }}. Şehir önerilerini hesaplayınca tahmini maliyet burada görünür.
+      </p>
+      <p v-if="harcanan" class="not">Şu ana kadar harcanan: <strong>{{ tl(harcanan) }}</strong></p>
+    </template>
   </section>
 </template>
 
@@ -154,6 +170,33 @@ h3 {
 
 .cubuk div.asim {
   background: linear-gradient(90deg, #eeb3c6, var(--v-pink-deep));
+}
+
+.harcanan {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--v-line);
+  font-size: 13px;
+}
+
+.harcanan span {
+  color: var(--v-muted);
+}
+
+.harcanan .cubuk {
+  grid-column: 1 / -1;
+}
+
+.cubuk.ince {
+  height: 6px;
+  margin: 4px 0 0;
+}
+
+.cubuk div.gercek {
+  background: linear-gradient(90deg, #b9b0e0, var(--v-lilac-deep));
 }
 
 .durum {

@@ -48,6 +48,13 @@ class KurCevirici:
     """Öneri hesabı için kur servisine (kur_servisi.py) ince bir sarmalayıcı.
     Önbellek, zaman aşımı, tekrar deneme ve yedek kurlar orada."""
 
+    def kur(self, para_birimi: str | None, tarih=None) -> float:
+        """1 birim para kaç TL (Kişi B'nin masraf modülü bunu kullanıyor)."""
+        try:
+            return float(kur_servisi.servis.oran(para_birimi, "TRY", tarih).oran)
+        except kur_servisi.KurBulunamadi:
+            raise HTTPException(422, f"{para_birimi} para birimi TL'ye çevrilemiyor.")
+
     def tl(self, tutar, para_birimi: str | None) -> float:
         try:
             return kur_servisi.servis.tl(tutar, para_birimi)

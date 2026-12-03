@@ -257,3 +257,18 @@ def test_veritabani_kapaliysa_onbelleksiz_calisir():
     servis = KurServisi(istemci_uret=lambda: httpx.Client(transport=httpx.MockTransport(o._isle)),
                         db_baglanti=SahteVeritabani(bozuk=True), saat=o.saat, uyku=o.uykular.append)
     assert servis.oran("EUR").kaynak == "canli"
+
+
+def test_masraf_modulunun_kullandigi_kurcevirici_kur(monkeypatch):
+    """Kişi B'nin expense_routes._kur_tl'i KurCevirici().kur(...) çağırıyor."""
+    pytest.importorskip("fastapi")
+    import trip_options
+
+    o = Ortam(tamam(52.25))
+    monkeypatch.setattr(ks, "servis", o.servis())
+    assert trip_options.KurCevirici().kur("EUR") == 52.25
+    assert trip_options.KurCevirici().kur("TRY") == 1.0
+    with pytest.raises(Exception) as hata:
+        o.cevaplar = [httpx.Response(404)]
+        trip_options.KurCevirici().kur("XYZ")
+    assert getattr(hata.value, "status_code", None) == 422
