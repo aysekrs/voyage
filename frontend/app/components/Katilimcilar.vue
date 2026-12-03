@@ -1,12 +1,17 @@
 <script setup lang="ts">
 // Seyahatteki kişiler: sahip e-posta ile VoyageAI üyesi ekleyip çıkarabilir;
 // eklenen kişi seyahati kendi "Seyahatlerim" listesinde görür (düzenleyemez).
+// 7. hafta: hesabı olmayan arkadaşlar (Kişi B'nin "misafir"leri) da listede;
+// e-posta yerine sadece ad yazılırsa misafir olarak eklenir.
 const props = defineProps<{ tripId: number }>()
 
 interface Kisi {
-  user_id: number
-  email: string
+  member_id: number
+  user_id: number | null
+  email: string | null
   role: string
+  display_name: string | null
+  is_guest: boolean
 }
 
 const kisiler = ref<Kisi[]>([])
@@ -19,6 +24,17 @@ const hata = ref('')
 const bilgi = ref('')
 
 const sahipMiyim = computed(() => rolum.value === 'owner')
+const epostaMi = computed(() => email.value.includes('@'))
+
+function ad(k: Kisi) {
+  return k.is_guest ? (k.display_name || 'Misafir') : (k.email || '')
+}
+
+function rolYazisi(k: Kisi) {
+  if (k.role === 'owner') return 'Seyahat sahibi'
+  if (k.is_guest) return 'Misafir · hesabı yok'
+  return 'Katılımcı'
+}
 
 function hataMesaji(e: any, varsayilan: string) {
   return e?.data?.message || e?.statusMessage || varsayilan
@@ -43,14 +59,17 @@ async function ekle() {
   hata.value = ''
   bilgi.value = ''
   ekleniyor.value = true
+  const metin = email.value.trim()
   try {
-    const yeni = await $fetch<Kisi>(`/api/trips/${props.tripId}/members`, {
-      method: 'POST',
-      body: { email: email.value.trim() }
-    })
-    kisiler.value = [...kisiler.value, yeni]
-    bilgi.value = `${yeni.email} seyahate eklendi.`
+    if (epostaMi.value) {
+      await $fetch(`/api/trips/${props.tripId}/members`, { method: 'POST', body: { email: metin } })
+    } else {
+      // E-posta değil: hesabı olmayan arkadaş, sadece adıyla (Kişi B'nin uç noktası)
+      await $fetch(`/api/trips/${props.tripId}/guests`, { method: 'POST', body: { display_name: metin } })
+    }
+    bilgi.value = `${metin} seyahate eklendi.`
     email.value = ''
+    await getir()
   } catch (e) {
     hata.value = hataMesaji(e, 'Kişi eklenemedi.')
   } finally {
@@ -60,17 +79,20 @@ async function ekle() {
 
 async function cikar(kisi: Kisi) {
   const kendim = kisi.user_id === benimId.value
-  const soru = kendim ? 'Bu seyahatten ayrılmak istiyor musun?' : `${kisi.email} seyahatten çıkarılsın mı?`
+  const soru = kendim ? 'Bu seyahatten ayrılmak istiyor musun?' : `${ad(kisi)} seyahatten çıkarılsın mı?`
   if (!window.confirm(soru)) return
   hata.value = ''
   bilgi.value = ''
   try {
-    await $fetch(`/api/trips/${props.tripId}/members/${kisi.user_id}`, { method: 'DELETE' })
+    const yol = kisi.is_guest
+      ? `/api/trips/${props.tripId}/guests/${kisi.member_id}`
+      : `/api/trips/${props.tripId}/members/${kisi.user_id}`
+    await $fetch(yol, { method: 'DELETE' })
     if (kendim) {
       await navigateTo('/seyahatler')
       return
     }
-    kisiler.value = kisiler.value.filter(k => k.user_id !== kisi.user_id)
+    kisiler.value = kisiler.value.filter(k => k.member_id !== kisi.member_id)
   } catch (e) {
     hata.value = hataMesaji(e, 'Kişi çıkarılamadı.')
   }
@@ -89,17 +111,17 @@ onMounted(getir)
     <div v-if="yukleniyor" class="v-iskelet iskelet" />
 
     <ul v-else class="liste">
-      <li v-for="k in kisiler" :key="k.user_id">
-        <span class="avatar" aria-hidden="true">{{ k.email[0]?.toUpperCase() }}</span>
+      <li v-for="k in kisiler" :key="k.member_id">
+        <span class="avatar" :class="{ misafir: k.is_guest }" aria-hidden="true">{{ ad(k)[0]?.toUpperCase() }}</span>
         <span class="ad">
-          {{ k.email }}
-          <small>{{ k.role === 'owner' ? 'Seyahat sahibi' : 'Katılımcı' }}{{ k.user_id === benimId ? ' · sen' : '' }}</small>
+          {{ ad(k) }}
+          <small>{{ rolYazisi(k) }}{{ k.user_id !== null && k.user_id === benimId ? ' · sen' : '' }}</small>
         </span>
         <button
-          v-if="k.role !== 'owner' && (sahipMiyim || k.user_id === benimId)"
+          v-if="k.role !== 'owner' && (sahipMiyim || (k.user_id !== null && k.user_id === benimId))"
           type="button"
           class="cikar"
-          :aria-label="k.user_id === benimId ? 'Seyahatten ayrıl' : `${k.email} kişisini çıkar`"
+          :aria-label="k.user_id === benimId ? 'Seyahatten ayrıl' : `${ad(k)} kişisini çıkar`"
           @click="cikar(k)"
         >
           {{ k.user_id === benimId ? 'Ayrıl' : 'Çıkar' }}
@@ -108,21 +130,25 @@ onMounted(getir)
     </ul>
 
     <form v-if="sahipMiyim" class="ekle" @submit.prevent="ekle">
-      <label class="sr" for="katilimci-email">Eklenecek kişinin e-postası</label>
+      <label class="sr" for="katilimci-email">Eklenecek kişinin e-postası ya da adı</label>
       <input
         id="katilimci-email"
         v-model="email"
         class="v-input"
-        type="email"
+        type="text"
         required
-        placeholder="arkadas@ornek.com"
+        maxlength="60"
+        placeholder="E-posta ya da ad"
         autocomplete="off"
       >
       <button type="submit" class="v-buton-ikincil" :disabled="ekleniyor">
         {{ ekleniyor ? '…' : 'Ekle' }}
       </button>
     </form>
-    <p v-if="sahipMiyim" class="v-yardim">Eklediğin kişi VoyageAI'a üye olmalı. Seyahati görür ama değiştiremez.</p>
+    <p v-if="sahipMiyim" class="v-yardim">
+      <template v-if="!email || epostaMi">VoyageAI üyesini e-postasıyla ekle: seyahati görür, masraf ekler ama planı değiştiremez.</template>
+      <template v-else>Hesabı olmayan arkadaş olarak eklenecek; sadece masraf bölüşümünde yer alır.</template>
+    </p>
 
     <p v-if="hata" class="v-hata">{{ hata }}</p>
     <p v-if="bilgi" class="v-bilgi">{{ bilgi }}</p>
@@ -181,6 +207,11 @@ h3 {
   background: var(--v-gradient-soft);
   color: var(--v-lilac-deep);
   font-weight: 800;
+}
+
+.avatar.misafir {
+  background: var(--v-surface-soft);
+  color: var(--v-muted);
 }
 
 .ad {

@@ -34,7 +34,7 @@ interface Ozet {
     nightly_price: number | string | null
     currency: string | null
   } | null
-  members: { email: string, role: string }[]
+  members: { email: string | null, role: string, display_name: string | null, is_guest: boolean }[]
 }
 
 interface RotaGunu {
@@ -228,7 +228,7 @@ useHead(() => ({ title: ozet.value ? `${ozet.value.trip.title} · Özet · Voyag
 
       <section class="bolum">
         <h2>Kimler gidiyor?</h2>
-        <p>{{ ozet.members.map(m => m.role === 'owner' ? `${m.email} (sahip)` : m.email).join(', ') }}</p>
+        <p>{{ ozet.members.map(m => m.is_guest ? `${m.display_name} (misafir)` : m.role === 'owner' ? `${m.email} (sahip)` : m.email).join(', ') }}</p>
       </section>
 
       <footer class="belge-alt">VoyageAI · {{ tarih(new Date().toISOString().slice(0, 10)) }} tarihinde oluşturuldu</footer>

@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# 7. hafta: dış API'ler en fazla 10 sn bekletsin (bağlantı 5 sn)
+ZAMAN_ASIMI = httpx.Timeout(10.0, connect=5.0)
+
 
 
 async def test_flight_api():
@@ -24,7 +27,7 @@ async def test_flight_api():
         "lng": 28.9784
     }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -51,7 +54,7 @@ async def test_hotel_api():
         "X-RapidAPI-Host": os.getenv("HOTEL_API_HOST", "")
     }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -93,7 +96,7 @@ async def search_real_flights(
         "countryCode": "TR"
     }
 
-    async with httpx.AsyncClient(timeout=30) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -131,7 +134,7 @@ async def search_real_hotel_destination(city="Antalya"):
         "X-RapidAPI-Host": os.getenv("HOTEL_API_HOST", "")
     }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -191,7 +194,7 @@ async def search_real_hotels(
         "currency_code": "TRY"
     }
 
-    async with httpx.AsyncClient(timeout=30) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -219,7 +222,7 @@ async def find_airport(airport_code: str):
         "X-RapidAPI-Host": os.getenv("FLIGHT_API_HOST", "")
     }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,
@@ -257,7 +260,7 @@ async def find_hotel_destination(city: str):
         "X-RapidAPI-Host": os.getenv("HOTEL_API_HOST", "")
     }
 
-    async with httpx.AsyncClient(timeout=20) as client:
+    async with httpx.AsyncClient(timeout=ZAMAN_ASIMI) as client:
         response = await client.get(
             url,
             headers=headers,

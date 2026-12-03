@@ -348,3 +348,31 @@ textarea:focus {
     break-inside: avoid;
   }
 }
+
+/* ---------- 7. hafta: telefon uyumu ---------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Taşan bir öğe yüzünden sayfa yana kaymasın (clip, sticky'yi bozmaz) */
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 760px) {
+  /* iPhone, 16 px'ten küçük yazılı alana dokununca sayfayı yakınlaştırıyor */
+  input,
+  select,
+  textarea,
+  .v-input {
+    font-size: 16px;
+  }
+
+  /* Parmakla basılabilir boyut */
+  .v-buton,
+  .v-buton-ikincil {
+    min-height: 44px;
+  }
+}

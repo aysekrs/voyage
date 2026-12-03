@@ -18,7 +18,7 @@ main.py'deki conn() ve current_user() register() ile içeri verilir.
 """
 from datetime import date
 
-from fastapi import Cookie, HTTPException, Path
+from fastapi import Cookie, HTTPException, Path, Request
 from pydantic import BaseModel, Field
 
 import trip_durumu
@@ -113,11 +113,13 @@ def register(app, conn, current_user):
                 raise HTTPException(404, "Seyahat bulunamadı.")
             kisiler = db.execute(
                 """
-                SELECT tm.user_id, u.email, tm.role
+                SELECT tm.id AS member_id, tm.user_id, u.email, tm.role,
+                       tm.display_name, (tm.user_id IS NULL) AS is_guest
                 FROM trip_members tm
-                JOIN users u ON u.id = tm.user_id
+                -- 7. hafta: hesabı olmayan misafirlerin user_id'si boş (Kişi B)
+                LEFT JOIN users u ON u.id = tm.user_id
                 WHERE tm.trip_id = %s
-                ORDER BY (tm.role = 'owner') DESC, u.email
+                ORDER BY (tm.role = 'owner') DESC, (tm.user_id IS NULL), u.email, tm.display_name
                 """,
                 (trip_id,),
             ).fetchall()
@@ -126,11 +128,15 @@ def register(app, conn, current_user):
     @app.post("/trips/{trip_id}/members", status_code=201, tags=["Trip members"])
     def uye_ekle(
         data: UyeEkle,
+        request: Request,
         trip_id: int = Path(gt=0),
         voyage_session: str | None = Cookie(default=None),
     ):
-        payload, _ = current_user(voyage_session)
+        payload, benim_email = current_user(voyage_session)
         ben = int(payload["sub"])
+        # 7. hafta: e-posta deneyerek kimlerin üye olduğunu bulmayı zorlaştır
+        import main
+        main.enforce_rate_limit(request, "uye_ekle", benim_email, ip_limit=20, account_limit=10)
         email = data.email.strip().lower()
         with conn() as db:
             with db.transaction():
@@ -283,10 +289,11 @@ def register(app, conn, current_user):
                 ).fetchone()
             kisiler = db.execute(
                 """
-                SELECT u.email, tm.role FROM trip_members tm
-                JOIN users u ON u.id = tm.user_id
+                SELECT u.email, tm.role, tm.display_name, (tm.user_id IS NULL) AS is_guest
+                FROM trip_members tm
+                LEFT JOIN users u ON u.id = tm.user_id
                 WHERE tm.trip_id = %s
-                ORDER BY (tm.role = 'owner') DESC, u.email
+                ORDER BY (tm.role = 'owner') DESC, (tm.user_id IS NULL), u.email, tm.display_name
                 """,
                 (trip_id,),
             ).fetchall()
