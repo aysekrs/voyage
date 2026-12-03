@@ -663,9 +663,9 @@ def create_trip(
                     start_date, end_date,
                     origin_city, origin_airport_code,
                     budget_try, people_count, selected_destination_id,
-                    user_text
+                    user_text, status
                 )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 RETURNING *
                 """,
                 (
@@ -680,6 +680,7 @@ def create_trip(
                     data.people_count,
                     destination_id,
                     data.user_text,
+                    trip_durumu.baslangic_durumu(destination_id is not None),
                 ),
             ).fetchone()
 
@@ -731,6 +732,8 @@ def list_trips(
                 t.start_date,
                 t.end_date,
                 t.created_at,
+                t.status,
+                t.selected_destination_id,
                 tm.role
             FROM trips t
             JOIN trip_members tm ON tm.trip_id = t.id
@@ -740,9 +743,13 @@ def list_trips(
             (user_id,)
         ).fetchall()
 
+    bugun = date.today()
+    for trip in trips:
+        trip["status"] = trip_durumu.gorunen_durum(trip["status"], trip["end_date"], bugun)
     return {"trips": trips}
 
 from fastapi import Path
+import trip_durumu
 
 @app.get("/trips/{trip_id}")
 def get_trip(
@@ -771,6 +778,7 @@ WHERE t.id = %s AND tm.user_id = %s
     if not trip:
         raise HTTPException(404, "Seyahat bulunamadı.")
 
+    trip["status"] = trip_durumu.gorunen_durum(trip["status"], trip["end_date"], date.today())
     return trip
 
 
@@ -803,6 +811,11 @@ def update_trip(
                     budget_try = %s,
                     people_count = %s,
                     selected_destination_id = %s,
+                    status = CASE
+                        WHEN %s::bigint IS NULL THEN 'taslak'
+                        WHEN status = 'taslak' THEN 'planlandı'
+                        ELSE status
+                    END,
                     updated_at = NOW()
                 WHERE id = %s
                   AND EXISTS (
@@ -823,6 +836,7 @@ def update_trip(
                     data.budget_try,
                     data.people_count,
                     destination_id,
+                    destination_id,  # durum için (CASE)
                     trip_id,
                     user_id,
                 ),
@@ -1124,3 +1138,8 @@ from itinerary_routes import router as itinerary_router  # noqa: E402
 app.include_router(itinerary_router)
 from aciklama_routes import router as aciklama_router  # noqa: E402
 app.include_router(aciklama_router)
+
+# 6. Hafta - Panel (dashboard) ve seyahat durumu, bkz. dashboard_routes.py
+import dashboard_routes  # noqa: E402
+
+dashboard_routes.register(app, conn, current_user)

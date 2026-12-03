@@ -9,6 +9,19 @@ const { kullanici, yenile } = useKullanici()
 onMounted(async () => {
   if (!(kullanici.value ?? (await yenile()))) {
     await navigateTo({ path: '/login', query: { redirect: route.fullPath } })
+    return
+  }
+  // 6. hafta: olmayan ya da başkasına ait seyahat -> 404 sayfası
+  if (!Number.isInteger(tripId) || tripId < 1) {
+    showError({ statusCode: 404, statusMessage: 'Böyle bir seyahat bulunamadı.' })
+    return
+  }
+  try {
+    await $fetch(`/api/trips/${tripId}`)
+  } catch (e: any) {
+    if ((e?.statusCode ?? e?.status) === 404) {
+      showError({ statusCode: 404, statusMessage: 'Böyle bir seyahat bulunamadı ya da sana ait değil.' })
+    }
   }
 })
 </script>

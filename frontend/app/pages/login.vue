@@ -223,7 +223,8 @@ async function yonlendir() {
   if (typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')) {
     await navigateTo(redirect)
   } else {
-    await navigateTo('/')
+    // 6. hafta: giriş yapan kullanıcı panelini görür
+    await navigateTo('/seyahatler')
   }
 }
 

@@ -66,7 +66,10 @@ const kayitNo = ref<number | null>(null);
 const acilacakKayitNo = ref<number | null>(null);
 
 let istekNo = 0;
-const API = "http://127.0.0.1:8001";
+// Rota hesabı ana backend'de (8000) de var: Nazlı'nın güncel rota servisi.
+const API = "http://127.0.0.1:8000";
+// Rota kaydetme/açma (4. hafta) şimdilik sadece Nazlı'nın ayrı servisinde (8001).
+const KAYIT_API = "http://127.0.0.1:8001";
 
 const seciliGun = computed(() => rota.value?.itinerary[aktifGun.value] ?? null);
 const durakSayisi = computed(() => rota.value?.itinerary.reduce((a, g) => a + g.places.length, 0) ?? 0);
@@ -188,7 +191,7 @@ async function rotaKaydet() {
       hours_per_day: String(gunlukSaat.value)
     });
     // POST, backend'deki kayıt servisi tarafından rotayı yeniden üretip kaydeder.
-    const cevap = await fetch(`${API}/itineraries?${params}`, { method: "POST" });
+    const cevap = await fetch(`${KAYIT_API}/itineraries?${params}`, { method: "POST" });
     if (!cevap.ok) throw new Error(`Kayıt hatası: ${cevap.status} - ${await cevap.text()}`);
     const veri = await cevap.json();
     if (mevcutSehir !== props.cityId) return;
@@ -216,7 +219,7 @@ async function kayitliRotaAc() {
   hata.value = "";
   bildirim.value = "";
   try {
-    const cevap = await fetch(`${API}/itineraries/${id}`);
+    const cevap = await fetch(`${KAYIT_API}/itineraries/${id}`);
     if (!cevap.ok) throw new Error(`Kayıt açılamadı: ${cevap.status}`);
     const veri: KayitliRota = await cevap.json();
     if (buIstek !== istekNo) return;

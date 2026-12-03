@@ -77,6 +77,11 @@ function haritadaGoster(id: number) {
 const foto = computed(() => fotolar.value[sehirId])
 
 onMounted(async () => {
+  // 6. hafta: geçersiz ya da olmayan şehir -> 404 sayfası
+  if (!Number.isInteger(sehirId) || sehirId < 1) {
+    showError({ statusCode: 404, statusMessage: 'Böyle bir şehir bulunamadı.' })
+    return
+  }
   try {
     const [s, y] = await Promise.all([
       $fetch<Sehir>(`${API_URL}/destinations/${sehirId}`),
@@ -85,7 +90,11 @@ onMounted(async () => {
     sehir.value = s
     yerler.value = y
     fotoGetir(s.id, s.name, s.country)
-  } catch {
+  } catch (e: any) {
+    if ((e?.statusCode ?? e?.status) === 404) {
+      showError({ statusCode: 404, statusMessage: 'Böyle bir şehir bulunamadı.' })
+      return
+    }
     hata.value = 'Şehir bilgileri yüklenemedi.'
   } finally {
     yukleniyor.value = false

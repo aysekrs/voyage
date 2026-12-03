@@ -2,6 +2,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import SeyahatDuzenle from './SeyahatDuzenle.vue'
+import DurumEtiketi from './DurumEtiketi.vue'
 
 interface Seyahat {
   id: number
@@ -11,6 +12,7 @@ interface Seyahat {
   end_date: string
   created_at: string
   role: string
+  status?: string
 }
 
 const seyahatler = ref<Seyahat[]>([])
@@ -229,6 +231,7 @@ onMounted(seyahatleriGetir)
               </span>
 
               <h3>{{ seyahat.title }}</h3>
+              <DurumEtiketi :status="seyahat.status" />
             </div>
 
             <span

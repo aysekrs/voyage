@@ -420,11 +420,13 @@ def register(app, conn, current_user):
                     UPDATE trips t
                     SET selected_destination_id = o.destination_id,
                         destination = s.ad,
+                        -- 6. hafta: şehir seçilince taslak seyahat planlandı olur
+                        status = CASE WHEN t.status = 'taslak' THEN 'planlandı' ELSE t.status END,
                         updated_at = NOW()
                     FROM trip_options o
                     JOIN sehirler s ON s.sehir_id = o.destination_id
                     WHERE o.id = %s AND o.trip_id = %s AND t.id = o.trip_id
-                    RETURNING t.id, t.selected_destination_id, t.destination
+                    RETURNING t.id, t.selected_destination_id, t.destination, t.status
                     """,
                     (option_id, trip_id),
                 ).fetchone()
