@@ -1174,3 +1174,7 @@ dashboard_routes.register(app, conn, current_user)
 import ek_routes  # noqa: E402
 
 ek_routes.register(app, conn, current_user)
+
+# 7. hafta (Kişi B): ortak masraf
+from expense_routes import router as expense_router  # noqa: E402
+app.include_router(expense_router)
