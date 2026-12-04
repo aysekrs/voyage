@@ -341,6 +341,8 @@ async function onayla() {
         <button type="submit" class="v-buton onay" :disabled="!kartTamam || onaylaniyor">
           {{ onaylaniyor ? 'Seyahat oluşturuluyor...' : 'Onayla ve seyahati oluştur' }}
         </button>
+        <!-- Kompakt panelde sohbet sekmesi gizli olabilir: hata kartta da görünsün -->
+        <p v-if="hata && props.kompakt" class="b-hata" role="alert">{{ hata }}</p>
         <p class="b-not">
           <template v-if="!kart.destination">Gidilecek şehri bir sonraki adımda, bütçene ve ilgi alanlarına göre önerilen şehirlerden seçeceksin.</template>
           <span v-if="durum?.kaynak === 'llm'"> ✨ Bilgiler yapay zekâ ile anlaşıldı.</span>
