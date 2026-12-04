@@ -20,6 +20,7 @@ Kullanım (backend klasöründe):
     python yeni_yerleri_yukle.py            # önce ne yapacağını gösterir, sonra onay ister
     python yeni_yerleri_yukle.py --evet     # onay sormadan ekler
     python yeni_yerleri_yukle.py --geri-al  # bu betiğin eklediği yerleri siler
+    python yeni_yerleri_yukle.py --koordinat-guncelle  # eklenmiş yerlerin konumunu CSV'ye göre düzeltir
 """
 import csv
 import math
@@ -142,9 +143,47 @@ def geri_al():
         print(f"{n} yer silindi.")
 
 
+def koordinat_guncelle():
+    """Daha önce eklenmiş yerlerin konumunu CSV'deki (düzeltilmiş) değerlerle günceller."""
+    satirlar = oku()
+    with baglan() as db:
+        kayitlar = db.execute(
+            """SELECT y.yer_id, y.ad, y.enlem, y.boylam, s.ad AS sehir
+               FROM yerler y JOIN sehirler s ON s.sehir_id = y.sehir_id
+               WHERE y.veri_durumu = %s""",
+            (ETIKET,),
+        ).fetchall()
+        bul = {(normalize(k["sehir"]), normalize(k["ad"])): k for k in kayitlar}
+        degisecek = []
+        for s in satirlar:
+            k = bul.get((normalize(s["sehir"]), normalize(s["ad"])))
+            if not k:
+                continue
+            enlem, boylam = float(s["enlem"]), float(s["boylam"])
+            if k["enlem"] is None or metre(enlem, boylam, k["enlem"], k["boylam"]) >= 1:
+                degisecek.append((k, enlem, boylam))
+        print(f"Bu betiğin eklediği {len(kayitlar)} yerden {len(degisecek)} tanesinin konumu değişecek.")
+        for k, enlem, boylam in degisecek[:15]:
+            fark = metre(enlem, boylam, k["enlem"], k["boylam"]) if k["enlem"] is not None else 0
+            print(f"  - {k['sehir']} / {k['ad']}: {fark:,.0f} m")
+        if len(degisecek) > 15:
+            print(f"  ... ve {len(degisecek) - 15} yer daha")
+        if not degisecek:
+            return
+        if "--evet" not in sys.argv and input("Güncellensin mi? (e/h): ").strip().lower() not in ("e", "evet"):
+            print("Hiçbir şey değişmedi.")
+            return
+        for k, enlem, boylam in degisecek:
+            db.execute("UPDATE yerler SET enlem = %s, boylam = %s WHERE yer_id = %s", (enlem, boylam, k["yer_id"]))
+        print(f"{len(degisecek)} yerin konumu güncellendi.")
+
+
 def main():
     if "--geri-al" in sys.argv:
         geri_al()
+        return
+    if "--koordinat-guncelle" in sys.argv:
+        koordinat_guncelle()
         return
     evet = "--evet" in sys.argv
     satirlar = oku()
