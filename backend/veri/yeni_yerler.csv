@@ -1,0 +1,571 @@
+sehir,ad,kategori,enlem,boylam,ziyaret_suresi,fiyat_turu,tutar,para_birimi,kaynak
+Trabzon,Uzungöl,doğa,40.6195,40.2928,180,ucretsiz,,,
+Trabzon,Trabzon Ayasofya Camii,tarih,41.0048,39.6908,60,ucretsiz,,,
+Trabzon,Atatürk Köşkü,tarih,40.9893,39.6862,60,arastirilacak,,,
+Trabzon,Boztepe Seyir Terası,doğa,40.9963,39.7366,60,ucretsiz,,,
+Trabzon,Atatürk Alanı (Meydan Parkı),tarih,41.005,39.7268,45,ucretsiz,,,
+Trabzon,Trabzon Müzesi (Kostaki Konağı),tarih,41.0048,39.7235,60,arastirilacak,,,
+Trabzon,Zağnos Vadisi Parkı,doğa,41.004,39.714,45,ucretsiz,,,
+Trabzon,Trabzon Kalesi (Ortahisar),tarih,41.003,39.718,60,ucretsiz,,,
+Trabzon,Trabzon Bedesteni ve Kemeraltı Çarşısı,yemek,41.006,39.729,60,ucretsiz,,,
+Trabzon,Hamsiköy,yemek,40.6748,39.456,60,ucretsiz,,,
+Gaziantep,Gaziantep Kalesi ve Panorama Müzesi,tarih,37.0662,37.3833,90,arastirilacak,,,
+Gaziantep,Bakırcılar Çarşısı,tarih,37.064,37.383,60,ucretsiz,,,
+Gaziantep,Zincirli Bedesten,tarih,37.0645,37.382,45,ucretsiz,,,
+Gaziantep,Emine Göğüş Mutfak Müzesi,yemek,37.065,37.381,45,arastirilacak,,,
+Gaziantep,Tahmis Kahvesi,yemek,37.0639,37.3816,45,ucretsiz,,,
+Gaziantep,Kurtuluş Camii,tarih,37.061,37.379,30,ucretsiz,,,
+Gaziantep,100. Yıl Atatürk Kültür Parkı,doğa,37.07,37.37,60,ucretsiz,,,
+Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,tarih,37.0629,37.3797,45,arastirilacak,,,
+İzmir,Kadifekale,tarih,38.4148,27.1435,60,ucretsiz,,,
+İzmir,Tarihi Asansör,tarih,38.4068,27.1325,45,ucretsiz,,,
+İzmir,İzmir Agora Ören Yeri,tarih,38.4185,27.1395,60,arastirilacak,,,
+İzmir,Kızlarağası Hanı,tarih,38.419,27.13,45,ucretsiz,,,
+İzmir,Alsancak,gece_hayati,38.4365,27.143,120,ucretsiz,,,
+İzmir,Kültürpark,doğa,38.429,27.145,60,ucretsiz,,,
+İzmir,Bostanlı Sahili,doğa,38.46,27.096,60,ucretsiz,,,
+İzmir,Şirince,tarih,37.944,27.43,120,ucretsiz,,,
+Antalya,Hadrian Kapısı,tarih,36.8853,30.7085,30,ucretsiz,,,
+Antalya,Yivli Minare,tarih,36.8862,30.705,30,ucretsiz,,,
+Antalya,Antalya Müzesi,tarih,36.8853,30.68,120,arastirilacak,,,
+Antalya,Kurşunlu Şelalesi,doğa,37.075,30.838,90,arastirilacak,,,
+Antalya,Karaalioğlu Parkı,doğa,36.881,30.705,45,ucretsiz,,,
+Antalya,Lara Plajı,doğa,36.8555,30.815,180,ucretsiz,,,
+Antalya,Perge Antik Kenti,tarih,36.9615,30.854,120,arastirilacak,,,
+Antalya,Kaleiçi Yat Limanı,gece_hayati,36.884,30.704,90,ucretsiz,,,
+Muğla,Kelebekler Vadisi,doğa,36.524,29.111,180,arastirilacak,,,
+Muğla,Kayaköy,tarih,36.577,29.089,90,arastirilacak,,,
+Muğla,Amintas Kaya Mezarları,tarih,36.618,29.125,45,arastirilacak,,,
+Muğla,Fethiye Balık Pazarı,yemek,36.6215,29.115,90,ucretsiz,,,
+Muğla,Kaunos Antik Kenti ve Kral Mezarları,tarih,36.829,28.623,120,arastirilacak,,,
+Muğla,İztuzu Plajı,doğa,36.787,28.628,180,ucretsiz,,,
+Nevşehir,Paşabağları,doğa,38.672,34.853,60,arastirilacak,,,
+Nevşehir,Devrent Vadisi,doğa,38.671,34.896,45,ucretsiz,,,
+Nevşehir,Derinkuyu Yeraltı Şehri,tarih,38.374,34.735,90,arastirilacak,,,
+Nevşehir,Kaymaklı Yeraltı Şehri,tarih,38.462,34.752,90,arastirilacak,,,
+Nevşehir,Avanos Çömlek Atölyeleri,tarih,38.715,34.846,60,ucretsiz,,,
+Nevşehir,Güvercinlik Vadisi,doğa,38.633,34.825,60,ucretsiz,,,
+Nevşehir,Kızılçukur Vadisi,doğa,38.665,34.869,90,ucretsiz,,,
+Nevşehir,Ortahisar Kalesi,tarih,38.627,34.859,45,arastirilacak,,,
+Dresden,Semperoper,tarih,51.0543,13.7357,60,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Dresden,Residenzschloss,tarih,51.0526,13.7365,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Dresden,Brühl Terası,tarih,51.0529,13.7425,45,ucretsiz,,,
+Dresden,Fürstenzug,tarih,51.0527,13.7392,20,ucretsiz,,,
+Dresden,Dresden Neustadt,gece_hayati,51.066,13.753,120,ucretsiz,,,
+Dresden,Pfunds Molkerei,yemek,51.0663,13.7558,30,ucretsiz,,,
+Dresden,Großer Garten,doğa,51.0377,13.763,90,ucretsiz,,,
+Frankfurt,Frankfurt Katedrali,tarih,50.1106,8.6855,45,ucretsiz,,,
+Frankfurt,Städel Müzesi,tarih,50.1029,8.674,150,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Frankfurt,Main Tower,gece_hayati,50.1125,8.672,60,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Frankfurt,Sachsenhausen Elma Şarabı Meyhaneleri,yemek,50.103,8.688,120,ucretsiz,,,
+Frankfurt,Kleinmarkthalle,yemek,50.1129,8.6837,60,ucretsiz,,,
+Frankfurt,Eiserner Steg,tarih,50.1083,8.6808,20,ucretsiz,,,
+Frankfurt,Goethe Evi,tarih,50.1112,8.6779,75,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Frankfurt,Main Nehri Kıyısı,doğa,50.107,8.68,60,ucretsiz,,,
+Hamburg,Miniatur Wunderland,tarih,53.5437,9.9885,150,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
+Hamburg,St. Michaelis Kilisesi,tarih,53.5481,9.9789,60,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Hamburg,Balık Pazarı (Fischmarkt),yemek,53.5452,9.95,90,ucretsiz,,,
+Hamburg,HafenCity,tarih,53.541,10.0,90,ucretsiz,,,
+Hamburg,Hamburg Belediye Binası,tarih,53.5503,9.9925,45,ucretsiz,,,
+Hamburg,Binnenalster ve Jungfernstieg,doğa,53.553,9.993,45,ucretsiz,,,
+Hamburg,Landungsbrücken,tarih,53.5458,9.9692,60,ucretsiz,,,
+Heidelberg,Alte Brücke,tarih,49.4142,8.71,30,ucretsiz,,,
+Heidelberg,Hauptstraße,yemek,49.412,8.704,60,ucretsiz,,,
+Heidelberg,Filozoflar Yolu,doğa,49.417,8.707,90,ucretsiz,,,
+Heidelberg,Kutsal Ruh Kilisesi,tarih,49.4123,8.7099,30,ucretsiz,,,
+Heidelberg,Heidelberg Marktplatz,tarih,49.4122,8.7105,30,ucretsiz,,,
+Heidelberg,Königstuhl,doğa,49.399,8.726,90,ucretsiz,,,
+Heidelberg,Untere Straße,gece_hayati,49.4127,8.708,120,ucretsiz,,,
+Heidelberg,Öğrenci Hapishanesi,tarih,49.41,8.7067,30,ucretli,4,EUR,tahmin - resmi siteden dogrulanmali
+Köln,Ludwig Müzesi,tarih,50.9411,6.9605,120,ucretli,13,EUR,tahmin - resmi siteden dogrulanmali
+Köln,Çikolata Müzesi,yemek,50.9322,6.964,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Köln,Köln Eski Şehir,tarih,50.938,6.96,60,ucretsiz,,,
+Köln,Rheinpark,doğa,50.945,6.979,60,ucretsiz,,,
+Köln,Belçika Mahallesi,gece_hayati,50.938,6.935,120,ucretsiz,,,
+Köln,Früh am Dom,yemek,50.9406,6.957,90,ucretsiz,,,
+Köln,KölnTriangle Seyir Terası,gece_hayati,50.9413,6.9693,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Münih,Münih Frauenkirche,tarih,48.1386,11.5736,45,ucretsiz,,,
+Münih,Hofbräuhaus,gece_hayati,48.1376,11.5799,90,ucretsiz,,,
+Münih,Münih Residenz,tarih,48.1414,11.579,120,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Münih,Deutsches Museum,tarih,48.1299,11.5834,180,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Münih,Alte Pinakothek,tarih,48.1483,11.57,120,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Münih,Olympiapark,doğa,48.173,11.5466,120,ucretsiz,,,
+Münih,BMW Welt ve Müzesi,tarih,48.177,11.556,120,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Münih,St. Peter Kilisesi Kulesi,tarih,48.1364,11.5754,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Potsdam,Yeni Saray (Neues Palais),tarih,52.401,13.015,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Potsdam,Hollanda Mahallesi,tarih,52.402,13.059,60,ucretsiz,,,
+Potsdam,Cecilienhof Sarayı,tarih,52.4194,13.071,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Potsdam,Potsdam Brandenburg Kapısı,tarih,52.4002,13.05,15,ucretsiz,,,
+Potsdam,Sanssouci Parkı,doğa,52.404,13.03,120,ucretsiz,,,
+Potsdam,Neuer Garten,doğa,52.414,13.07,90,ucretsiz,,,
+Potsdam,Museum Barberini,tarih,52.3948,13.06,120,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Potsdam,Alexandrowka Rus Kolonisi,tarih,52.412,13.057,45,ucretsiz,,,
+Graz,Graz Hauptplatz ve Eski Şehir,tarih,47.071,15.438,60,ucretsiz,,,
+Graz,Eggenberg Sarayı,tarih,47.074,15.391,120,ucretli,17,EUR,tahmin - resmi siteden dogrulanmali
+Graz,Murinsel,tarih,47.0717,15.4344,20,ucretsiz,,,
+Graz,Graz Katedrali ve Mozolesi,tarih,47.0703,15.4425,45,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Graz,Graz Stadtpark,doğa,47.073,15.447,60,ucretsiz,,,
+Graz,Kaiser-Josef-Markt,yemek,47.0689,15.4483,45,ucretsiz,,,
+Graz,Bermuda Üçgeni,gece_hayati,47.0709,15.441,120,ucretsiz,,,
+Hallstatt,Hallstatt Tuz Madeni,tarih,47.564,13.638,150,ucretli,46,EUR,tahmin - resmi siteden dogrulanmali
+Hallstatt,Hallstatt Skywalk,doğa,47.564,13.643,45,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
+Hallstatt,Kemik Evi (Beinhaus),tarih,47.562,13.648,20,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Hallstatt,Hallstatt Kartpostal Manzarası,doğa,47.5585,13.6475,20,ucretsiz,,,
+Hallstatt,Hallstatt Müzesi,tarih,47.5615,13.6487,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Hallstatt,Dachstein Buz Mağarası,doğa,47.528,13.723,180,arastirilacak,,,
+Innsbruck,Innsbruck Hofburg,tarih,47.269,11.394,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Innsbruck,Ambras Şatosu,tarih,47.256,11.434,120,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Innsbruck,Maria-Theresien-Straße,tarih,47.265,11.394,45,ucretsiz,,,
+Innsbruck,Hofkirche,tarih,47.2686,11.3955,45,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Innsbruck,Mariahilf Renkli Evleri,tarih,47.269,11.391,20,ucretsiz,,,
+Innsbruck,Hofgarten,doğa,47.271,11.396,45,ucretsiz,,,
+Innsbruck,Alpenzoo,doğa,47.281,11.399,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Innsbruck,Markthalle Innsbruck,yemek,47.269,11.388,45,ucretsiz,,,
+Linz,Lentos Sanat Müzesi,tarih,48.3075,14.2896,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Linz,Pöstlingberg,doğa,48.3218,14.262,120,ucretsiz,,,
+Linz,Linz Hauptplatz,tarih,48.3057,14.2864,30,ucretsiz,,,
+Linz,Yeni Katedral (Mariendom),tarih,48.3,14.284,45,ucretsiz,,,
+Linz,Linz Kalesi Müzesi,tarih,48.306,14.283,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Linz,Donaupark,doğa,48.308,14.29,45,ucretsiz,,,
+Linz,Linz Eski Şehir Barları,gece_hayati,48.305,14.284,120,ucretsiz,,,
+Linz,Café Jindrak,yemek,48.305,14.286,45,ucretsiz,,,
+Salzburg,Salzburg Katedrali,tarih,47.798,13.0466,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Salzburg,Mozart'ın Yaşadığı Ev,tarih,47.802,13.044,60,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Salzburg,Mönchsberg,doğa,47.799,13.039,90,ucretsiz,,,
+Salzburg,Augustiner Bräu,gece_hayati,47.806,13.035,120,ucretsiz,,,
+Salzburg,Residenzplatz,tarih,47.7985,13.047,20,ucretsiz,,,
+Salzburg,St. Peter Mezarlığı ve Katakomplar,tarih,47.7968,13.0458,30,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Wachau,Dürnstein Kalesi Kalıntıları,tarih,48.397,15.522,90,ucretsiz,,,
+Wachau,Dürnstein Manastırı,tarih,48.3955,15.5195,45,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Wachau,Spitz Bağ Yolu,doğa,48.365,15.415,90,ucretsiz,,,
+Wachau,Weißenkirchen Şarap Evleri,yemek,48.399,15.469,90,ucretsiz,,,
+Wachau,Aggstein Kalesi,tarih,48.315,15.422,90,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Wachau,Göttweig Manastırı,tarih,48.366,15.611,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Anvers,Anvers Katedrali,tarih,51.2203,4.4015,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Anvers,Het Steen,tarih,51.2227,4.3974,30,ucretsiz,,,
+Anvers,Plantin-Moretus Müzesi,tarih,51.2183,4.398,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Anvers,Elmas Mahallesi,tarih,51.216,4.419,45,ucretsiz,,,
+Anvers,KMSKA Kraliyet Güzel Sanatlar Müzesi,tarih,51.2085,4.3945,120,ucretli,20,EUR,tahmin - resmi siteden dogrulanmali
+Anvers,Vlaeykensgang,tarih,51.2205,4.4,20,ucretsiz,,,
+Anvers,Het Zuid,gece_hayati,51.207,4.39,120,ucretsiz,,,
+Anvers,Anvers Hayvanat Bahçesi,doğa,51.2165,4.424,150,ucretli,30,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,Brugge Kanal Turu,doğa,51.206,3.227,45,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,Kutsal Kan Bazilikası,tarih,51.208,3.2265,30,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,Burg Meydanı,tarih,51.2085,3.2265,20,ucretsiz,,,
+Brugge,Groeningemuseum,tarih,51.2055,3.2272,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,Brugge Meryem Ana Kilisesi,tarih,51.2045,3.2243,45,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,De Halve Maan Bira Fabrikası,yemek,51.203,3.224,60,ucretli,18,EUR,tahmin - resmi siteden dogrulanmali
+Brugge,Brugge Yel Değirmenleri,doğa,51.214,3.234,45,ucretsiz,,,
+Dinant,Dinant Notre-Dame Kilisesi,tarih,50.2603,4.9124,30,ucretsiz,,,
+Dinant,Bayard Kayası,doğa,50.251,4.913,20,ucretsiz,,,
+Dinant,Maison Leffe,yemek,50.255,4.914,60,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Dinant,Meuse Kıyısı,doğa,50.26,4.912,45,ucretsiz,,,
+Dinant,La Merveilleuse Mağarası,doğa,50.256,4.907,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Dinant,Adolphe Sax Evi,tarih,50.259,4.9125,20,ucretsiz,,,
+Dinant,Meuse Nehri Tekne Turu,doğa,50.261,4.913,45,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Gent,Gent Belfort Kulesi,tarih,51.0536,3.7247,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Gent,Vrijdagmarkt,tarih,51.057,3.726,30,ucretsiz,,,
+Gent,STAM Şehir Müzesi,tarih,51.042,3.718,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Gent,Gent Kanal Turu,doğa,51.0545,3.7205,45,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Gent,Citadelpark,doğa,51.038,3.723,60,ucretsiz,,,
+Gent,Overpoort,gece_hayati,51.039,3.727,120,ucretsiz,,,
+Gent,Groot Vleeshuis,yemek,51.057,3.721,45,ucretsiz,,,
+Gent,Werregarenstraat Grafiti Sokağı,tarih,51.0553,3.724,20,ucretsiz,,,
+Leuven,Leuven Belediye Binası,tarih,50.8789,4.701,30,ucretsiz,,,
+Leuven,Leuven St. Peter Kilisesi,tarih,50.8793,4.7008,45,ucretsiz,,,
+Leuven,Oude Markt,gece_hayati,50.8775,4.7,120,ucretsiz,,,
+Leuven,Büyük Beginaj,tarih,50.8715,4.6985,60,ucretsiz,,,
+Leuven,Üniversite Kütüphanesi ve Kulesi,tarih,50.879,4.706,45,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Leuven,M Leuven Müzesi,tarih,50.877,4.702,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Leuven,Arenberg Kalesi ve Parkı,doğa,50.863,4.683,60,ucretsiz,,,
+Namur,Namur Teleferiği,doğa,50.4605,4.863,30,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Namur,Saint-Aubin Katedrali,tarih,50.465,4.86,30,ucretsiz,,,
+Namur,Félicien Rops Müzesi,tarih,50.4637,4.8635,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Namur,Namur Eski Şehir,tarih,50.463,4.866,45,ucretsiz,,,
+Namur,Grognon (Meuse ve Sambre Birleşimi),doğa,50.461,4.868,30,ucretsiz,,,
+Namur,Namur Belfort Kulesi,tarih,50.465,4.865,15,ucretsiz,,,
+Namur,Place du Marché aux Légumes,gece_hayati,50.464,4.865,90,ucretsiz,,,
+Bordeaux,Miroir d'eau,doğa,44.8415,-0.5698,20,ucretsiz,,,
+Bordeaux,Cité du Vin,yemek,44.8625,-0.5503,120,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
+Bordeaux,Saint-André Katedrali,tarih,44.8378,-0.5778,45,ucretsiz,,,
+Bordeaux,Grosse Cloche,tarih,44.8358,-0.5713,20,ucretsiz,,,
+Bordeaux,Saint-Pierre Mahallesi,gece_hayati,44.8405,-0.5715,120,ucretsiz,,,
+Bordeaux,Bassins des Lumières,tarih,44.872,-0.56,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Bordeaux,Jardin Public,doğa,44.848,-0.577,60,ucretsiz,,,
+Bordeaux,Marché des Capucins,yemek,44.8303,-0.5682,60,ucretsiz,,,
+Bordeaux,Grand Théâtre de Bordeaux,tarih,44.8425,-0.5743,45,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Lyon,Fourvière Bazilikası,tarih,45.7622,4.8225,60,ucretsiz,,,
+Lyon,Fourvière Antik Tiyatroları,tarih,45.7598,4.8197,60,ucretsiz,,,
+Lyon,Musée des Confluences,tarih,45.733,4.818,120,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Lyon,Place Bellecour,tarih,45.7578,4.832,20,ucretsiz,,,
+Lyon,Croix-Rousse Mahallesi,tarih,45.774,4.832,90,ucretsiz,,,
+Lyon,Lyon Güzel Sanatlar Müzesi,tarih,45.767,4.8338,120,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Lyon,Rue Mercière (Bouchon'lar),yemek,45.762,4.832,90,ucretsiz,,,
+Lyon,Rhône Kıyısı Barları,gece_hayati,45.757,4.842,120,ucretsiz,,,
+Marsilya,MuCEM,tarih,43.2967,5.3611,120,ucretli,11,EUR,tahmin - resmi siteden dogrulanmali
+Marsilya,Le Panier,tarih,43.299,5.368,60,ucretsiz,,,
+Marsilya,If Şatosu,tarih,43.2797,5.3253,120,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Marsilya,La Major Katedrali,tarih,43.2995,5.3634,45,ucretsiz,,,
+Marsilya,Palais Longchamp,tarih,43.3045,5.395,60,ucretsiz,,,
+Marsilya,Cours Julien,gece_hayati,43.294,5.383,120,ucretsiz,,,
+Marsilya,Vallon des Auffes,yemek,43.2856,5.35,60,ucretsiz,,,
+Marsilya,Corniche Kennedy,doğa,43.284,5.353,60,ucretsiz,,,
+Nice,Vieux Nice,tarih,43.6975,7.276,90,ucretsiz,,,
+Nice,Matisse Müzesi,tarih,43.7194,7.2759,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Nice,Marc Chagall Müzesi,tarih,43.709,7.269,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Nice,Place Masséna,tarih,43.6974,7.27,20,ucretsiz,,,
+Nice,Promenade du Paillon,doğa,43.699,7.2735,45,ucretsiz,,,
+Nice,Nice Limanı (Port Lympia),yemek,43.6955,7.285,60,ucretsiz,,,
+Nice,Nice Rus Ortodoks Katedrali,tarih,43.704,7.253,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Nice,Vieux Nice Barları,gece_hayati,43.6965,7.2745,120,ucretsiz,,,
+Strazburg,Strazburg Katedrali,tarih,48.5818,7.751,60,ucretsiz,,,
+Strazburg,Palais Rohan,tarih,48.581,7.7525,90,ucretli,7.5,EUR,tahmin - resmi siteden dogrulanmali
+Strazburg,Avrupa Parlamentosu,tarih,48.597,7.77,90,ucretsiz,,,
+Strazburg,Ponts Couverts ve Barrage Vauban,tarih,48.5795,7.7395,45,ucretsiz,,,
+Strazburg,Parc de l'Orangerie,doğa,48.592,7.776,60,ucretsiz,,,
+Strazburg,Batorama Tekne Turu,doğa,48.5815,7.753,75,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Strazburg,Place Kléber,tarih,48.5835,7.7458,20,ucretsiz,,,
+Strazburg,Strazburg Winstub'ları,yemek,48.581,7.749,90,ucretsiz,,,
+Versay,Trianon Bölgesi ve Kraliçe'nin Köyü,tarih,48.8155,2.11,120,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Versay,Büyük Kanal (Grand Canal),doğa,48.8095,2.107,60,ucretsiz,,,
+Versay,Versay Saint-Louis Katedrali,tarih,48.799,2.125,30,ucretsiz,,,
+Versay,Versay Notre-Dame Pazarı,yemek,48.8065,2.131,45,ucretsiz,,,
+Versay,Potager du Roi,doğa,48.799,2.122,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Delft,Delft Nieuwe Kerk,tarih,52.0123,4.361,60,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Delft,Delft Oude Kerk,tarih,52.0127,4.3554,45,ucretsiz,,,
+Delft,Royal Delft,tarih,52.017,4.365,90,ucretli,17.5,EUR,tahmin - resmi siteden dogrulanmali
+Delft,Prinsenhof Müzesi,tarih,52.013,4.354,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Delft,Vermeer Merkezi,tarih,52.0105,4.358,60,ucretli,11,EUR,tahmin - resmi siteden dogrulanmali
+Delft,Oostpoort,tarih,52.008,4.367,20,ucretsiz,,,
+Delft,Delft Kanalları (Oude Delft),doğa,52.011,4.356,45,ucretsiz,,,
+Delft,Beestenmarkt,gece_hayati,52.0105,4.36,120,ucretsiz,,,
+Haarlem,Sint-Bavokerk,tarih,52.3812,4.638,45,ucretli,4.5,EUR,tahmin - resmi siteden dogrulanmali
+Haarlem,Teylers Müzesi,tarih,52.3803,4.6403,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Haarlem,De Adriaan Yel Değirmeni,tarih,52.3838,4.6427,45,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Haarlem,Corrie ten Boom Evi,tarih,52.382,4.6365,60,ucretsiz,,,
+Haarlem,Jopenkerk,yemek,52.381,4.63,90,ucretsiz,,,
+Haarlem,Spaarne Nehri Kıyısı,doğa,52.3795,4.642,45,ucretsiz,,,
+Haarlem,Haarlemmerhout Parkı,doğa,52.37,4.64,45,ucretsiz,,,
+Lahey,Escher in Het Paleis,tarih,52.0837,4.3118,90,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Lahey,Barış Sarayı,tarih,52.0866,4.2953,45,ucretsiz,,,
+Lahey,Madurodam,tarih,52.0995,4.299,120,ucretli,23,EUR,tahmin - resmi siteden dogrulanmali
+Lahey,Kunstmuseum Den Haag,tarih,52.0895,4.2805,120,ucretli,19,EUR,tahmin - resmi siteden dogrulanmali
+Lahey,Panorama Mesdag,tarih,52.0855,4.304,45,ucretli,13,EUR,tahmin - resmi siteden dogrulanmali
+Lahey,Scheveningen İskelesi,gece_hayati,52.115,4.2785,60,ucretsiz,,,
+Lahey,Haagse Bos,doğa,52.092,4.33,60,ucretsiz,,,
+Lahey,Lahey Grote Markt,yemek,52.076,4.308,90,ucretsiz,,,
+Leiden,Rijksmuseum van Oudheden,tarih,52.1585,4.4855,120,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Leiden,Naturalis,tarih,52.1645,4.474,150,ucretli,18,EUR,tahmin - resmi siteden dogrulanmali
+Leiden,Burcht van Leiden,tarih,52.159,4.4925,30,ucretsiz,,,
+Leiden,Molen de Valk,tarih,52.162,4.487,45,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Leiden,Pieterskerk,tarih,52.1575,4.489,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Leiden,Rapenburg Kanalı,doğa,52.157,4.486,45,ucretsiz,,,
+Leiden,Leiden Pazarı,yemek,52.1595,4.4905,60,ucretsiz,,,
+Leiden,Lakenhal Müzesi,tarih,52.1615,4.4895,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Lisse,Bollenstreek Lale Tarlaları,doğa,52.27,4.545,120,ucretsiz,,,
+Lisse,De Zwarte Tulp Müzesi,tarih,52.2575,4.559,45,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Lisse,Keukenhof Şatosu ve Parkı,tarih,52.269,4.537,60,ucretsiz,,,
+Rotterdam,Euromast,gece_hayati,51.9055,4.4666,60,ucretli,19,EUR,tahmin - resmi siteden dogrulanmali
+Rotterdam,Depot Boijmans Van Beuningen,tarih,51.914,4.47,120,ucretli,20,EUR,tahmin - resmi siteden dogrulanmali
+Rotterdam,Delfshaven,tarih,51.908,4.446,60,ucretsiz,,,
+Rotterdam,Witte de Withstraat,gece_hayati,51.916,4.476,120,ucretsiz,,,
+Rotterdam,Fenix Göç Müzesi,tarih,51.9025,4.49,90,ucretli,18,EUR,tahmin - resmi siteden dogrulanmali
+Rotterdam,Het Park,doğa,51.907,4.468,45,ucretsiz,,,
+Rotterdam,Spido Liman Turu,doğa,51.91,4.484,75,ucretli,18,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Centraal Museum,tarih,52.0835,5.126,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Rietveld Schröder Evi,tarih,52.0855,5.1475,60,ucretli,20,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Miffy Müzesi,tarih,52.083,5.1255,60,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Speelklok Müzesi,tarih,52.092,5.119,60,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Utrecht Kanal Turu,doğa,52.089,5.1195,60,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Utrecht,Wilhelminapark,doğa,52.087,5.135,45,ucretsiz,,,
+Utrecht,Neude Meydanı,gece_hayati,52.093,5.118,120,ucretsiz,,,
+Utrecht,Domplein,tarih,52.0905,5.1215,20,ucretsiz,,,
+Zaandam,Zaans Museum,tarih,52.473,4.818,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Zaandam,Çar Petro Evi,tarih,52.437,4.824,30,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Zaandam,Inntel Hotel Cephesi,tarih,52.438,4.827,20,ucretsiz,,,
+Zaandam,De Kat Boya Değirmeni,tarih,52.4735,4.816,30,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Zaandam,Zaan Nehri Kıyısı,doğa,52.454,4.817,45,ucretsiz,,,
+Asvan,Nubya Köyü (Gharb Soheil),tarih,24.056,32.87,120,ucretsiz,,,
+Asvan,Asvan Yüksek Barajı,tarih,23.9706,32.8778,45,arastirilacak,,,
+Asvan,Bitmemiş Dikilitaş,tarih,24.0763,32.8962,45,arastirilacak,,,
+Asvan,Fil Adası (Elephantine),tarih,24.086,32.888,90,arastirilacak,,,
+Asvan,Nubya Müzesi,tarih,24.0806,32.8936,90,arastirilacak,,,
+Asvan,Nil'de Felucca Turu,doğa,24.088,32.89,90,arastirilacak,,,
+Asvan,Asvan Çarşısı,yemek,24.094,32.901,60,ucretsiz,,,
+Dahşur,Eğri Piramit,tarih,29.7903,31.2093,60,ucretsiz,,,
+Dahşur,Kara Piramit (III. Amenemhat),tarih,29.792,31.223,30,ucretsiz,,,
+Ebu Simbel,Ebu Simbel Ses ve Işık Gösterisi,gece_hayati,22.3372,31.6258,60,arastirilacak,,,
+Ebu Simbel,Nasır Gölü Kıyısı,doğa,22.34,31.62,45,ucretsiz,,,
+Gize,Panorama Noktası (Gize),doğa,29.972,31.13,30,ucretsiz,,,
+Gize,Keops Piramidi İç Ziyaret,tarih,29.9792,31.1342,45,arastirilacak,,,
+Gize,Gize Ses ve Işık Gösterisi,gece_hayati,29.975,31.138,60,arastirilacak,,,
+Gize,Gize Piramitleri Deve Turu,doğa,29.976,31.132,60,arastirilacak,,,
+İskenderiye,Pompey Sütunu (Serapeum),tarih,31.1825,29.8964,45,arastirilacak,,,
+İskenderiye,Kom el-Şukafa Katakombları,tarih,31.1786,29.893,60,arastirilacak,,,
+İskenderiye,İskenderiye Ulusal Müzesi,tarih,31.2005,29.913,90,arastirilacak,,,
+İskenderiye,İskenderiye Kordonu (Corniche),doğa,31.205,29.9,60,ucretsiz,,,
+İskenderiye,Ebu'l Abbas el-Mursi Camii,tarih,31.206,29.881,30,ucretsiz,,,
+İskenderiye,Enfuşi Balık Restoranları,yemek,31.205,29.88,90,ucretsiz,,,
+İskenderiye,Stanley Köprüsü,doğa,31.235,29.95,20,ucretsiz,,,
+Luksor,Memnon Kolosları,tarih,25.7206,32.6105,20,ucretsiz,,,
+Luksor,Medinet Habu,tarih,25.7194,32.6008,90,arastirilacak,,,
+Luksor,Kraliçeler Vadisi,tarih,25.728,32.593,90,arastirilacak,,,
+Luksor,Luksor Müzesi,tarih,25.7065,32.642,90,arastirilacak,,,
+Luksor,Mumyalama Müzesi,tarih,25.701,32.642,45,arastirilacak,,,
+Luksor,Luksor Sıcak Hava Balonu,doğa,25.73,32.61,180,arastirilacak,,,
+Luksor,Luksor Çarşısı,yemek,25.6985,32.641,60,ucretsiz,,,
+Luksor,Deir el-Medina,tarih,25.728,32.601,60,arastirilacak,,,
+Sakkara,İmhotep Müzesi,tarih,29.8735,31.2215,45,ucretsiz,,,
+Sakkara,Sakkara Serapeumu,tarih,29.8754,31.2117,60,arastirilacak,,,
+Sakkara,Unas Piramidi,tarih,29.8686,31.215,30,ucretsiz,,,
+Sakkara,Mereruka Mastabası,tarih,29.8755,31.2225,45,ucretsiz,,,
+Şarm eş-Şeyh,Naama Koyu,gece_hayati,27.9135,34.3285,120,ucretsiz,,,
+Şarm eş-Şeyh,Şarm Eski Pazarı,yemek,27.862,34.295,60,ucretsiz,,,
+Şarm eş-Şeyh,SOHO Meydanı,gece_hayati,27.976,34.393,90,ucretsiz,,,
+Şarm eş-Şeyh,Ras Um Sid Mercan Resifi,doğa,27.849,34.31,120,ucretsiz,,,
+Şarm eş-Şeyh,Sahabe Camii,tarih,27.862,34.297,30,ucretsiz,,,
+Şarm eş-Şeyh,Nabq Koruma Alanı,doğa,28.087,34.43,180,arastirilacak,,,
+Şarm eş-Şeyh,Shark's Bay,doğa,27.96,34.412,120,arastirilacak,,,
+Braga,Braga Katedrali,tarih,41.55,-8.427,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Braga,Sameiro Tapınağı,tarih,41.542,-8.37,45,ucretsiz,,,
+Braga,Jardim de Santa Bárbara,doğa,41.552,-8.426,30,ucretsiz,,,
+Braga,Raio Sarayı,tarih,41.548,-8.421,45,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Braga,Arco da Porta Nova,tarih,41.5508,-8.429,15,ucretsiz,,,
+Braga,Praça da República (Braga),tarih,41.5513,-8.4228,20,ucretsiz,,,
+Braga,Biscainhos Müzesi,tarih,41.552,-8.43,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Braga,Rua do Souto,yemek,41.551,-8.4255,60,ucretsiz,,,
+Coimbra,Eski Katedral (Sé Velha),tarih,40.2087,-8.4277,45,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Coimbra,Santa Cruz Manastırı,tarih,40.2115,-8.429,45,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Coimbra,Machado de Castro Müzesi,tarih,40.2088,-8.4255,90,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Coimbra,Quinta das Lágrimas,doğa,40.199,-8.43,60,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Coimbra,Coimbra Botanik Bahçesi,doğa,40.206,-8.422,60,ucretsiz,,,
+Coimbra,Portugal dos Pequenitos,tarih,40.202,-8.434,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Coimbra,Fado ao Centro,gece_hayati,40.2095,-8.429,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Faro,Faro Eski Şehir,tarih,37.014,-7.935,60,ucretsiz,,,
+Faro,Faro Katedrali,tarih,37.013,-7.935,45,ucretli,3.5,EUR,tahmin - resmi siteden dogrulanmali
+Faro,Kemik Şapeli (Igreja do Carmo),tarih,37.0185,-7.937,30,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Faro,Arco da Vila,tarih,37.015,-7.935,15,ucretsiz,,,
+Faro,Praia de Faro,doğa,37.005,-7.985,180,ucretsiz,,,
+Faro,Faro Marinası,yemek,37.016,-7.9365,60,ucretsiz,,,
+Faro,Faro Belediye Müzesi,tarih,37.0125,-7.934,60,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Faro,Rua Conselheiro Bivar,gece_hayati,37.017,-7.933,120,ucretsiz,,,
+Lagos,Ponta da Piedade,doğa,37.0806,-8.6693,90,ucretsiz,,,
+Lagos,Praia Dona Ana,doğa,37.091,-8.668,120,ucretsiz,,,
+Lagos,Lagos Eski Şehir,tarih,37.102,-8.674,60,ucretsiz,,,
+Lagos,Forte da Ponta da Bandeira,tarih,37.099,-8.6695,30,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Lagos,Igreja de Santo António (Lagos),tarih,37.1,-8.675,30,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Lagos,Meia Praia,doğa,37.112,-8.66,120,ucretsiz,,,
+Lagos,Rua 25 de Abril,gece_hayati,37.1023,-8.673,120,ucretsiz,,,
+Lagos,Lagos Mağara Tekne Turu,doğa,37.0995,-8.67,90,ucretli,25,EUR,tahmin - resmi siteden dogrulanmali
+Porto,Clérigos Kulesi,tarih,41.1457,-8.6146,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Porto,Porto Katedrali,tarih,41.1428,-8.611,45,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Porto,Vila Nova de Gaia Şarap Mahzenleri,yemek,41.137,-8.613,90,ucretli,20,EUR,tahmin - resmi siteden dogrulanmali
+Porto,Serralves Müzesi,tarih,41.1597,-8.6597,150,ucretli,25,EUR,tahmin - resmi siteden dogrulanmali
+Porto,Foz do Douro,doğa,41.15,-8.674,90,ucretsiz,,,
+Évora,Kemik Şapeli (Capela dos Ossos),tarih,38.5683,-7.9089,45,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Évora,Évora Katedrali,tarih,38.5712,-7.907,60,ucretli,4.5,EUR,tahmin - resmi siteden dogrulanmali
+Évora,Praça do Giraldo,tarih,38.571,-7.9095,20,ucretsiz,,,
+Évora,Évora Su Kemeri,tarih,38.575,-7.912,30,ucretsiz,,,
+Évora,Almendres Kromleki,tarih,38.557,-8.061,60,ucretsiz,,,
+Évora,Évora Halk Bahçesi,doğa,38.5665,-7.909,45,ucretsiz,,,
+Évora,Évora Müzesi,tarih,38.572,-7.9075,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Sintra,Sintra Ulusal Sarayı,tarih,38.7976,-9.3906,60,ucretli,13,EUR,tahmin - resmi siteden dogrulanmali
+Sintra,Cabo da Roca,doğa,38.7804,-9.4989,60,ucretsiz,,,
+Sintra,Piriquita (Sintra tatlıları),yemek,38.798,-9.3895,45,ucretsiz,,,
+Sintra,Capuchos Manastırı,tarih,38.784,-9.438,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Lizbon,Gulbenkian Müzesi,tarih,38.7375,-9.1545,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Lizbon,Santa Justa Asansörü,tarih,38.7121,-9.1394,30,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Lizbon,Miradouro da Senhora do Monte,doğa,38.7193,-9.1325,30,ucretsiz,,,
+Lizbon,Lizbon Okyanus Akvaryumu,doğa,38.7635,-9.0937,150,ucretli,25,EUR,tahmin - resmi siteden dogrulanmali
+Lizbon,MAAT,tarih,38.6957,-9.1932,90,ucretli,11,EUR,tahmin - resmi siteden dogrulanmali
+Bilbao,Casco Viejo (Yedi Sokak),tarih,43.2575,-2.9235,60,ucretsiz,,,
+Bilbao,Bilbao Güzel Sanatlar Müzesi,tarih,43.2667,-2.9395,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Bilbao,Artxanda Füniküleri,doğa,43.269,-2.92,60,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Bilbao,Mercado de la Ribera,yemek,43.256,-2.923,60,ucretsiz,,,
+Bilbao,Zubizuri Köprüsü,tarih,43.265,-2.9275,15,ucretsiz,,,
+Bilbao,Vizcaya Köprüsü,tarih,43.323,-3.017,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Bilbao,Plaza Nueva (Pintxo Barları),gece_hayati,43.2595,-2.9235,120,ucretsiz,,,
+Bilbao,Bilbao Santiago Katedrali,tarih,43.257,-2.924,30,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Granada,Mirador de San Nicolás,doğa,37.181,-3.5926,30,ucretsiz,,,
+Granada,Granada Katedrali,tarih,37.1765,-3.5995,60,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Granada,Kraliyet Şapeli (Capilla Real),tarih,37.176,-3.5985,45,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Granada,Sacromonte,tarih,37.182,-3.585,90,ucretsiz,,,
+Granada,Calle Calderería (Çay Evleri),yemek,37.1775,-3.5975,45,ucretsiz,,,
+Granada,Sacromonte Flamenko Gösterisi,gece_hayati,37.1815,-3.588,90,ucretli,25,EUR,tahmin - resmi siteden dogrulanmali
+Granada,Carrera del Darro,tarih,37.178,-3.592,30,ucretsiz,,,
+Madrid,Reina Sofía Müzesi,tarih,40.4086,-3.6943,120,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Madrid,Thyssen-Bornemisza Müzesi,tarih,40.416,-3.6948,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
+Madrid,Puerta del Sol,tarih,40.4169,-3.7035,20,ucretsiz,,,
+Madrid,Templo de Debod,tarih,40.424,-3.7177,30,ucretsiz,,,
+Madrid,Gran Vía,gece_hayati,40.42,-3.705,90,ucretsiz,,,
+Madrid,Almudena Katedrali,tarih,40.4157,-3.7146,45,ucretsiz,,,
+Málaga,Gibralfaro Kalesi,tarih,36.723,-4.41,60,ucretli,3.5,EUR,tahmin - resmi siteden dogrulanmali
+Málaga,Picasso Müzesi (Málaga),tarih,36.7215,-4.4185,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Málaga,Málaga Katedrali,tarih,36.7202,-4.4195,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Málaga,Málaga Roma Tiyatrosu,tarih,36.721,-4.416,30,ucretsiz,,,
+Málaga,Mercado Atarazanas,yemek,36.718,-4.424,60,ucretsiz,,,
+Málaga,La Malagueta Plajı,doğa,36.72,-4.406,120,ucretsiz,,,
+Málaga,Muelle Uno,gece_hayati,36.7175,-4.414,90,ucretsiz,,,
+Málaga,La Concepción Botanik Bahçesi,doğa,36.76,-4.425,90,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Sevilla,Metropol Parasol (Las Setas),tarih,37.3933,-5.9917,45,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Sevilla,Santa Cruz Mahallesi,tarih,37.3855,-5.9885,60,ucretsiz,,,
+Sevilla,Torre del Oro,tarih,37.3824,-5.9963,30,ucretli,3,EUR,tahmin - resmi siteden dogrulanmali
+Sevilla,Casa de Pilatos,tarih,37.39,-5.986,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Sevilla,María Luisa Parkı,doğa,37.376,-5.987,60,ucretsiz,,,
+Sevilla,Sevilla Flamenko Gösterisi,gece_hayati,37.388,-5.99,90,ucretli,30,EUR,tahmin - resmi siteden dogrulanmali
+Sevilla,Alameda de Hércules,gece_hayati,37.3995,-5.9945,120,ucretsiz,,,
+Valensiya,Valensiya Katedrali,tarih,39.4755,-0.3753,60,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Valensiya,La Lonja de la Seda,tarih,39.4744,-0.3787,45,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Valensiya,Barrio del Carmen,gece_hayati,39.479,-0.38,120,ucretsiz,,,
+Valensiya,Malvarrosa Plajı,doğa,39.479,-0.324,120,ucretsiz,,,
+Valensiya,Torres de Serranos,tarih,39.4795,-0.376,30,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
+Valensiya,Albufera Doğal Parkı,doğa,39.333,-0.35,150,ucretsiz,,,
+Valensiya,Plaza de la Virgen,tarih,39.4762,-0.375,20,ucretsiz,,,
+Bern,Bern Katedrali (Münster),tarih,46.9472,7.4512,45,ucretsiz,,,
+Bern,Federal Meclis Binası,tarih,46.9466,7.444,45,ucretsiz,,,
+Bern,Ayı Parkı (BärenPark),doğa,46.948,7.46,30,ucretsiz,,,
+Bern,Einstein Evi,tarih,46.948,7.4495,45,ucretli,7,CHF,tahmin - resmi siteden dogrulanmali
+Bern,Zentrum Paul Klee,tarih,46.949,7.474,120,ucretli,20,CHF,tahmin - resmi siteden dogrulanmali
+Bern,Aare Nehri Kıyısı (Marzili),doğa,46.943,7.443,60,ucretsiz,,,
+Bern,Bern Tarih Müzesi,tarih,46.942,7.45,120,ucretli,16,CHF,tahmin - resmi siteden dogrulanmali
+Bern,Gurten,doğa,46.919,7.439,90,ucretsiz,,,
+Cenevre,Birleşmiş Milletler Cenevre Ofisi,tarih,46.2266,6.1405,90,ucretli,22,CHF,tahmin - resmi siteden dogrulanmali
+Cenevre,Kırık Sandalye,tarih,46.2225,6.1404,15,ucretsiz,,,
+Cenevre,Patek Philippe Müzesi,tarih,46.1965,6.141,90,ucretli,10,CHF,tahmin - resmi siteden dogrulanmali
+Cenevre,Reformasyon Duvarı,tarih,46.2,6.146,20,ucretsiz,,,
+Cenevre,Carouge,yemek,46.184,6.139,90,ucretsiz,,,
+Cenevre,Kızılhaç Müzesi,tarih,46.2275,6.1375,90,ucretli,15,CHF,tahmin - resmi siteden dogrulanmali
+Cenevre,Bains des Pâquis,doğa,46.2105,6.152,60,ucretli,2,CHF,tahmin - resmi siteden dogrulanmali
+Cenevre,Bourg-de-Four Meydanı,gece_hayati,46.201,6.149,90,ucretsiz,,,
+Grindelwald,Grindelwald Buzul Kanyonu,doğa,46.611,8.053,60,ucretli,19,CHF,tahmin - resmi siteden dogrulanmali
+Grindelwald,Männlichen,doğa,46.6125,7.941,120,arastirilacak,,,
+Grindelwald,Grindelwald Köy Merkezi,yemek,46.624,8.039,60,ucretsiz,,,
+Grindelwald,Kleine Scheidegg,doğa,46.585,7.961,90,ucretsiz,,,
+Grindelwald,Jungfraujoch,doğa,46.5475,7.985,240,arastirilacak,,,
+Grindelwald,Grindelwald Kilisesi,tarih,46.624,8.036,15,ucretsiz,,,
+Interlaken,Höheweg,yemek,46.686,7.859,60,ucretsiz,,,
+Interlaken,Unspunnen Kalesi Kalıntıları,tarih,46.672,7.865,45,ucretsiz,,,
+Interlaken,Iseltwald (Brienz Gölü),doğa,46.711,7.964,90,ucretsiz,,,
+Interlaken,Thun Gölü Tekne Turu,doğa,46.686,7.846,120,arastirilacak,,,
+Interlaken,Schynige Platte,doğa,46.651,7.911,180,arastirilacak,,,
+Interlaken,Casino Kursaal Interlaken,gece_hayati,46.688,7.859,90,ucretsiz,,,
+Interlaken,St. Beatus Mağaraları,doğa,46.685,7.772,90,ucretli,20,CHF,tahmin - resmi siteden dogrulanmali
+Lauterbrunnen,Mürren,doğa,46.559,7.892,180,ucretsiz,,,
+Lauterbrunnen,Wengen,doğa,46.605,7.921,120,ucretsiz,,,
+Lauterbrunnen,Schilthorn (Piz Gloria),doğa,46.558,7.835,180,arastirilacak,,,
+Lauterbrunnen,Lauterbrunnen Köyü,tarih,46.5935,7.909,45,ucretsiz,,,
+Lozan,Lozan Katedrali,tarih,46.5225,6.6355,45,ucretsiz,,,
+Lozan,Ouchy,doğa,46.506,6.627,60,ucretsiz,,,
+Lozan,Place de la Palud,tarih,46.521,6.633,20,ucretsiz,,,
+Lozan,Collection de l'Art Brut,tarih,46.526,6.625,90,ucretli,12,CHF,tahmin - resmi siteden dogrulanmali
+Lozan,Plateforme 10 (MCBA),tarih,46.518,6.628,120,ucretsiz,,,
+Lozan,Lavaux Bağ Terasları,doğa,46.492,6.71,180,ucretsiz,,,
+Lozan,Flon Mahallesi,gece_hayati,46.521,6.629,120,ucretsiz,,,
+Lozan,Escaliers du Marché,tarih,46.5222,6.634,15,ucretsiz,,,
+Luzern,Musegg Surları,tarih,47.055,8.304,60,ucretsiz,,,
+Luzern,Pilatus Dağı,doğa,46.979,8.255,240,arastirilacak,,,
+Luzern,Luzern Cizvit Kilisesi,tarih,47.05,8.303,20,ucretsiz,,,
+Luzern,Rosengart Koleksiyonu,tarih,47.049,8.307,90,ucretli,20,CHF,tahmin - resmi siteden dogrulanmali
+Luzern,KKL Luzern,tarih,47.05,8.312,30,ucretsiz,,,
+Luzern,Weinmarkt (Luzern Eski Şehir),yemek,47.052,8.304,60,ucretsiz,,,
+Luzern,Rigi Dağı,doğa,47.0567,8.485,240,arastirilacak,,,
+Luzern,Spreuerbrücke,tarih,47.052,8.3,15,ucretsiz,,,
+Montreux,Freddie Mercury Heykeli,tarih,46.431,6.911,15,ucretsiz,,,
+Montreux,Montreux Göl Kıyısı Yürüyüşü,doğa,46.43,6.91,90,ucretsiz,,,
+Montreux,Queen Studio Experience,tarih,46.429,6.912,45,ucretsiz,,,
+Montreux,Rochers-de-Naye,doğa,46.432,6.978,180,arastirilacak,,,
+Montreux,Montreux Eski Şehir,tarih,46.439,6.915,45,ucretsiz,,,
+Montreux,Chaplin's World (Vevey),tarih,46.474,6.863,150,ucretli,30,CHF,tahmin - resmi siteden dogrulanmali
+Montreux,Montreux Kapalı Pazarı,yemek,46.432,6.9105,45,ucretsiz,,,
+Zermatt,Matterhorn Glacier Paradise,doğa,45.938,7.73,240,arastirilacak,,,
+Zermatt,Sunnegga ve Leisee,doğa,46.007,7.772,150,arastirilacak,,,
+Zermatt,Hinterdorf (Eski Ahşap Evler),tarih,46.023,7.748,30,ucretsiz,,,
+Zermatt,Zermatt Bahnhofstrasse,yemek,46.023,7.747,60,ucretsiz,,,
+Zermatt,Gorner Boğazı,doğa,46.01,7.74,60,ucretli,5,CHF,tahmin - resmi siteden dogrulanmali
+Zermatt,5 Göl Yürüyüşü (5-Seenweg),doğa,46.003,7.79,210,ucretsiz,,,
+Zermatt,Kirchbrücke (Matterhorn Manzarası),doğa,46.021,7.749,15,ucretsiz,,,
+Zürih,Fraumünster,tarih,47.3699,8.541,30,ucretli,5,CHF,tahmin - resmi siteden dogrulanmali
+Zürih,Kunsthaus Zürih,tarih,47.3704,8.548,150,ucretli,24,CHF,tahmin - resmi siteden dogrulanmali
+Zürih,İsviçre Ulusal Müzesi,tarih,47.379,8.541,120,ucretli,10,CHF,tahmin - resmi siteden dogrulanmali
+Zürih,Niederdorf,gece_hayati,47.373,8.544,120,ucretsiz,,,
+Zürih,Lindt Çikolata Evi,yemek,47.318,8.553,90,ucretli,15,CHF,tahmin - resmi siteden dogrulanmali
+Como,Como Katedrali,tarih,45.8115,9.084,45,ucretsiz,,,
+Como,Brunate Füniküleri,doğa,45.813,9.096,90,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Como,Villa Olmo,tarih,45.82,9.07,60,ucretsiz,,,
+Como,Bellagio,tarih,45.986,9.261,180,ucretsiz,,,
+Como,Villa del Balbianello,tarih,45.966,9.202,90,ucretli,25,EUR,tahmin - resmi siteden dogrulanmali
+Como,Varenna,tarih,46.01,9.284,150,ucretsiz,,,
+Como,Piazza Cavour (Como),yemek,45.8125,9.082,45,ucretsiz,,,
+Como,Tempio Voltiano,tarih,45.815,9.073,45,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Floransa,Accademia Galerisi (Davut),tarih,43.7768,11.2586,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Floransa,Pitti Sarayı,tarih,43.7652,11.25,150,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Floransa,Boboli Bahçeleri,doğa,43.7625,11.248,90,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Floransa,Santa Croce Bazilikası,tarih,43.7686,11.262,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
+Floransa,Mercato Centrale,yemek,43.7765,11.2534,60,ucretsiz,,,
+Floransa,Santo Spirito Meydanı,gece_hayati,43.7665,11.2475,120,ucretsiz,,,
+Milano,Son Akşam Yemeği (Santa Maria delle Grazie),tarih,45.466,9.171,45,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Milano,Sforza Kalesi,tarih,45.4705,9.1795,90,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Milano,Brera Pinakoteği,tarih,45.472,9.188,120,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Milano,Brera Mahallesi,yemek,45.4715,9.187,60,ucretsiz,,,
+Milano,Scala Tiyatrosu Müzesi,tarih,45.4675,9.1895,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Milano,Sempione Parkı,doğa,45.473,9.175,60,ucretsiz,,,
+Milano,Corso Como,gece_hayati,45.482,9.188,120,ucretsiz,,,
+Milano,Bosco Verticale,tarih,45.4855,9.19,20,ucretsiz,,,
+Napoli,Napoli Ulusal Arkeoloji Müzesi,tarih,40.8535,14.2505,150,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
+Napoli,Napoli Yeraltı (Napoli Sotterranea),tarih,40.851,14.256,90,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Napoli,Castel dell'Ovo,tarih,40.8283,14.2475,45,ucretsiz,,,
+Napoli,Sansevero Şapeli,tarih,40.849,14.255,45,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Napoli,Castel Nuovo,tarih,40.8384,14.2528,60,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
+Napoli,Via dei Tribunali Pizzacıları,yemek,40.851,14.26,60,ucretsiz,,,
+Napoli,Lungomare Caracciolo,doğa,40.83,14.24,60,ucretsiz,,,
+Napoli,Piazza Bellini,gece_hayati,40.8495,14.251,120,ucretsiz,,,
+Napoli,Capodimonte Müzesi,tarih,40.867,14.25,120,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Pisa,Pisa Katedrali,tarih,43.723,10.3955,45,ucretsiz,,,
+Pisa,Pisa Vaftizhanesi,tarih,43.723,10.394,30,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Pisa,Camposanto,tarih,43.724,10.3955,45,ucretli,7,EUR,tahmin - resmi siteden dogrulanmali
+Pisa,Piazza dei Cavalieri,tarih,43.7195,10.4005,20,ucretsiz,,,
+Pisa,Borgo Stretto,yemek,43.718,10.403,60,ucretsiz,,,
+Pisa,Arno Kıyısı (Lungarno),doğa,43.716,10.402,45,ucretsiz,,,
+Pisa,Santa Maria della Spina,tarih,43.7148,10.399,15,ucretsiz,,,
+Pisa,Piazza delle Vettovaglie,gece_hayati,43.7175,10.4035,90,ucretsiz,,,
+Pompei,Pompeii Forumu,tarih,40.7487,14.4848,45,ucretsiz,,,
+Pompei,Gizemler Villası,tarih,40.7537,14.4778,45,ucretsiz,,,
+Pompei,Pompeii Büyük Tiyatrosu,tarih,40.748,14.489,30,ucretsiz,,,
+Pompei,Pompeii Amfitiyatrosu,tarih,40.751,14.4955,30,ucretsiz,,,
+Pompei,Vezüv Yanardağı,doğa,40.8212,14.426,180,ucretli,13,EUR,tahmin - resmi siteden dogrulanmali
+Sorrento,Piazza Tasso,tarih,40.6263,14.376,20,ucretsiz,,,
+Sorrento,Villa Comunale Sorrento,doğa,40.628,14.375,30,ucretsiz,,,
+Sorrento,Bagni della Regina Giovanna,doğa,40.634,14.355,120,ucretsiz,,,
+Sorrento,Sorrento Katedrali,tarih,40.6255,14.376,30,ucretsiz,,,
+Sorrento,Vallone dei Mulini,doğa,40.626,14.3755,15,ucretsiz,,,
+Sorrento,Limoncello Atölyesi,yemek,40.625,14.374,45,ucretsiz,,,
+Sorrento,Capri Adası,doğa,40.55,14.239,300,arastirilacak,,,
+Sorrento,Positano (Amalfi Kıyısı),doğa,40.628,14.485,240,ucretsiz,,,
+Venedik,Murano,tarih,45.458,12.353,150,ucretsiz,,,
+Venedik,Burano,tarih,45.485,12.417,150,ucretsiz,,,
+Venedik,Accademia Galerisi (Venedik),tarih,45.431,12.328,120,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Venedik,Peggy Guggenheim Koleksiyonu,tarih,45.4307,12.3315,90,ucretli,18,EUR,tahmin - resmi siteden dogrulanmali
+Venedik,San Giorgio Maggiore Kulesi,tarih,45.429,12.343,45,ucretli,8,EUR,tahmin - resmi siteden dogrulanmali
+Venedik,Rialto Pazarı,yemek,45.4395,12.334,45,ucretsiz,,,
+Venedik,Campo Santa Margherita,gece_hayati,45.4335,12.323,120,ucretsiz,,,
+Roma,Vatikan Müzeleri ve Sistina Şapeli,tarih,41.9065,12.4536,180,ucretli,20,EUR,tahmin - resmi siteden dogrulanmali
+Roma,Aziz Petrus Bazilikası,tarih,41.9022,12.4539,90,ucretsiz,,,
+Roma,Castel Sant'Angelo,tarih,41.9031,12.4663,90,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
+Roma,Campo de' Fiori,yemek,41.8957,12.4722,45,ucretsiz,,,
+Roma,Borghese Galerisi,tarih,41.9142,12.4921,120,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Roma,Monti Mahallesi,gece_hayati,41.8955,12.4925,120,ucretsiz,,,
+Barselona,Montjuïc Kalesi,tarih,41.3634,2.1663,90,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
+Barselona,Sihirli Çeşme (Font Màgica),gece_hayati,41.3712,2.1517,45,ucretsiz,,,
+Barselona,Picasso Müzesi (Barselona),tarih,41.3852,2.1808,120,ucretli,15,EUR,tahmin - resmi siteden dogrulanmali
+Barselona,Bunkers del Carmel,doğa,41.4194,2.1617,60,ucretsiz,,,
+Barselona,Palau de la Música Catalana,tarih,41.3876,2.1753,60,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
+Barselona,Barselona Katedrali,tarih,41.384,2.1762,45,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
+Kahire,İbn Tulun Camii,tarih,30.0287,31.2495,45,ucretsiz,,,
+Kahire,Mısır Medeniyeti Ulusal Müzesi,tarih,30.008,31.248,120,arastirilacak,,,
+Kahire,Kahire Kulesi,gece_hayati,30.0459,31.2243,45,arastirilacak,,,
+Kahire,Sultan Hasan Camii,tarih,30.0322,31.2565,60,arastirilacak,,,
+Kahire,Bab Zuweyla,tarih,30.0429,31.2577,30,arastirilacak,,,
+Brüksel,Saint-Michel Katedrali,tarih,50.848,4.36,45,ucretsiz,,,
+Brüksel,Parlamentarium,tarih,50.8385,4.3755,90,ucretsiz,,,
+Brüksel,Horta Müzesi,tarih,50.824,4.3555,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
+Brüksel,Belçika Çizgi Roman Merkezi,tarih,50.851,4.36,90,ucretli,13,EUR,tahmin - resmi siteden dogrulanmali
