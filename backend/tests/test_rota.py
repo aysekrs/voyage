@@ -173,3 +173,24 @@ def test_her_sey_sigarsa_gunler_dengeli_dolar():
     gunler, sigmayanlar = gunlere_bol(yerler, 7, 12 * 60)
     assert sigmayanlar == []
     assert all(len(gun) > 0 for gun in gunler)
+
+
+# 8. hafta: sığmayan yer kalırken günlerde boş saat kalmamalı
+@pytest.mark.parametrize("tohum", range(8))
+def test_bos_saat_varken_yer_disarida_kalmaz(tohum):
+    import random
+    r = random.Random(tohum)
+    yerler = [{"id": i, "ad": f"y{i}", "lat": 48.86 + r.uniform(-0.04, 0.04),
+               "lon": 2.34 + r.uniform(-0.06, 0.06), "ziyaret_suresi": r.choice([15, 30, 60, 90, 120, 180])}
+              for i in range(30)]
+    limit = 7 * 60
+    gunler, sigmayanlar = gunlere_bol(yerler, 4, limit)
+    assert all(gun_toplam_dk(g) <= limit for g in gunler)
+    for yer in sigmayanlar:
+        for gun in gunler:
+            for sira in range(len(gun) + 1):
+                assert gun_toplam_dk(gun[:sira] + [yer] + gun[sira:]) > limit, \
+                    f"{yer['ad']} boş saati olan bir güne sığardı"
+    # Hiçbir yer kaybolmamalı ya da iki kez girmemeli
+    idler = [y["id"] for g in gunler for y in g] + [y["id"] for y in sigmayanlar]
+    assert sorted(idler) == list(range(30))
