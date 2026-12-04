@@ -234,7 +234,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 315,Paris,Musée Grévin,ucretli,28,EUR,https://www.grevin-paris.com/en/prices,2026-12-01,Klasik yetişkin bileti; tarihli online bilet 21 €dan başlıyor
 318,Paris,Maison européenne de la Photographie,arastirilacak,,,,,
 321,Paris,Cité des Enfants (5-12 ans),ucretli,15,EUR,https://www.cite-sciences.fr/fr/au-programme/expos-permanentes/cite-des-enfants/cite-des-enfants-5-10-ans,2026-12-01,Çocuk ve yetişkin ayrı bilet alır
-329,Paris,Musée de l'Assistance Publique Hôpitaux de Paris,arastirilacak,,,https://www.aphp.fr/departement-des-patrimoines-culturels,2026-12-01,"KAPALI: 2012den beri ziyarete kapalı, rotadan çıkarılmalı"
+329,Paris,Musée de l'Assistance Publique Hôpitaux de Paris,kapali,,,https://www.aphp.fr/departement-des-patrimoines-culturels,2026-12-01,"KAPALI: 2012den beri ziyarete kapalı, rotadan çıkarılmalı"
 335,Paris,Cité des Sciences et de l'Industrie,ucretli,15,EUR,https://www.cite-sciences.fr/fr/infos-pratiques/nos-tarifs,2026-12-01,Sergiler bileti tam fiyat
 337,Paris,Espace Dali,ucretli,16,EUR,https://www.daliparis.com/en/,2026-12-01,Tam bilet yetişkin (sitede 1 Nisan 2024 tarifesi)
 352,Paris,Belvédère de la Sibylle,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi seyir noktası
@@ -352,7 +352,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 345,İstanbul,Milyon Taşı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 346,İstanbul,Hatice Turhan Sultan Türbesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: türbe
 349,İstanbul,Koca Sinan Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
-354,İstanbul,Askeri Müze,ucretli,160,TRY,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,2026-12-01,DİKKAT: 1 Haziran 2026dan itibaren restorasyon için kapalı
+354,İstanbul,Askeri Müze,kapali,,,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,2026-12-01,DİKKAT: 1 Haziran 2026dan itibaren restorasyon için kapalı
 356,İstanbul,Yılanlı Sütun,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 359,İstanbul,Yıldız Seramik Fabrikası,arastirilacak,,,,,
 360,İstanbul,İstanbul Fotoğraf Müzesi,arastirilacak,,,,,

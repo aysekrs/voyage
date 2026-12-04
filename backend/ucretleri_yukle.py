@@ -6,6 +6,7 @@ Kaynak: veri/yer_ucretleri.csv
 fiyat_turu:
     ucretli       -> ortalama_ucret = tutar, fiyat_para_birimi = para_birimi
     ucretsiz      -> ortalama_ucret = 0 (kamuya açık alan: meydan, park, sokak...)
+    kapali        -> yer kalıcı olarak kapanmış: rotaya ve yer listesine girmez
     arastirilacak -> dokunulmaz (fiyatı henüz bulunmadı; hesapta ücretsiz sayılır)
 
 Yazılan sütunlar: ortalama_ucret, fiyat_para_birimi, fiyat_turu, resmi_kaynak,
@@ -44,7 +45,7 @@ def baglan():
 
 def oku():
     with open(KLASOR / "veri" / "yer_ucretleri.csv", encoding="utf-8") as f:
-        return [s for s in csv.DictReader(f) if s["fiyat_turu"] in ("ucretli", "ucretsiz")]
+        return [s for s in csv.DictReader(f) if s["fiyat_turu"] in ("ucretli", "ucretsiz", "kapali")]
 
 
 def bul(db, satir, yerler_id, yerler_ad):
@@ -69,9 +70,10 @@ def main():
             yer = bul(db, s, yerler_id, yerler_ad)
             (eslesen if yer else bulunamayan).append((s, yer))
 
-        ucretli = sum(1 for s, _ in eslesen if s["fiyat_turu"] == "ucretli")
-        print(f"CSV'de fiyatı belli {len(satirlar)} yer var.")
-        print(f"  Veritabanında bulunan: {len(eslesen)} ({ucretli} ücretli, {len(eslesen) - ucretli} ücretsiz)")
+        tur = {t: sum(1 for s, _ in eslesen if s["fiyat_turu"] == t) for t in ("ucretli", "ucretsiz", "kapali")}
+        print(f"CSV'de bilgisi belli {len(satirlar)} yer var.")
+        print(f"  Veritabanında bulunan: {len(eslesen)} ({tur['ucretli']} ücretli, "
+              f"{tur['ucretsiz']} ücretsiz, {tur['kapali']} kapalı)")
         if bulunamayan:
             print(f"  Bulunamayan: {len(bulunamayan)}")
             for s, _ in bulunamayan[:20]:

@@ -116,6 +116,13 @@ class Yer(Base):
         nullable=True
     )
 
+    # ucretli / ucretsiz / kapali (B'nin ücret verisi, ucretleri_yukle.py).
+    # "kapali": kalıcı olarak kapanmış yer; rotaya ve yer listesine girmez.
+    fiyat_turu = Column(
+        Text,
+        nullable=True
+    )
+
     # Gezilecek yerin bağlı olduğu şehir
     sehir = relationship(
         "Sehir",

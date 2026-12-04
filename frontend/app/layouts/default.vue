@@ -35,6 +35,18 @@ import AppHeader from '~/components/AppHeader.vue'
   }
 }
 
+/* Masaüstünde balon alt bilgideki yazının ve sayfanın son satırlarının
+   üstüne binmesin: sağda ve altta balon kadar boşluk bırak (Nazlı, hafta 8) */
+@media (min-width: 761px) {
+  .site-alt .alt-ic {
+    padding-right: 110px;
+  }
+
+  .site-govde {
+    padding-bottom: 40px;
+  }
+}
+
 @media print {
   .asistan-balonu {
     display: none !important;
