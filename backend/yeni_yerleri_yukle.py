@@ -154,6 +154,8 @@ def koordinat_guncelle():
             (ETIKET,),
         ).fetchall()
         bul = {(normalize(k["sehir"]), normalize(k["ad"])): k for k in kayitlar}
+        csv_anahtarlari = {(normalize(s["sehir"]), normalize(s["ad"])) for s in satirlar}
+        silinecek = [k for a, k in bul.items() if a not in csv_anahtarlari]
         degisecek = []
         for s in satirlar:
             k = bul.get((normalize(s["sehir"]), normalize(s["ad"])))
@@ -168,14 +170,24 @@ def koordinat_guncelle():
             print(f"  - {k['sehir']} / {k['ad']}: {fark:,.0f} m")
         if len(degisecek) > 15:
             print(f"  ... ve {len(degisecek) - 15} yer daha")
-        if not degisecek:
+        if silinecek:
+            print(f"\nCSV'den çıkarılmış {len(silinecek)} yer silinecek (konumu doğrulanamadı ya da başka bir yerin kopyası):")
+            for k in silinecek:
+                print(f"  - {k['sehir']} / {k['ad']}")
+        if not degisecek and not silinecek:
+            print("Değişecek bir şey yok.")
             return
-        if "--evet" not in sys.argv and input("Güncellensin mi? (e/h): ").strip().lower() not in ("e", "evet"):
+        if "--evet" not in sys.argv and input("\nUygulansın mı? (e/h): ").strip().lower() not in ("e", "evet"):
             print("Hiçbir şey değişmedi.")
             return
         for k, enlem, boylam in degisecek:
             db.execute("UPDATE yerler SET enlem = %s, boylam = %s WHERE yer_id = %s", (enlem, boylam, k["yer_id"]))
-        print(f"{len(degisecek)} yerin konumu güncellendi.")
+        try:
+            for k in silinecek:
+                db.execute("DELETE FROM yerler WHERE yer_id = %s", (k["yer_id"],))
+        except psycopg.errors.ForeignKeyViolation:
+            raise SystemExit("Silinemedi: çıkarılan yerlerden biri kayıtlı bir rotada kullanılıyor. Hiçbir şey değişmedi.")
+        print(f"{len(degisecek)} yerin konumu güncellendi, {len(silinecek)} yer silindi.")
 
 
 def main():
