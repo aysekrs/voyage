@@ -33,7 +33,8 @@ def explore_cities():
                 _sayac("yemek").label("yemek"),
                 _sayac("gece_hayati").label("gece"),
             )
-            .outerjoin(Yer, Yer.sehir_id == Sehir.sehir_id)
+            .outerjoin(Yer, (Yer.sehir_id == Sehir.sehir_id)
+                       & Yer.fiyat_turu.is_distinct_from("kapali"))  # kapanmış yerler sayılmaz
             .group_by(Sehir.sehir_id)
             .order_by(func.count(Yer.yer_id).desc(), Sehir.ad)
         ).all()

@@ -29,6 +29,7 @@ export default defineEventHandler(async (event) => {
       method: 'POST',
       body,
       headers: {
+        ...istemciBasligi(event),
         cookie: `voyage_session=${encodeURIComponent(token)}`
       },
       retry: 0

@@ -1,0 +1,915 @@
+yer_id,sehir_id,ad,kategori,enlem,boylam,ziyaret_suresi,ortalama_ucret,veri_durumu,kaynak_aday_id,resmi_kaynak,fiyat_para_birimi,fiyat_turu,fiyat_kontrol_tarihi,ziyaret_suresi_turu
+1,1,Ayasofya,tarih,41.0085046,28.9800112,90,700,,,,TRY,prototip_butce_tahmini,,tahmini
+2,1,Topkapı Sarayı,tarih,41.0129795,28.9840659,90,500,,,https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi?culture=en,TRY,yerli tam birleşik bilet,2026-10-25,tahmini
+3,1,Galata Kulesi,tarih,41.0256406,28.9742134,90,30,,,https://dosim.ktb.gov.tr/TR-218202/muze-ve-oren-yeri-ucretleri.html,EUR,yabancı ziyaretçi,2026-10-25,tahmini
+4,1,Sultanahmet Camii,tarih,41.0053843,28.9768534,90,0,,,,TRY,prototip_butce_tahmini,,tahmini
+5,1,Gülhane Parkı,doğa,41.0130256,28.9809017,120,0,,,,TRY,prototip_butce_tahmini,,tahmini
+6,1,Kapalıçarşı,yemek,41.0118115,28.9690068,60,0,,,,,ucretsiz,2026-12-01,tahmini
+7,1,İstiklal Caddesi,gece_hayati,41.033652,28.977646,120,0,,,,,ucretsiz,2026-12-01,tahmini
+8,1,Ortaköy Sahili,yemek,41.054047,29.027234,60,0,,,,,ucretsiz,2026-12-01,tahmini
+9,1,Yıldız Parkı,doğa,41.076634,29.006661,120,0,,,,,ucretsiz,2026-12-01,tahmini
+10,1,Kadıköy Çarşısı,yemek,40.990137,29.023437,60,0,,,,,ucretsiz,2026-12-01,tahmini
+11,2,Efes Antik Kenti,tarih,37.9459352,27.3762632,150,200,,,https://turkishmuseums.com/museum/detail/2094-izmir-ephesus/2094/4,TRY,ucretli,2026-12-01,
+12,2,Kemeraltı Çarşısı,yemek,38.4185844,27.1317489,60,0,,,,,ucretsiz,2026-12-01,
+13,2,İzmir Saat Kulesi,tarih,38.4188623,27.1286959,90,0,,,,,ucretsiz,2026-12-01,
+14,2,Kordon,doğa,38.4328783,27.1376358,120,0,,,,,ucretsiz,2026-12-01,
+15,3,Kaleiçi,tarih,36.8827222,30.7065667,90,0,,,,,ucretsiz,2026-12-01,
+16,3,Düden Şelalesi,doğa,36.964829,30.726664,120,,,,,,,,
+17,3,Aspendos Antik Tiyatrosu,tarih,36.8865728,30.7030242,75,200,,,https://www.turkishmuseums.com/museum/detail/1963-antalya-aspendos-orenyeri/1963/1,TRY,ucretli,2026-12-01,
+18,3,Konyaaltı Plajı,doğa,36.8847027,30.679995,120,0,,,,,ucretsiz,2026-12-01,
+19,4,Göreme Açık Hava Müzesi,tarih,38.6390591,34.8455787,120,200,,,https://www.turkishmuseums.com/museum/detail/2205-nevsehir-goreme-orenyeri/2205/1,TRY,ucretli,2026-12-01,
+20,4,Uçhisar Kalesi,tarih,38.6299908,34.8053716,90,,,,,,,,
+21,4,Ihlara Vadisi,doğa,38.25751,34.29541,180,200,,,https://www.turkishmuseums.com/museum/detail/1936-aksaray-ihlara-vadisi/1936/1,TRY,ucretli,2026-12-01,
+22,5,Ölüdeniz,doğa,36.5708861,29.1402546,120,150,,,https://departly.pages.dev/to/turkey/oludeniz-blue-lagoon/,TRY,ucretli,2026-12-01,
+23,5,Saklıkent Kanyonu,doğa,37.2151784,28.363733,150,250,,,https://www.fethiyetours.com/best-of-fethiye/saklikent-gorge/,TRY,ucretli,2026-12-01,
+24,6,Sümela Manastırı,tarih,40.6900948,39.6583668,90,,,,,,,,
+25,7,Zeugma Mozaik Müzesi,tarih,37.07566,37.38573,120,200,,,https://www.turkishmuseums.com/museum/detail/2047-gaziantep-zeugma-mosaic-museum/2047/4,TRY,ucretli,2026-12-01,
+26,8,Eyfel Kulesi,tarih,48.8584,2.2945,90,23.5,,,https://www.toureiffel.paris/en/rates-opening-times,EUR,ucretli,2026-12-01,tahmini
+27,8,Louvre Müzesi,tarih,48.8611473,2.3380277,210,32,,,https://www.louvre.fr/en/visit/hours-admission,EUR,ucretli,2026-12-01,tahmini
+28,8,Notre-Dame Katedrali,tarih,48.85294,2.34987,90,0,,,,,ucretsiz,2026-12-01,tahmini
+29,8,Montmartre,tarih,48.8861105,2.3431223,90,0,,,,,ucretsiz,2026-12-01,tahmini
+30,8,Sacré-Cœur Bazilikası,tarih,48.8868058,2.3430153,90,0,,,,,ucretsiz,2026-12-01,tahmini
+31,8,Lüksemburg Bahçesi,doğa,48.84694,2.33722,120,0,,,,,ucretsiz,2026-12-01,tahmini
+32,8,Tuileries Bahçesi,doğa,48.8635,2.3274,120,0,,,,,ucretsiz,2026-12-01,tahmini
+33,8,Sainte-Chapelle,tarih,48.8553933,2.3449941,90,22,,,https://www.sainte-chapelle.fr/en/,EUR,ucretli,2026-12-01,tahmini
+34,8,Orsay Müzesi,tarih,48.85982,2.325015,150,16,,,https://www.musee-orsay.fr/en/Visit/rates,EUR,ucretli,2026-12-01,tahmini
+35,8,Le Marais,yemek,48.86366,2.35045,60,0,,,,,ucretsiz,2026-12-01,tahmini
+36,8,Latin Mahallesi,gece_hayati,48.851,2.343,120,0,,,,,ucretsiz,2026-12-01,tahmini
+37,8,Père Lachaise Mezarlığı,tarih,48.8611296,2.3940087,90,0,,,,,ucretsiz,2026-12-01,tahmini
+38,9,Versay Sarayı,tarih,48.8044252,2.1202853,90,25,,,https://en.chateauversailles.fr/2026-ticketing,EUR,ucretli,2026-12-01,
+39,9,Versay Sarayı Bahçeleri,doğa,48.8059592,2.1158641,120,0,,,,,ucretsiz,2026-12-01,
+40,10,Promenade des Anglais,doğa,43.6859892,7.2374765,120,0,,,,,ucretsiz,2026-12-01,
+41,10,Colline du Château,doğa,43.6963424,7.280617,120,0,,,,,ucretsiz,2026-12-01,
+42,10,Cours Saleya Pazarı,yemek,43.713667,7.264625,60,0,,,,,ucretsiz,2026-12-01,
+43,11,Vieux Lyon,tarih,45.7624951,4.8268635,90,0,,,,,ucretsiz,2026-12-01,
+44,11,Les Halles de Lyon Paul Bocuse,yemek,45.762933,4.850928,60,0,,,,,ucretsiz,2026-12-01,
+45,11,Parc de la Tête d'Or,doğa,45.7785792,4.8520963,120,0,,,,,ucretsiz,2026-12-01,
+46,12,Vieux-Port,yemek,43.295295,5.374378,60,0,,,,,ucretsiz,2026-12-01,
+47,12,Notre-Dame de la Garde,tarih,43.2837395,5.371237,90,0,,,,,ucretsiz,2026-12-01,
+48,12,Calanques Ulusal Parkı,doğa,43.214023,5.448105,120,0,,,,,ucretsiz,2026-12-01,
+49,13,Petite France,tarih,48.5806501,7.7392769,90,0,,,,,ucretsiz,2026-12-01,
+50,14,Place de la Bourse,tarih,44.8414565,-0.5703797,90,0,,,,,ucretsiz,2026-12-01,
+51,15,Kolezyum,tarih,41.8933203,12.4829321,90,18,,,https://colosseo.it/en/tickets/24h-only-arena/,EUR,ucretli,2026-12-01,
+52,15,Roma Forumu,tarih,41.90036,12.49575,90,0,,,https://colosseo.it/en/tickets/24h-only-arena/,,ucretsiz,2026-12-01,
+53,15,Pantheon,tarih,41.898616,12.4768334,90,7,,,https://direzionemuseiroma.cultura.gov.it/en/pantheon/,EUR,ucretli,2026-12-01,
+54,15,Trevi Çeşmesi,tarih,41.900765,12.483238,90,0,,,,,ucretsiz,2026-12-01,
+55,15,İspanyol Merdivenleri,tarih,41.9060703,12.4828718,90,0,,,,,ucretsiz,2026-12-01,
+56,15,Villa Borghese Bahçeleri,doğa,41.910044,12.488896,120,0,,,,,ucretsiz,2026-12-01,
+57,15,Trastevere,yemek,41.883765,12.4712699,60,0,,,,,ucretsiz,2026-12-01,
+58,15,Piazza Navona,tarih,41.8989282,12.4731178,90,0,,,,,ucretsiz,2026-12-01,
+59,16,Uffizi Galerisi,tarih,43.768453,11.25565,90,25,,,https://www.uffizi.it/en/tickets,EUR,ucretli,2026-12-01,
+60,16,Floransa Katedrali,tarih,43.7731015,11.2565742,90,0,,,,,ucretsiz,2026-12-01,
+61,16,Ponte Vecchio,tarih,44.479941,11.379004,90,0,,,,,ucretsiz,2026-12-01,
+62,16,Piazzale Michelangelo,doğa,43.76279,11.26497,120,0,,,,,ucretsiz,2026-12-01,
+63,17,San Marco Meydanı,tarih,45.471775,12.212076,90,0,,,,,ucretsiz,2026-12-01,
+64,17,Dükler Sarayı,tarih,45.4342108,12.340592,90,30,,,https://palazzoducale.visitmuve.it/en/visitor-information/,EUR,ucretli,2026-12-01,
+65,17,Rialto Köprüsü,tarih,45.437934,12.331647,90,0,,,,,ucretsiz,2026-12-01,
+66,17,Büyük Kanal,doğa,45.437773,12.3355904,120,0,,,,,ucretsiz,2026-12-01,
+67,18,Duomo di Milano,tarih,45.4641669,9.1916121,90,22,,,https://ticket.duomomilano.it/en/eventi/duomo-terraces-museum-stairs/,EUR,ucretli,2026-12-01,
+68,18,Galleria Vittorio Emanuele II,yemek,45.4665568,9.1900402,60,0,,,,,ucretsiz,2026-12-01,
+69,18,Navigli,gece_hayati,45.450176,9.1708969,120,0,,,,,ucretsiz,2026-12-01,
+70,19,Pisa Kulesi,tarih,43.709085,10.398916,90,20,,,https://www.opapisa.it/en/informations/benefits/,EUR,ucretli,2026-12-01,
+71,20,Napoli Tarihi Merkezi,tarih,40.9284889,14.2016387,90,0,,,,,ucretsiz,2026-12-01,
+72,20,Spaccanapoli,yemek,40.8500499,14.2602912,60,0,,,,,ucretsiz,2026-12-01,
+73,21,Pompeii Arkeolojik Parkı,tarih,40.74851,14.48309,90,20,,,https://pompeiisites.org/en/visiting-info/timetables-and-tickets/,EUR,ucretli,2026-12-01,
+74,22,Marina Grande,yemek,40.6274993,14.3656272,60,0,,,,,ucretsiz,2026-12-01,
+75,23,Como Gölü Kıyısı,doğa,45.800127,9.094613,90,0,,,,,ucretsiz,2026-12-01,
+76,24,Brandenburg Kapısı,tarih,52.5162699,13.3777034,90,0,,,,,ucretsiz,2026-12-01,tahmini
+77,24,Reichstag Binası,tarih,52.5186538,13.3761015,90,0,,,https://www.bundestag.de/en/visittheBundestag/dome/registration-245686?lang=en,,ucretsiz,2026-12-01,tahmini
+78,24,Berlin Duvarı Anıtı,tarih,52.5375133,13.3946755,90,0,,,,,ucretsiz,2026-12-01,tahmini
+79,24,East Side Gallery,tarih,52.5044542,13.4408392,90,0,,,,,ucretsiz,2026-12-01,tahmini
+80,24,Müze Adası,tarih,52.5200335,13.3978155,180,24,,,https://www.smb.museum/en/museums-institutions/museumsinsel-berlin/plan-your-visit/tickets-admission/,EUR,ucretli,2026-12-01,tahmini
+81,24,Tiergarten,doğa,52.5097776,13.3572597,120,0,,,,,ucretsiz,2026-12-01,tahmini
+82,24,Tempelhofer Feld,doğa,52.4744192,13.4026007,120,0,,,,,ucretsiz,2026-12-01,tahmini
+83,24,Kreuzberg,gece_hayati,52.4976443,13.411914,120,0,,,,,ucretsiz,2026-12-01,tahmini
+84,24,Markthalle Neun,yemek,52.5021661,13.4314886,60,0,,,,,ucretsiz,2026-12-01,tahmini
+85,25,Marienplatz,tarih,48.1370318,11.5759246,90,0,,,,,ucretsiz,2026-12-01,
+86,25,Englischer Garten,doğa,48.164861,11.6064042,120,0,,,,,ucretsiz,2026-12-01,
+87,25,Nymphenburg Sarayı,tarih,48.155973,11.509619,90,16,,,https://www.schloss-nymphenburg.de/englisch/tourist/admiss.htm,EUR,ucretli,2026-12-01,
+88,25,Viktualienmarkt,yemek,48.135518,11.5761813,60,0,,,,,ucretsiz,2026-12-01,
+89,26,Elbphilharmonie,tarih,53.5501721,10.0013165,90,0,,,,,ucretsiz,2026-12-01,
+90,26,Speicherstadt,tarih,53.5440149,9.9869792,90,0,,,,,ucretsiz,2026-12-01,
+91,26,Planten un Blomen,doğa,53.5619584,9.9813309,120,0,,,,,ucretsiz,2026-12-01,
+92,26,Reeperbahn,gece_hayati,53.5494937,9.9607801,120,0,,,,,ucretsiz,2026-12-01,
+93,27,Köln Katedrali,tarih,50.9413035,6.958138,90,0,,,,,ucretsiz,2026-12-01,
+94,27,Hohenzollern Köprüsü,tarih,50.928344,7.002998,90,0,,,,,ucretsiz,2026-12-01,
+95,28,Frauenkirche,tarih,51.051957,13.7416198,90,0,,,https://www.frauenkirche-dresden.de/welcome,,ucretsiz,2026-12-01,
+96,28,Zwinger Sarayı,tarih,51.0530296,13.7349775,90,18,,,https://www.skd.museum/en/besuch/zwinger-mit-semperbau/,EUR,ucretli,2026-12-01,
+97,29,Heidelberg Kalesi,tarih,49.4104729,8.7151965,90,,,,,,,,
+98,30,Römerberg,tarih,50.1102096,8.6821665,90,0,,,,,ucretsiz,2026-12-01,
+99,30,Palmengarten,doğa,50.1236712,8.6559598,120,10,,,https://www.palmengarten.de/de/ihr-besuch/palmengarten.html,EUR,ucretli,2026-12-01,
+100,31,Sanssouci Sarayı,tarih,52.4043474,13.0392969,90,14,,,https://www.spsg.de/en/palaces-gardens/object/sanssouci-palace,EUR,ucretli,2026-12-01,
+101,32,Grand-Place,tarih,50.8467139,4.3525151,90,0,,,,,ucretsiz,2026-12-01,
+102,32,Atomium,tarih,50.8949208,4.341377,90,17,,,https://atomium.be/atomium-price,EUR,ucretli,2026-12-01,
+103,32,Manneken Pis,tarih,50.8449861,4.3499932,90,0,,,,,ucretsiz,2026-12-01,
+104,32,Kraliyet Galerileri Saint-Hubert,yemek,50.848192,4.3551287,60,0,,,,,ucretsiz,2026-12-01,
+105,32,Cinquantenaire Parkı,doğa,50.843205,4.395256,120,0,,,,,ucretsiz,2026-12-01,
+106,32,Mont des Arts,tarih,50.8444738,4.3564483,90,0,,,,,ucretsiz,2026-12-01,
+107,32,Magritte Müzesi,tarih,50.870874,4.37401,90,13,,,https://fine-arts-museum.be/en/visit/planning-my-visit/admission-prices,EUR,ucretli,2026-12-01,
+108,32,Sablon Meydanı,yemek,50.639403,4.531378,60,0,,,,,ucretsiz,2026-12-01,
+109,32,Place Saint-Géry,gece_hayati,50.847711,4.347038,120,0,,,,,ucretsiz,2026-12-01,
+110,33,Brugge Markt Meydanı,tarih,51.20833,3.22444,90,0,,,,,ucretsiz,2026-12-01,
+111,33,Belfort Kulesi,tarih,51.213121,3.218253,90,15,,,https://www.museabrugge.be/en/visit/locations/belfort,EUR,ucretli,2026-12-01,
+112,33,Minnewater Parkı,doğa,51.199658,3.223872,120,0,,,,,ucretsiz,2026-12-01,
+113,33,Rozenhoedkaai,tarih,51.2071357,3.2274996,90,0,,,,,ucretsiz,2026-12-01,
+114,33,Begijnhof,tarih,51.2013536,3.222875,90,0,,,,,ucretsiz,2026-12-01,
+115,34,Gravensteen Kalesi,tarih,51.056761,3.72118,90,15,,,https://historischehuizen.stad.gent/en/gravensteen/bezoek/plan-je-bezoek/information-prices,EUR,ucretli,2026-12-01,
+116,34,Graslei ve Korenlei,tarih,51.055636,3.720484,90,0,,,,,ucretsiz,2026-12-01,
+117,34,Saint Bavo Katedrali,tarih,51.050433,3.7277947,90,0,,,,,ucretsiz,2026-12-01,
+118,34,Patershol,yemek,51.057922,3.7226285,60,0,,,,,ucretsiz,2026-12-01,
+119,35,Grote Markt,tarih,51.2210868,4.3996776,90,0,,,,,ucretsiz,2026-12-01,
+120,35,Anvers Merkez İstasyonu,tarih,51.2159949,4.4211011,90,0,,,,,ucretsiz,2026-12-01,
+121,35,MAS Müzesi,tarih,51.228893,4.404779,120,10,,,https://mas.be/en/page/tickets,EUR,ucretli,2026-12-01,
+122,35,Meir Caddesi,yemek,51.199993,4.431101,60,0,,,,,ucretsiz,2026-12-01,
+123,36,Grote Markt,tarih,50.8791752,4.7018884,90,0,,,,,ucretsiz,2026-12-01,
+124,37,Dinant Kalesi,tarih,50.261214,4.907942,90,15,,,https://www.citadellededinant.be/en/tarifs-horaires,EUR,ucretli,2026-12-01,
+125,38,Namur Kalesi,tarih,50.465055,4.859976,90,0,,,,,ucretsiz,2026-12-01,
+126,39,Rijksmuseum,tarih,52.3598431,4.8850395,180,25,,,https://www.rijksmuseum.nl/en/visit/faq,EUR,ucretli,2026-12-01,tahmini
+127,39,Van Gogh Müzesi,tarih,52.35854,4.88088,120,24,,,https://tickets.vangoghmuseum.nl/,EUR,ucretli,2026-12-01,tahmini
+128,39,Anne Frank Evi,tarih,52.37516,4.8841,90,16.5,,,https://www.annefrank.org/en/museum/tickets/,EUR,ucretli,2026-12-01,tahmini
+129,39,Dam Meydanı,tarih,52.37243,4.89973,90,0,,,,,ucretsiz,2026-12-01,tahmini
+130,39,Vondelpark,doğa,52.3571974,4.864119,120,0,,,,,ucretsiz,2026-12-01,tahmini
+131,39,Jordaan,yemek,52.3754157,4.8810958,60,0,,,,,ucretsiz,2026-12-01,tahmini
+132,39,Albert Cuyp Pazarı,yemek,52.3571198,4.8989834,60,0,,,,,ucretsiz,2026-12-01,tahmini
+133,39,De Pijp,gece_hayati,52.3533455,4.8969623,120,0,,,,,ucretsiz,2026-12-01,tahmini
+134,39,NEMO Bilim Müzesi,tarih,52.37385,4.91211,150,21.5,,,https://tickets.nemosciencemuseum.nl/en/tickets,EUR,ucretli,2026-12-01,tahmini
+135,39,A'DAM Lookout,gece_hayati,52.3838564,4.9021028,120,16.5,,,https://www.adamlookout.com/en/tickets/,EUR,ucretli,2026-12-01,tahmini
+136,40,Markthal,yemek,51.919771,4.4862592,60,0,,,,,ucretsiz,2026-12-01,
+137,40,Küp Evler,tarih,51.920339,4.490186,90,,,,,,,,
+138,40,Erasmus Köprüsü,tarih,51.92278,4.47578,90,0,,,,,ucretsiz,2026-12-01,
+139,40,Museumpark,doğa,51.9113962,4.4733996,60,0,,,,,ucretsiz,2026-12-01,
+140,41,Mauritshuis,tarih,52.0804395,4.3144629,90,21,,,https://www.mauritshuis.nl/en/visit/groups-and-guided-tours,EUR,ucretli,2026-12-01,
+141,41,Binnenhof,tarih,52.079333,4.3123736,90,0,,,,,ucretsiz,2026-12-01,
+142,41,Scheveningen Plajı,doğa,52.10461,4.27557,120,0,,,,,ucretsiz,2026-12-01,
+143,42,Dom Kulesi,tarih,52.0884039,5.0024295,90,14.5,,,https://www.domtoren.nl/en/plan-your-visit/prices/,EUR,ucretli,2026-12-01,
+144,42,Oudegracht,yemek,52.0898195,5.1207652,60,0,,,,,ucretsiz,2026-12-01,
+145,43,Grote Markt,tarih,52.3813592,4.6366131,90,0,,,,,ucretsiz,2026-12-01,
+146,43,Frans Hals Müzesi,tarih,52.391019,4.639462,90,18.5,,,https://franshalsmuseum.nl/en/tickets-and-opening-hours,EUR,ucretli,2026-12-01,
+147,44,Delft Markt,tarih,52.0115073,4.358595,90,0,,,,,ucretsiz,2026-12-01,
+148,45,Hortus Botanicus,doğa,52.1560031,4.4839417,120,13.5,,,https://tickets.hortusleiden.nl/en/tickets,EUR,ucretli,2026-12-01,
+149,46,Keukenhof Bahçeleri,doğa,52.2680281,4.536015,120,21,,,https://www.keukenhof.nl/en/visit/order-your-tickets,EUR,ucretli,2026-12-01,
+150,47,Zaanse Schans,tarih,52.4750534,4.8179761,90,0,,,,,ucretsiz,2026-12-01,
+151,48,Zürih Gölü,doğa,47.2790956,8.597868,90,0,,,,,ucretsiz,2026-12-01,
+152,48,Grossmünster,tarih,47.3701214,8.5439115,90,0,,,,,ucretsiz,2026-12-01,
+153,48,Lindenhof,tarih,47.3729964,8.5407992,90,0,,,,,ucretsiz,2026-12-01,
+154,48,Uetliberg,doğa,47.3497519,8.4912515,120,0,,,,,ucretsiz,2026-12-01,
+155,48,Bahnhofstrasse,yemek,47.3742455,8.5385579,60,0,,,,,ucretsiz,2026-12-01,
+156,49,Kapellbrücke,tarih,47.0515431,8.3074288,90,0,,,,,ucretsiz,2026-12-01,
+157,49,Aslan Anıtı,tarih,47.348769,8.720698,90,0,,,,,ucretsiz,2026-12-01,
+158,49,Luzern Gölü,doğa,47.04791,8.303928,90,0,,,,,ucretsiz,2026-12-01,
+159,49,İsviçre Ulaşım Müzesi,tarih,47.05279,8.33648,180,37,,,https://www.verkehrshaus.ch/en/your-visit/plan-a-visit/prices-and-tickets,CHF,ucretli,2026-12-01,
+160,50,Harder Kulm,doğa,46.6996822,7.8561411,120,22,,,https://www.jungfrau.ch/en-gb/harder-kulm/,CHF,ucretli,2026-12-01,
+161,50,Höhematte Parkı,doğa,46.6860146,7.8573349,120,0,,,,,ucretsiz,2026-12-01,
+162,51,First Cliff Walk,doğa,46.6603272,8.0530053,120,38,,,https://www.jungfrau.ch/en-gb/grindelwaldfirst/,CHF,ucretli,2026-12-01,
+163,51,Bachalpsee,doğa,46.6695806,8.0209533,120,0,,,,,ucretsiz,2026-12-01,
+164,52,Staubbach Şelalesi,doğa,46.588873,7.902887,120,0,,,,,ucretsiz,2026-12-01,
+165,52,Trümmelbach Şelaleleri,doğa,46.57214,7.91171,120,18,,,https://www.truemmelbachfaelle.ch/e/information_anreise.html,CHF,ucretli,2026-12-01,
+166,53,Zytglogge Saat Kulesi,tarih,46.948056,7.447778,90,,,,,,,,
+167,53,Bern Eski Şehir,tarih,46.9484742,7.4521749,90,0,,,,,ucretsiz,2026-12-01,
+168,53,Gül Bahçesi,doğa,46.951712,7.459879,120,0,,,,,ucretsiz,2026-12-01,
+169,54,Jet d'Eau,doğa,46.2073807,6.1558891,120,0,,,,,ucretsiz,2026-12-01,
+170,54,Cenevre Gölü Kıyısı,doğa,46.209537,6.151237,90,0,,,,,ucretsiz,2026-12-01,
+171,54,Saint-Pierre Katedrali,tarih,46.2012797,6.147898,90,0,,,,,ucretsiz,2026-12-01,
+172,55,Olimpiyat Müzesi,tarih,46.5086895,6.6340686,120,20,,,https://www.olympics.com/museum/visit/practical-information/,CHF,ucretli,2026-12-01,
+173,56,Chillon Şatosu,tarih,46.4146535,6.9278107,90,15,,,https://www.chillon.ch/en/visit/,CHF,ucretli,2026-12-01,
+174,57,Gornergrat,doğa,45.9833098,7.78463,120,96,,,https://www.gornergrat.ch/en/pages/faq-tickets,CHF,ucretli,2026-12-01,
+175,57,Matterhorn Müzesi,tarih,45.9764263,7.6586024,75,12,,,https://zermatt.swiss/en/p/ticket-matterhorn-museum-01tVj000004sJmZIAU,CHF,ucretli,2026-12-01,
+176,58,Belém Kulesi,tarih,38.695037,-9.213531,90,15,,,https://www.museusemonumentos.pt/en/pagina/tickets,EUR,ucretli,2026-12-01,
+177,58,Jerónimos Manastırı,tarih,38.6987813,-9.2049927,90,18,,,https://www.museusemonumentos.pt/en/pagina/tickets,EUR,ucretli,2026-12-01,
+178,58,São Jorge Kalesi,tarih,38.720268,-9.146531,90,17,,,https://castelodesaojorge.pt/en/plan-your-visit/choose-your-ticket/,EUR,ucretli,2026-12-01,
+179,58,Alfama,tarih,38.7117704,-9.12838,90,0,,,,,ucretsiz,2026-12-01,
+180,58,Praça do Comércio,tarih,38.7068956,-9.1360916,90,0,,,,,ucretsiz,2026-12-01,
+181,58,Time Out Market,yemek,38.7070934,-9.1458973,60,0,,,,,ucretsiz,2026-12-01,
+182,58,Bairro Alto,gece_hayati,38.7133919,-9.1455522,120,0,,,,,ucretsiz,2026-12-01,
+183,58,Parque Eduardo VII,doğa,38.7282116,-9.1530143,120,0,,,,,ucretsiz,2026-12-01,
+184,58,LX Factory,yemek,38.702602,-9.178718,60,0,,,,,ucretsiz,2026-12-01,
+185,59,Pena Sarayı,tarih,38.7879657,-9.3871284,90,20,,,https://www.parquesdesintra.pt/en/parks-monuments/park-and-national-palace-of-pena/,EUR,ucretli,2026-12-01,
+186,59,Quinta da Regaleira,tarih,38.7951123,-9.3962034,90,20,,,https://www.regaleira.pt/en/visitas,EUR,ucretli,2026-12-01,
+187,59,Moors Kalesi,tarih,38.792556,-9.388194,90,12,,,https://www.lisbontourism.org/?p=1418,EUR,ucretli,2026-12-01,
+188,59,Monserrate Sarayı,doğa,38.7908098,-9.4100978,120,12,,,https://www.parquesdesintra.pt/en/parks-monuments/park-and-palace-of-monserrate/,EUR,ucretli,2026-12-01,
+189,60,Dom Luís I Köprüsü,tarih,41.139725,-8.609421,90,0,,,,,ucretsiz,2026-12-01,
+190,60,Ribeira,yemek,41.1407544,-8.612931,60,0,,,,,ucretsiz,2026-12-01,
+191,60,Livraria Lello,tarih,41.14723,-8.61466,90,15.95,,,https://livrarialello.pt/en/faqs/,EUR,ucretli,2026-12-01,
+192,60,São Bento Tren İstasyonu,tarih,41.0483416,-8.5553326,90,0,,,,,ucretsiz,2026-12-01,
+193,60,Palácio da Bolsa,tarih,41.141207,-8.615377,90,14,,,https://palaciodabolsa.com/en/tourism/,EUR,ucretli,2026-12-01,
+194,60,Jardins do Palácio de Cristal,doğa,41.1470339,-8.6262765,120,0,,,,,ucretsiz,2026-12-01,
+195,60,Galerias de Paris Caddesi,gece_hayati,41.147319,-8.61441,120,0,,,,,ucretsiz,2026-12-01,
+196,61,Coimbra Üniversitesi,tarih,40.207792,-8.426486,90,16.5,,,https://visit.uc.pt/pt/program-list/116,EUR,ucretli,2026-12-01,
+197,62,Bom Jesus do Monte,tarih,41.5547483,-8.3798086,90,0,,,,,ucretsiz,2026-12-01,
+198,63,Diana Tapınağı,tarih,38.5730563,-7.9078354,90,0,,,,,ucretsiz,2026-12-01,
+199,64,Praia do Camilo,doğa,37.0873713,-8.6684477,120,0,,,,,ucretsiz,2026-12-01,
+200,65,Ria Formosa Doğa Parkı,doğa,37.0179459,-7.9319704,120,0,,,,,ucretsiz,2026-12-01,
+201,66,Sagrada Família,tarih,41.7253068,1.8391244,90,26,,,https://sagradafamilia.org/en/prices,EUR,ucretli,2026-12-01,
+202,66,Park Güell,tarih,41.4142348,2.1524576,90,18,,,https://parkguell.barcelona/en/planning-your-visit/prices-and-times,EUR,ucretli,2026-12-01,
+203,66,Casa Batlló,tarih,41.3915446,2.1646961,90,29,,,https://www.casabatllo.es/en/online-tickets/,EUR,ucretli,2026-12-01,
+204,66,La Pedrera,tarih,41.39546,2.161737,90,29,,,https://www.lapedrera.com/en,EUR,ucretli,2026-12-01,
+205,66,La Boqueria Pazarı,yemek,41.3819517,2.1721675,60,0,,,,,ucretsiz,2026-12-01,
+206,66,Barceloneta Plajı,doğa,41.3758,2.1874945,120,0,,,,,ucretsiz,2026-12-01,
+207,66,Gotik Mahalle,tarih,41.38384,2.1745119,90,0,,,,,ucretsiz,2026-12-01,
+208,66,El Born,gece_hayati,41.3860194,2.1836335,120,0,,,,,ucretsiz,2026-12-01,
+209,67,Prado Müzesi,tarih,40.38936,-3.737982,180,15,,,https://www.museodelprado.es/en/visit/opening-times-and-prices,EUR,ucretli,2026-12-01,
+210,67,Kraliyet Sarayı,tarih,40.4167403,-3.7136222,90,18,,,https://tickets.patrimonionacional.es/en/tickets/palacio-real-de-madrid,EUR,ucretli,2026-12-01,
+211,67,Retiro Parkı,doğa,40.414946,-3.6832845,120,0,,,,,ucretsiz,2026-12-01,
+212,67,Plaza Mayor,tarih,40.4153949,-3.7069974,90,0,,,,,ucretsiz,2026-12-01,
+213,67,Mercado de San Miguel,yemek,40.4153741,-3.7090151,60,0,,,,,ucretsiz,2026-12-01,
+214,67,Malasaña,gece_hayati,40.4267079,-3.7042311,120,0,,,,,ucretsiz,2026-12-01,
+215,68,Sevilla Alcázar Sarayı,tarih,37.47123,-5.641237,90,15.5,,,https://alcazarsevilla.org/prepara-la-visita/,EUR,ucretli,2026-12-01,
+216,68,Sevilla Katedrali,tarih,37.3762361,-5.9860343,90,13,,,https://www.catedraldesevilla.es/en/cultural-visit/schedules-and-rates/,EUR,ucretli,2026-12-01,
+217,68,Plaza de España,tarih,37.3769032,-5.9856502,90,0,,,,,ucretsiz,2026-12-01,
+218,68,Triana,yemek,37.3834516,-6.0040669,60,0,,,,,ucretsiz,2026-12-01,
+219,69,Elhamra Sarayı,tarih,37.1760548,-3.5881101,90,21,,,https://www.alhambra-patronato.es/notas-prensa/la-alhambra-actualiza-sus-tarifas-en-agosto,EUR,ucretli,2026-12-01,
+220,69,Albaicín,tarih,37.1815692,-3.5946668,90,0,,,,,ucretsiz,2026-12-01,
+221,70,Bilim ve Sanat Şehri,tarih,39.453056,-0.351111,90,9.9,,,https://www.visitvalencia.com/en/product/283,EUR,ucretli,2026-12-01,
+222,70,Turia Bahçeleri,doğa,39.499274,-0.462482,120,0,,,,,ucretsiz,2026-12-01,
+223,70,Merkez Pazarı,yemek,39.4735,-0.37894,60,0,,,,,ucretsiz,2026-12-01,
+224,71,Alcazaba,tarih,36.7224488,-4.4164303,90,7,,,https://alcazabaygibralfaro.malaga.eu/en/visits/price-list-and-visiting-hours/,EUR,ucretli,2026-12-01,
+225,72,Guggenheim Müzesi,tarih,43.2687464,-2.9351308,120,15,,,https://tickets.guggenheim-bilbao.eus/,EUR,ucretli,2026-12-01,
+226,73,Mısır Müzesi,tarih,30.0479664,31.2336093,150,550,,,https://egymonuments.gov.eg/en/museums/egyptian-museum,EGP,ucretli,2026-12-01,
+227,73,Kahire Kalesi,tarih,30.0292997,31.2615831,90,200,,,https://egymonuments.gov.eg/en/museums/national-military-museum/,EGP,ucretli,2026-12-01,
+228,73,Han el-Halili Çarşısı,yemek,30.048826,31.261605,60,0,,,,,ucretsiz,2026-12-01,
+229,73,El-Ezher Camii,tarih,30.0457539,31.2626775,90,0,,,,,ucretsiz,2026-12-01,
+230,73,El-Muizz Caddesi,tarih,30.079694,31.323437,90,0,,,,,ucretsiz,2026-12-01,
+231,73,El-Ezher Parkı,doğa,30.0401004,31.2640801,120,,,,,,,,
+232,73,Kopt Kahire,tarih,30.0064658,31.2318439,90,0,,,,,ucretsiz,2026-12-01,
+233,73,Nil Kıyısı Yürüyüş Alanı,doğa,30.043747,31.229464,120,0,,,,,ucretsiz,2026-12-01,
+234,74,Gize Piramitleri,tarih,29.9707813,31.1242335,210,700,,,https://egymonuments.gov.eg/en/archaeological-sites/giza-plateau,EGP,ucretli,2026-12-01,
+235,74,Büyük Sfenks,tarih,29.97526,31.13758,90,0,,,,,ucretsiz,2026-12-01,
+236,74,Büyük Mısır Müzesi,tarih,29.9945754,31.1190738,210,1830,,,https://www.egypttoday.com/Article/4/150275/Grand-Egyptian-Museum-Announces-New-Ticket-Prices-Starting-November-1,EGP,ucretli,2026-12-01,
+237,75,Basamaklı Piramit,tarih,29.8712012,31.2165659,120,600,,,https://egymonuments.gov.eg/en/archaeological-sites/saqqara,EGP,ucretli,2026-12-01,
+238,76,Kırmızı Piramit,tarih,29.8085513,31.2062445,90,200,,,https://egymonuments.gov.eg/en/archaeological-sites/dahshur/,EGP,ucretli,2026-12-01,
+239,77,İskenderiye Kütüphanesi,tarih,31.1991806,29.8951716,90,150,,,https://www.bibalex.org/en/page/ba_visiting,EGP,ucretli,2026-12-01,
+240,77,Kayıtbay Kalesi,tarih,31.2136787,29.8854132,90,200,,,https://egymonuments.gov.eg/en/monuments/qaitbay-fort/,EGP,ucretli,2026-12-01,
+241,77,Montaza Sarayı Bahçeleri,doğa,31.2882,30.01585,120,,,,,,,,
+242,77,Kom el-Dikka,tarih,31.175223,30.45671,90,200,,,https://egymonuments.gov.eg/en/archaeological-sites/kom-el-dikka,EGP,ucretli,2026-12-01,
+243,78,Karnak Tapınağı,tarih,25.71799,32.65432,90,600,,,https://egymonuments.gov.eg/en/archaeological-sites/karnak,EGP,ucretli,2026-12-01,
+244,78,Luksor Tapınağı,tarih,25.699525,32.6390695,90,500,,,https://egymonuments.gov.eg/en/monuments/luxor-temple,EGP,ucretli,2026-12-01,
+245,78,Krallar Vadisi,tarih,25.7404899,32.6017581,180,750,,,https://egymonuments.gov.eg/en/archaeological-sites/valley-of-the-kings,EGP,ucretli,2026-12-01,
+246,78,Hatşepsut Tapınağı,tarih,25.7383391,32.6064411,90,440,,,https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/,EGP,ucretli,2026-12-01,
+247,79,Philae Tapınağı,tarih,24.01377,32.87749,90,550,,,https://egymonuments.gov.eg/archaeological-sites/philae/,EGP,ucretli,2026-12-01,
+248,79,Asvan Botanik Bahçesi,doğa,24.0937631,32.8868457,120,,,,,,,,
+249,80,Ebu Simbel Tapınakları,tarih,22.3371195,31.6257973,90,750,,,https://egymonuments.gov.eg/archaeological-sites/abu-simbel/,EGP,ucretli,2026-12-01,
+250,81,Ras Muhammed Milli Parkı,doğa,27.74959,34.2358766,240,5,,,https://cairoscene.com/Buzz/New-Fee-System-to-Be-Applied-on-Entrance-and-Use-of-Natural-Protectorates-Across-Egypt,USD,ucretli,2026-12-01,
+251,82,Schönbrunn Sarayı,tarih,48.1860469,16.3189401,90,42,,,https://www.schoenbrunn.at/en/,EUR,ucretli,2026-12-01,tahmini
+252,82,Belvedere Sarayı,tarih,48.191893,16.383224,90,23,,,https://www.belvedere.at/en/visit/upper-belvedere,EUR,ucretli,2026-12-01,tahmini
+253,82,Aziz Stefan Katedrali,tarih,48.20916,16.37326,90,0,,,,,ucretsiz,2026-12-01,tahmini
+254,82,Hofburg Sarayı,tarih,48.20608,16.365169,90,27,,,https://www.sisimuseum-hofburg.at/en/,EUR,ucretli,2026-12-01,tahmini
+255,82,Viyana Devlet Operası,tarih,48.20327,16.36921,90,18,,,https://www.wiener-staatsoper.at/en/guided-tours/,EUR,ucretli,2026-12-01,tahmini
+256,82,Prater,gece_hayati,48.190545,16.445337,120,0,,,,,ucretsiz,2026-12-01,tahmini
+257,82,Naschmarkt,yemek,48.1994275,16.3647755,60,0,,,,,ucretsiz,2026-12-01,tahmini
+258,82,Stadtpark,doğa,48.2028863,16.3797236,120,0,,,,,ucretsiz,2026-12-01,tahmini
+259,82,MuseumsQuartier,tarih,48.2031934,16.3593419,120,0,,,,,ucretsiz,2026-12-01,tahmini
+260,82,Graben,yemek,48.2083656,16.3702037,60,0,,,,,ucretsiz,2026-12-01,tahmini
+261,82,Donauinsel,doğa,48.2266108,16.4122378,120,0,,,,,ucretsiz,2026-12-01,tahmini
+262,83,Hohensalzburg Kalesi,tarih,47.7952103,13.0480971,90,,,,,,,,
+263,83,Mirabell Sarayı ve Bahçeleri,doğa,47.80555,13.04205,120,0,,,,,ucretsiz,2026-12-01,
+264,83,Mozart'ın Doğduğu Ev,tarih,47.799627,13.0435715,90,18,,,https://mozarteum.at/en/mozart-museums/mozarts-birthplace,EUR,ucretli,2026-12-01,
+265,83,Getreidegasse,yemek,47.8000179,13.0422373,60,0,,,,,ucretsiz,2026-12-01,
+266,83,Hellbrunn Sarayı,tarih,47.7625859,13.0600198,90,16.5,,,https://www.hellbrunn.at/en/info/opening-hours-prices-arrival,EUR,ucretli,2026-12-01,
+267,84,Altın Çatı,tarih,47.2685675,11.3932752,90,,,,,,,,
+268,84,Bergisel Kayakla Atlama Tepesi,doğa,47.24823,11.39928,120,12,,,https://www.bergisel.info/at/ticketshop.php,EUR,ucretli,2026-12-01,
+269,84,Nordkette,doğa,47.2987404,11.382586,120,59,,,https://nordkette.com/en/service/tariffs/,EUR,ucretli,2026-12-01,
+270,85,Hallstatt Gölü,doğa,47.5793236,13.663968,120,,,,,,,,
+271,85,Hallstatt Eski Şehir,tarih,47.5624,13.6492,90,0,,,,,ucretsiz,2026-12-01,
+272,86,Schlossberg,doğa,47.0765398,15.4376074,120,0,,,,,ucretsiz,2026-12-01,
+273,86,Kunsthaus Graz,tarih,47.0712975,15.4341193,90,13,,,https://www.museum-joanneum.at/en/kunsthaus-graz/your-visit/admission,EUR,ucretli,2026-12-01,
+274,87,Ars Electronica Center,tarih,48.3098861,14.2845997,90,14,,,https://ars.electronica.art/center/en/faq/,EUR,ucretli,2026-12-01,
+275,88,Melk Manastırı,tarih,48.1472662,15.2642197,90,16,,,https://www.stiftmelk.at/en/visit-experience/opening-hours-prices-guided-tours/,EUR,ucretli,2026-12-01,
+276,1,Miniatürk Müzesi,tarih,41.059005,28.9490675,90,330,,,https://www.yenicaggazetesi.com/ibbden-muzelere-ozel-yaz-kampanyasi-1044916h.htm,TRY,ucretli,2026-12-01,tahmini
+277,82,Albertina,tarih,48.2046365,16.3682605,90,20.9,,,https://shop.albertina.at/en/tickets/admission/,EUR,ucretli,2026-12-01,tahmini
+278,1,ARTER,tarih,41.0409,28.97876,90,450,,,,TRY,prototip_butce_tahmini,,tahmini
+279,24,Museum für Naturkunde,tarih,52.5304903,13.3791152,90,11,,,https://www.museumfuernaturkunde.berlin/en/plan-your-visit/,EUR,ucretli,2026-12-01,tahmini
+280,1,Masumiyet Müzesi,tarih,41.0308716,28.9797952,90,375,,,https://www.ekonomist.com.tr/kultur/masumiyet-muzesi-gercek-mi-iste-muzenin-ucret-bilgileri-ve-ziyaret-saatleri-71143,TRY,ucretli,2026-12-01,tahmini
+281,8,Conciergerie,tarih,48.8559492,2.3460263,90,13,,,https://www.paris-conciergerie.fr/en/,EUR,ucretli,2026-12-01,tahmini
+282,39,Museum Van Loon,tarih,52.363464,4.8933781,90,17.5,,,https://tickets.museumvanloon.nl/en/regulier/tickets,EUR,ucretli,2026-12-01,tahmini
+283,39,Houseboat Museum,tarih,52.3701526,4.882602,90,9.5,,,https://houseboatmuseum.nl/nl/ticketboeking/,EUR,ucretli,2026-12-01,tahmini
+284,24,Stasimuseum,tarih,52.5145073,13.487485,90,12,,,https://www.stasimuseum.de/en/enbesuch.htm,EUR,ucretli,2026-12-01,tahmini
+285,82,Spanische Hofreitschule,tarih,48.2073067,16.3667068,90,17,,,https://www.srs.at/en/,EUR,ucretli,2026-12-01,tahmini
+286,8,Musée de l'Armée,tarih,48.8570374,2.3118779,90,17,,,https://www.musee-armee.fr/en/your-visit/opening-times-and-prices-1.html,EUR,ucretli,2026-12-01,tahmini
+287,39,Rembrandthuis,tarih,52.3693692,4.9012497,90,19.5,,,https://www.rembrandthuis.nl/en/plan-your-visit/,EUR,ucretli,2026-12-01,tahmini
+288,24,Berliner Unterwelten-Museum,tarih,52.5478117,13.3892456,90,17,,,https://www.berliner-unterwelten.de/fileadmin/user_upload/berlinerunterwelten/F%C3%BChrungen_Ausstellungen/BUeV_Flyer_DT_2025-01_WEB.pdf,EUR,ucretli,2026-12-01,tahmini
+289,39,Wereldmuseum Amsterdam,tarih,52.362688,4.9224397,90,18,,,https://amsterdam.wereldmuseum.nl/en/plan-your-visit/hours-and-admission,EUR,ucretli,2026-12-01,tahmini
+290,82,Jüdisches Museum Wien,tarih,48.2071298,16.3692931,90,12,,,http://www.jmw.at/de/besucherinfo,EUR,ucretli,2026-12-01,tahmini
+291,8,Maison de Victor Hugo,tarih,48.854799,2.3661358,90,0,,,https://www.maisonsvictorhugo.paris.fr/paris/le-musee,,ucretsiz,2026-12-01,tahmini
+292,24,Deutschlandmuseum,tarih,52.5087884,13.378434,90,12,,,,EUR,prototip_butce_tahmini,,tahmini
+293,24,Museum für Kommunikation,tarih,52.5099308,13.3872552,90,8,,,https://www.mfk-berlin.de/besuch/,EUR,ucretli,2026-12-01,tahmini
+294,82,Sisi Museum,tarih,48.2076988,16.3656104,90,0,,,https://www.sisimuseum-hofburg.at/en/,,ucretsiz,2026-12-01,tahmini
+295,39,foam,tarih,52.3639884,4.8932631,90,16,,,https://www.foam.org/visit,EUR,ucretli,2026-12-01,tahmini
+296,8,Catacombes de Paris,tarih,48.8337439,2.3322925,90,31,,,https://www.catacombes.paris.fr/en,EUR,ucretli,2026-12-01,tahmini
+297,1,Adam Mickiewicz Müzesi,tarih,41.0387821,28.9771474,90,0,,,,,ucretsiz,2026-12-01,tahmini
+298,24,FHXB Friedrichshain-Kreuzberg Museum,tarih,52.5006018,13.4182215,90,0,,,,,ucretsiz,2026-12-01,tahmini
+299,82,Architekturzentrum Wien,tarih,48.2041786,16.3576164,90,12,,,https://www.azw.at/en/articles/visit/,EUR,yetişkin sergi günlük bilet,2026-10-25,tahmini
+300,24,Gedenkstätte Deutscher Widerstand,tarih,52.5076051,13.3629858,90,0,,,,,ucretsiz,2026-12-01,tahmini
+301,24,Anti-Kriegs-Museum,tarih,52.5460206,13.3479549,90,0,,,,,ucretsiz,2026-12-01,tahmini
+302,24,"Dokumentationszentrum Flucht, Vertreibung, Versöhnung",tarih,52.5048708,13.3822143,90,0,,,,,ucretsiz,2026-12-01,tahmini
+303,82,Kaisergruft,tarih,48.2057727,16.3701652,90,15,,,https://www.kaisergruft.at/en/,EUR,ucretli,2026-12-01,tahmini
+304,1,Yıldız Sarayı,tarih,41.0507108,29.0117042,90,850,,,https://www.gazetebirlik.com/kultur-sanat/miili-saraylarda-yeni-tarife-donemi-basladi/288202,TRY,ucretli,2026-12-01,tahmini
+305,8,Musée des Arts et Métiers,tarih,48.8660977,2.3554138,90,12,,,https://www.arts-et-metiers.net/musee/tarifs,EUR,ucretli,2026-12-01,tahmini
+306,82,Heldenplatz,tarih,48.2060921,16.3640091,90,0,,,,,ucretsiz,2026-12-01,tahmini
+307,39,Willet-Holthuysen,tarih,52.3656031,4.8990152,90,15,,,https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/huis-willet-holthuysen/3632,EUR,ucretli,2026-12-01,tahmini
+308,8,Robinier du square René Viviani,doğa,48.852191,2.3472869,75,0,,,,,ucretsiz,2026-12-01,tahmini
+309,8,Point zéro des Routes de France,tarih,48.8534015,2.3487885,90,0,,,,,ucretsiz,2026-12-01,tahmini
+310,82,Kaiserliche Schatzkammer,tarih,48.20674,16.3658462,90,16,,,https://www.kaiserliche-schatzkammer.at/en/visit/visitors-information/entrance-fees/,EUR,ucretli,2026-12-01,tahmini
+311,39,Theo Thijssen Museum,tarih,52.3755212,4.8826878,90,19,aday,42,,EUR,prototip_butce_tahmini,,tahmini
+312,82,Literaturmuseum,tarih,48.2047655,16.3726084,90,16,aday,37,,EUR,prototip_butce_tahmini,,tahmini
+313,82,Café Central,yemek,48.2103671,16.3653873,60,0,ozel_inceleme,32,,,ucretsiz,2026-12-01,tahmini
+314,8,Musée national Gustave Moreau,tarih,48.8778955,2.3345468,90,8,aday,6,https://musee-moreau.fr/en/opening-hours-and-prices,EUR,ucretli,2026-12-01,tahmini
+315,8,Musée Grévin,tarih,48.8718365,2.3420974,90,28,aday,7,https://www.grevin-paris.com/en/prices,EUR,ucretli,2026-12-01,tahmini
+316,39,Amsterdam Museum,tarih,52.3704312,4.8904288,90,20,aday,43,https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/amsterdam-museum-at-the-amstel/1495,EUR,ucretli,2026-12-01,tahmini
+317,82,Arnold Schönberg Center,tarih,48.1991054,16.3776481,90,16,aday,35,,EUR,prototip_butce_tahmini,,tahmini
+318,8,Maison européenne de la Photographie,tarih,48.8551205,2.3589562,90,17,aday,13,,EUR,prototip_butce_tahmini,,tahmini
+319,39,Durgerdam - Vogelkijkscherm,doğa,52.3825369,5.002857,75,0,aday,51,,,ucretsiz,2026-12-01,tahmini
+320,82,Wiener Kriminalmuseum,tarih,48.2182253,16.3784885,90,12.5,aday,33,https://wien.kriminalmuseum.at/de/besucherinformation/,EUR,ucretli,2026-10-24,tahmini
+321,8,Cité des Enfants (5-12 ans),tarih,48.8957352,2.3886935,90,15,ozel_inceleme,15,https://www.cite-sciences.fr/fr/au-programme/expos-permanentes/cite-des-enfants/cite-des-enfants-5-10-ans,EUR,ucretli,2026-12-01,tahmini
+322,82,Museum des Blindenwesens,tarih,48.2063691,16.3992724,90,16,aday,24,,EUR,prototip_butce_tahmini,,tahmini
+323,1,Bayram Paşa Külliyesi,tarih,41.0087737,28.9423415,90,0,aday,74,,,ucretsiz,2026-12-01,tahmini
+324,24,Çarli Kontrol Noktası,tarih,52.5074321,13.3903814,90,0,ozel_inceleme,88,,,ucretsiz,2026-12-01,tahmini
+325,24,Fontäne im Fennpfuhl,doğa,52.5282874,13.4739939,75,0,ozel_inceleme,81,,,ucretsiz,2026-12-01,tahmini
+326,1,Kara Mustafa Paşa Külliyesi,tarih,41.0087157,28.9677599,90,0,ozel_inceleme,72,,,ucretsiz,2026-12-01,tahmini
+327,82,Museum of Art Fakes Fälschermuseum,tarih,48.2078674,16.393502,90,16,ozel_inceleme,22,,EUR,prototip_butce_tahmini,,tahmini
+328,1,Osmanlı Bankası Müzesi,tarih,41.0238356,28.9736169,90,0,ozel_inceleme,64,,,ucretsiz,2026-12-01,tahmini
+329,8,Musée de l'Assistance Publique Hôpitaux de Paris,tarih,48.8091747,2.3524371,90,0,aday,3,https://www.aphp.fr/departement-des-patrimoines-culturels,,kapali,2026-12-01,tahmini
+330,39,Verzetsmuseum,tarih,52.3678083,4.912728,90,17.5,aday,49,https://www.verzetsmuseum.org/en/tickets,EUR,ucretli,2026-12-01,tahmini
+331,39,Museum Suriname,tarih,52.3661534,4.927969,90,19,aday,41,,EUR,prototip_butce_tahmini,,tahmini
+332,24,Galerie Zandi,tarih,52.5031345,13.3136309,90,0,aday,86,,,ucretsiz,2026-12-01,tahmini
+333,1,Atik Ali Paşa Medresesi,tarih,41.0084081,28.9699808,90,0,aday,73,,,ucretsiz,2026-12-01,tahmini
+334,1,Çemberlitaş Hamamı,tarih,41.0085416,28.9716244,90,950,ozel_inceleme,60,,TRY,prototip_butce_tahmini,,tahmini
+335,8,Cité des Sciences et de l'Industrie,tarih,48.8957518,2.3879761,90,15,aday,10,https://www.cite-sciences.fr/fr/infos-pratiques/nos-tarifs,EUR,ucretli,2026-12-01,tahmini
+336,1,SALT Galata,tarih,41.0238724,28.9734736,90,0,ozel_inceleme,76,,,ucretsiz,2026-12-01,tahmini
+337,8,Espace Dali,tarih,48.88648,2.3399022,90,16,aday,9,https://www.daliparis.com/en/,EUR,ucretli,2026-12-01,tahmini
+338,82,Bank Austria Kunstforum,tarih,48.2114411,16.3662578,90,16,aday,27,,EUR,prototip_butce_tahmini,,tahmini
+339,39,The Amsterdam Dungeon,tarih,52.3701984,4.892168,90,24,aday,47,https://www.thedungeons.com/amsterdam/en/tickets-prices/,EUR,ucretli,2026-12-01,tahmini
+340,39,Amsterdam Cheese Museum,tarih,52.3763849,4.8842327,90,0,ozel_inceleme,56,https://cheesemuseumamsterdam.com/,,ucretsiz,2026-10-24,tahmini
+341,24,Puppentheater-Museum Berlin,tarih,52.4772885,13.4390108,90,12,aday,90,,EUR,prototip_butce_tahmini,,tahmini
+342,82,Denkmal der Republik,tarih,48.2070025,16.3592374,90,0,aday,29,,,ucretsiz,2026-12-01,tahmini
+343,39,Multatuli Museum,tarih,52.3774872,4.8911258,90,19,aday,54,,EUR,prototip_butce_tahmini,,tahmini
+344,39,Hollandsche Schouwburg,tarih,52.3664388,4.911154,90,0,aday,48,https://jck.nl/en/location/hollandsche-schouwburg,,ucretsiz,2026-12-01,tahmini
+345,1,Milyon Taşı,tarih,41.0080674,28.9780181,90,0,aday,66,,,ucretsiz,2026-12-01,tahmini
+346,1,Hatice Turhan Sultan Türbesi,tarih,41.0162025,28.9719047,90,0,aday,63,,,ucretsiz,2026-12-01,tahmini
+347,24,Die Mauer | The Wall,tarih,52.5093664,13.3797713,90,14,aday,91,https://www.die-mauer.de/ihr-besuch,EUR,ucretli,2026-12-01,tahmini
+348,39,Museum Het Schip,tarih,52.3904885,4.8737264,90,17.5,aday,50,https://www.hetschip.nl/en/visitors/admission-fees-tickets,EUR,ucretli,2026-12-01,tahmini
+349,1,Koca Sinan Paşa Külliyesi,tarih,41.0088088,28.9690637,90,0,ozel_inceleme,71,,,ucretsiz,2026-12-01,tahmini
+350,24,Mori-Ôgai-Gedenkstätte,tarih,52.5219182,13.3799981,90,12,aday,89,,EUR,prototip_butce_tahmini,,tahmini
+351,24,Nationaldenkmal für die Befreiungskriege,tarih,52.4876488,13.3814783,90,0,aday,80,,,ucretsiz,2026-12-01,tahmini
+352,8,Belvédère de la Sibylle,doğa,48.8810863,2.3830748,75,0,aday,12,,,ucretsiz,2026-12-01,tahmini
+353,82,Pfadfindermuseum,tarih,48.1999357,16.3258805,90,16,aday,30,,EUR,prototip_butce_tahmini,,tahmini
+354,1,Askeri Müze,tarih,41.0488755,28.9882427,90,0,aday,61,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,,kapali,2026-12-01,tahmini
+355,39,Huis Marseille,tarih,52.3676412,4.8848369,90,12.5,aday,53,https://tickets.huismarseille.nl/en/tickets,EUR,ucretli,2026-12-01,tahmini
+356,1,Yılanlı Sütun,tarih,41.0056649,28.9751101,90,0,aday,58,,,ucretsiz,2026-12-01,tahmini
+357,39,Amsterdamse Bos - Oeverlanden - Uitkijkpunt,doğa,52.3281737,4.8357511,75,0,aday,52,,,ucretsiz,2026-12-01,tahmini
+358,24,Hugenottenmuseum Berlin,tarih,52.514289,13.3924292,90,12,aday,94,,EUR,prototip_butce_tahmini,,tahmini
+359,1,Yıldız Seramik Fabrikası,tarih,41.0482849,29.0188194,90,450,ozel_inceleme,68,,TRY,prototip_butce_tahmini,,tahmini
+360,1,İstanbul Fotoğraf Müzesi,tarih,41.0046397,28.967754,90,450,aday,65,,TRY,prototip_butce_tahmini,,tahmini
+361,39,Allard Pierson Museum,tarih,52.3688053,4.8930549,90,15.5,aday,44,https://www.allardpierson.nl/en/visit/,EUR,ucretli,2026-10-24,tahmini
+362,8,Musée des Arts Décoratifs,tarih,48.8631692,2.3329513,90,15,aday,4,https://madparis.fr/General-admission,EUR,ucretli,2026-12-01,tahmini
+363,24,Geschichtsspeicher Fichtebunker,tarih,52.4903373,13.4129011,90,25,aday,97,,EUR,prototip_butce_tahmini,,tahmini
+364,24,Luisenbad,tarih,52.5532806,13.3786323,90,0,aday,87,,,ucretsiz,2026-12-01,tahmini
+365,1,Binbirdirek Sarnıcı,tarih,41.007606,28.9744173,90,450,aday,67,,TRY,prototip_butce_tahmini,,tahmini
+366,8,Fontaine Médicis,doğa,48.8480587,2.3392944,75,0,aday,17,,,ucretsiz,2026-12-01,tahmini
+367,39,Amsterdam Tulip Museum,tarih,52.3763169,4.8841751,90,7,aday,57,https://amsterdamtulipmuseum.com/pages/visit-faq,EUR,ucretli,2026-10-24,tahmini
+368,82,Bezirksmuseum Hernals,tarih,48.2179678,16.3330132,90,16,aday,34,,EUR,prototip_butce_tahmini,,tahmini
+369,1,Ortaköy Sanat Galerisi,tarih,41.0491901,29.0263591,90,0,ozel_inceleme,59,,,ucretsiz,2026-12-01,tahmini
+370,24,Polizeimuseum,tarih,52.4829875,13.3869139,90,12,aday,95,,EUR,prototip_butce_tahmini,,tahmini
+371,8,Musée Edith Piaf,tarih,48.8662368,2.3817367,90,10,aday,8,https://en.parisinfo.com/paris-museum-monument/71402/Musee-Edith-Piaf,EUR,ucretli,2026-12-01,tahmini
+372,82,Hundertwasserhaus,tarih,48.2073844,16.3939411,90,0,aday,21,,,ucretsiz,2026-12-01,tahmini
+373,24,Panoramapunkt,doğa,52.5089912,13.3751245,75,9,ozel_inceleme,98,https://panoramapunkt.de/en/prices-tickets/,EUR,ucretli,2026-12-01,tahmini
+374,6,Uzungöl,doğa,40.619126,40.29481,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+375,6,Trabzon Ayasofya Camii,tarih,41.003092,39.696108,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+376,6,Atatürk Köşkü,tarih,40.979785,39.697459,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+377,6,Boztepe Seyir Terası,doğa,40.998889,39.731813,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+378,6,Atatürk Alanı (Meydan Parkı),tarih,41.005162,39.730811,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+379,6,Trabzon Müzesi (Kostaki Konağı),tarih,41.005001,39.726556,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+380,6,Zağnos Vadisi Parkı,doğa,41.005402,39.718374,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+381,6,Trabzon Bedesteni ve Kemeraltı Çarşısı,yemek,41.007801,39.723656,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+382,6,Hamsiköy,yemek,40.687587,39.482189,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+383,7,Gaziantep Kalesi ve Panorama Müzesi,tarih,37.066459,37.383206,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+384,7,Bakırcılar Çarşısı,tarih,37.06225,37.386421,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+385,7,Zincirli Bedesten,tarih,37.062971,37.385467,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+386,7,Tahmis Kahvesi,yemek,37.061219,37.387718,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+387,7,Kurtuluş Camii,tarih,37.060227,37.37562,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+388,7,100. Yıl Atatürk Kültür Parkı,doğa,37.063768,37.365776,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+389,7,Gaziantep Oyun ve Oyuncak Müzesi,tarih,37.061316,37.377131,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+390,2,Kadifekale,tarih,38.413784,27.144956,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+391,2,Tarihi Asansör,tarih,38.408629,27.117479,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+392,2,İzmir Agora Ören Yeri,tarih,38.41907,27.138434,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+393,2,Kızlarağası Hanı,tarih,38.421235,27.13326,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+394,2,Alsancak,gece_hayati,38.437242,27.143217,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+395,2,Kültürpark,doğa,38.427893,27.145528,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+396,2,Bostanlı Sahili,doğa,38.45211,27.09772,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+397,2,Şirince,tarih,37.942352,27.432834,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+398,3,Hadrian Kapısı,tarih,36.885265,30.708548,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+399,3,Yivli Minare,tarih,36.886503,30.704671,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+400,3,Antalya Müzesi,tarih,36.885768,30.679758,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+401,3,Kurşunlu Şelalesi,doğa,37.002354,30.820154,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+402,3,Karaalioğlu Parkı,doğa,36.879682,30.704812,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+403,3,Lara Plajı,doğa,36.849331,30.834502,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+404,3,Perge Antik Kenti,tarih,36.964466,30.85487,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+405,3,Kaleiçi Yat Limanı,gece_hayati,36.884363,30.70215,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+406,5,Kelebekler Vadisi,doğa,36.497469,29.127172,180,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+407,5,Kayaköy,tarih,36.578132,29.087459,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+408,5,Amintas Kaya Mezarları,tarih,36.618688,29.118143,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+409,5,Fethiye Balık Pazarı,yemek,36.621041,29.111581,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+410,5,Kaunos Antik Kenti ve Kral Mezarları,tarih,36.824524,28.624252,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+411,5,İztuzu Plajı,doğa,36.78835,28.625021,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+412,4,Paşabağları,doğa,38.677005,34.854906,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+413,4,Devrent Vadisi,doğa,38.675075,34.884337,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+414,4,Derinkuyu Yeraltı Şehri,tarih,38.373576,34.735122,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+415,4,Kaymaklı Yeraltı Şehri,tarih,38.459927,34.752488,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+416,4,Avanos Çömlek Atölyeleri,tarih,38.718737,34.846866,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+417,4,Güvercinlik Vadisi,doğa,38.630378,34.813069,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+418,4,Kızılçukur Vadisi,doğa,38.650992,34.853594,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+419,4,Ortahisar Kalesi,tarih,38.619809,34.864431,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+420,28,Semperoper,tarih,51.05454,13.735226,60,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+421,28,Residenzschloss,tarih,51.052567,13.73661,120,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+422,28,Brühl Terası,tarih,51.05341,13.740608,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+423,28,Fürstenzug,tarih,51.05275,13.738981,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+424,28,Dresden Neustadt,gece_hayati,51.067186,13.752811,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+425,28,Pfunds Molkerei,yemek,51.063797,13.759824,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+426,28,Großer Garten,doğa,51.037011,13.767364,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+427,30,Frankfurt Katedrali,tarih,50.110667,8.685344,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+428,30,Städel Müzesi,tarih,50.103295,8.673858,150,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+429,30,Main Tower,gece_hayati,50.112408,8.672174,60,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+430,30,Sachsenhausen Elma Şarabı Meyhaneleri,yemek,50.105713,8.690951,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+431,30,Kleinmarkthalle,yemek,50.11272,8.683044,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+432,30,Eiserner Steg,tarih,50.108084,8.682128,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+433,30,Goethe Evi,tarih,50.111201,8.677593,75,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+434,30,Main Nehri Kıyısı,doğa,50.109326,8.683706,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+435,26,Miniatur Wunderland,tarih,53.543823,9.988945,150,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+436,26,St. Michaelis Kilisesi,tarih,53.548428,9.978889,60,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+437,26,Balık Pazarı (Fischmarkt),yemek,53.544809,9.951679,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+438,26,HafenCity,tarih,53.542403,9.992564,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+439,26,Hamburg Belediye Binası,tarih,53.55028,9.99222,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+440,26,Binnenalster ve Jungfernstieg,doğa,53.553292,9.992391,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+441,26,Landungsbrücken,tarih,53.545552,9.970369,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+442,29,Alte Brücke,tarih,49.414179,8.709559,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+443,29,Hauptstraße,yemek,49.410836,8.699906,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+444,29,Filozoflar Yolu,doğa,49.41525,8.69579,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+445,29,Kutsal Ruh Kilisesi,tarih,49.4121,8.709658,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+446,29,Königstuhl,doğa,49.40266,8.729788,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+447,29,Untere Straße,gece_hayati,49.41216,8.707287,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+448,29,Öğrenci Hapishanesi,tarih,49.411279,8.706394,30,4,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+449,27,Ludwig Müzesi,tarih,50.940835,6.960022,120,13,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+450,27,Çikolata Müzesi,yemek,50.931983,6.964436,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+451,27,Köln Eski Şehir,tarih,50.938648,6.960187,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+452,27,Rheinpark,doğa,50.949472,6.976454,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+453,27,Belçika Mahallesi,gece_hayati,50.938553,6.934212,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+454,27,Früh am Dom,yemek,50.939768,6.956957,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+455,27,KölnTriangle Seyir Terası,gece_hayati,50.940383,6.971836,45,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+456,25,Münih Frauenkirche,tarih,48.138582,11.573592,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+457,25,Hofbräuhaus,gece_hayati,48.1376,11.580355,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+458,25,Münih Residenz,tarih,48.140809,11.577555,120,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+459,25,Deutsches Museum,tarih,48.130041,11.582909,180,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+460,25,Alte Pinakothek,tarih,48.148284,11.56998,120,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+461,25,Olympiapark,doğa,48.168706,11.550364,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+462,25,BMW Welt ve Müzesi,tarih,48.177219,11.556376,120,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+463,31,Yeni Saray (Neues Palais),tarih,52.401384,13.015897,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+464,31,Hollanda Mahallesi,tarih,52.402994,13.060552,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+465,31,Cecilienhof Sarayı,tarih,52.41928,13.070324,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+466,31,Potsdam Brandenburg Kapısı,tarih,52.399554,13.048082,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+467,31,Sanssouci Parkı,doğa,52.402988,13.029866,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+468,31,Neuer Garten,doğa,52.414176,13.068224,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+469,31,Museum Barberini,tarih,52.395233,13.0619,120,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+470,31,Alexandrowka Rus Kolonisi,tarih,52.411713,13.056874,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+471,86,Graz Hauptplatz ve Eski Şehir,tarih,47.071192,15.438326,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+472,86,Eggenberg Sarayı,tarih,47.073923,15.3918,120,17,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+473,86,Murinsel,tarih,47.073155,15.434576,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+474,86,Graz Katedrali ve Mozolesi,tarih,47.071975,15.442371,45,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+475,86,Graz Stadtpark,doğa,47.073787,15.444692,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+476,86,Kaiser-Josef-Markt,yemek,47.068538,15.446642,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+477,86,Bermuda Üçgeni,gece_hayati,47.071212,15.440405,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+478,85,Hallstatt Tuz Madeni,tarih,47.562023,13.639272,150,46,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+479,85,Hallstatt Skywalk,doğa,47.561204,13.643534,45,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+480,85,Kemik Evi (Beinhaus),tarih,47.563638,13.648688,20,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+481,85,Hallstatt Kartpostal Manzarası,doğa,47.564594,13.649947,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+482,85,Dachstein Buz Mağarası,doğa,47.534901,13.718708,180,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+483,84,Innsbruck Hofburg,tarih,47.268864,11.394899,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+484,84,Ambras Şatosu,tarih,47.256643,11.435199,120,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+485,84,Maria-Theresien-Straße,tarih,47.266117,11.393969,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+486,84,Hofkirche,tarih,47.268206,11.395262,45,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+487,84,Mariahilf Renkli Evleri,tarih,47.268037,11.38887,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+488,84,Hofgarten,doğa,47.271399,11.397144,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+489,84,Alpenzoo,doğa,47.281727,11.397571,120,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+490,84,Markthalle Innsbruck,yemek,47.267186,11.389599,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+491,87,Lentos Sanat Müzesi,tarih,48.308599,14.288895,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+492,87,Pöstlingberg,doğa,48.32402,14.258301,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+493,87,Linz Hauptplatz,tarih,48.305761,14.286796,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+494,87,Yeni Katedral (Mariendom),tarih,48.30025,14.28609,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+495,87,Linz Kalesi Müzesi,tarih,48.30535,14.282833,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+496,87,Donaupark,doğa,48.312533,14.293933,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+497,87,Linz Eski Şehir Barları,gece_hayati,48.30501,14.2845,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+498,87,Café Jindrak,yemek,48.301501,14.286998,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+499,83,Salzburg Katedrali,tarih,47.797846,13.046623,45,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+500,83,Mozart'ın Yaşadığı Ev,tarih,47.802651,13.043771,60,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+501,83,Mönchsberg,doğa,47.798989,13.03693,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+502,83,Augustiner Bräu,gece_hayati,47.805414,13.033841,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+503,83,Residenzplatz,tarih,47.798523,13.046155,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+504,83,St. Peter Mezarlığı ve Katakomplar,tarih,47.796722,13.045453,30,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+505,88,Dürnstein Kalesi Kalıntıları,tarih,48.397821,15.521923,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+506,88,Dürnstein Manastırı,tarih,48.395333,15.519052,45,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+507,88,Spitz Bağ Yolu,doğa,48.360756,15.413391,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+508,88,Weißenkirchen Şarap Evleri,yemek,48.397251,15.46957,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+509,88,Aggstein Kalesi,tarih,48.313924,15.421627,90,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+510,88,Göttweig Manastırı,tarih,48.366504,15.612362,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+511,35,Anvers Katedrali,tarih,51.22029,4.401356,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+512,35,Het Steen,tarih,51.222767,4.397418,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+513,35,Plantin-Moretus Müzesi,tarih,51.218496,4.39816,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+514,35,Elmas Mahallesi,tarih,51.214427,4.417644,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+515,35,KMSKA Kraliyet Güzel Sanatlar Müzesi,tarih,51.208593,4.394631,120,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+516,35,Vlaeykensgang,tarih,51.220176,4.39935,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+517,35,Het Zuid,gece_hayati,51.210367,4.39744,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+518,35,Anvers Hayvanat Bahçesi,doğa,51.21644,4.42342,150,30,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+519,33,Kutsal Kan Bazilikası,tarih,51.208127,3.226703,30,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+520,33,Burg Meydanı,tarih,51.208818,3.226851,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+521,33,Groeningemuseum,tarih,51.205873,3.225787,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+522,33,Brugge Meryem Ana Kilisesi,tarih,51.204629,3.224481,45,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+523,33,De Halve Maan Bira Fabrikası,yemek,51.202158,3.223934,60,18,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+524,33,Brugge Yel Değirmenleri,doğa,51.215483,3.238111,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+525,37,Dinant Notre-Dame Kilisesi,tarih,50.2611,4.912406,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+526,37,Bayard Kayası,doğa,50.244627,4.921119,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+527,37,Maison Leffe,yemek,50.257072,4.911015,60,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+528,37,La Merveilleuse Mağarası,doğa,50.254473,4.904339,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+529,37,Adolphe Sax Evi,tarih,50.261775,4.911163,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+530,37,Meuse Nehri Tekne Turu,doğa,50.25929,4.912389,45,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+531,34,Gent Belfort Kulesi,tarih,51.053629,3.724675,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+532,34,Vrijdagmarkt,tarih,51.057155,3.72617,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+533,34,STAM Şehir Müzesi,tarih,51.043967,3.717372,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+534,34,Gent Kanal Turu,doğa,51.054814,3.720771,45,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+535,34,Citadelpark,doğa,51.038131,3.718496,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+536,34,Overpoort,gece_hayati,51.039263,3.725897,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+537,34,Groot Vleeshuis,yemek,51.055916,3.721677,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+538,34,Werregarenstraat Grafiti Sokağı,tarih,51.05542,3.724629,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+539,36,Oude Markt,gece_hayati,50.878076,4.699425,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+540,36,Büyük Beginaj,tarih,50.871907,4.696091,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+541,36,Üniversite Kütüphanesi ve Kulesi,tarih,50.877997,4.70732,45,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+542,36,M Leuven Müzesi,tarih,50.878699,4.704757,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+543,36,Arenberg Kalesi ve Parkı,doğa,50.863333,4.683616,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+544,38,Namur Teleferiği,doğa,50.459803,4.862005,30,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+545,38,Félicien Rops Müzesi,tarih,50.463006,4.862587,60,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+546,38,Namur Eski Şehir,tarih,50.463158,4.867474,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+547,38,Grognon (Meuse ve Sambre Birleşimi),doğa,50.461428,4.869093,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+548,38,Namur Belfort Kulesi,tarih,50.463827,4.867073,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+549,38,Place du Marché aux Légumes,gece_hayati,50.46333,4.86457,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+550,14,Miroir d'eau,doğa,44.841691,-0.569083,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+551,14,Cité du Vin,yemek,44.862372,-0.550019,120,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+552,14,Saint-André Katedrali,tarih,44.837656,-0.577802,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+553,14,Grosse Cloche,tarih,44.835447,-0.571359,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+554,14,Saint-Pierre Mahallesi,gece_hayati,44.840669,-0.572041,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+555,14,Bassins des Lumières,tarih,44.870802,-0.561745,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+556,14,Jardin Public,doğa,44.848849,-0.577973,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+557,14,Marché des Capucins,yemek,44.830443,-0.567787,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+558,14,Grand Théâtre de Bordeaux,tarih,44.842624,-0.573675,45,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+559,11,Fourvière Bazilikası,tarih,45.762284,4.822588,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+560,11,Fourvière Antik Tiyatroları,tarih,45.75972,4.81972,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+561,11,Musée des Confluences,tarih,45.732678,4.818161,120,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+562,11,Place Bellecour,tarih,45.757516,4.831995,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+563,11,Croix-Rousse Mahallesi,tarih,45.774891,4.832079,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+564,11,Lyon Güzel Sanatlar Müzesi,tarih,45.766705,4.833645,120,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+565,11,Rue Mercière (Bouchon'lar),yemek,45.761665,4.83303,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+566,11,Rhône Kıyısı Barları,gece_hayati,45.756198,4.840321,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+567,12,MuCEM,tarih,43.296729,5.361026,120,11,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+568,12,Le Panier,tarih,43.299064,5.368027,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+569,12,If Şatosu,tarih,43.279856,5.325284,120,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+570,12,La Major Katedrali,tarih,43.29979,5.364938,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+571,12,Palais Longchamp,tarih,43.304237,5.394606,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+572,12,Cours Julien,gece_hayati,43.29435,5.38308,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+573,12,Vallon des Auffes,yemek,43.285132,5.352215,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+574,12,Corniche Kennedy,doğa,43.281395,5.351542,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+575,10,Vieux Nice,tarih,43.697183,7.27628,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+576,10,Matisse Müzesi,tarih,43.719445,7.275974,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+577,10,Marc Chagall Müzesi,tarih,43.709136,7.269527,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+578,10,Place Masséna,tarih,43.696949,7.270324,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+579,10,Promenade du Paillon,doğa,43.697411,7.27179,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+580,10,Nice Limanı (Port Lympia),yemek,43.694158,7.284552,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+581,10,Nice Rus Ortodoks Katedrali,tarih,43.703825,7.253886,45,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+582,10,Vieux Nice Barları,gece_hayati,43.696556,7.275143,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+583,13,Strazburg Katedrali,tarih,48.581888,7.751052,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+584,13,Palais Rohan,tarih,48.580967,7.752282,90,7.5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+585,13,Avrupa Parlamentosu,tarih,48.597476,7.769891,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+586,13,Ponts Couverts ve Barrage Vauban,tarih,48.579602,7.738,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+587,13,Parc de l'Orangerie,doğa,48.59173,7.774478,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+588,13,Batorama Tekne Turu,doğa,48.58022,7.752003,75,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+589,13,Place Kléber,tarih,48.583311,7.745962,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+590,13,Strazburg Winstub'ları,yemek,48.580242,7.749086,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+591,9,Trianon Bölgesi ve Kraliçe'nin Köyü,tarih,48.814914,2.109952,120,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+592,9,Büyük Kanal (Grand Canal),doğa,48.809658,2.101035,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+593,9,Versay Saint-Louis Katedrali,tarih,48.798288,2.124255,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+594,9,Versay Notre-Dame Pazarı,yemek,48.806446,2.131605,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+595,9,Potager du Roi,doğa,48.797812,2.120962,60,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+596,44,Delft Nieuwe Kerk,tarih,52.012288,4.360721,60,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+597,44,Delft Oude Kerk,tarih,52.012596,4.355906,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+598,44,Royal Delft,tarih,52.001492,4.366873,90,17.5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+599,44,Prinsenhof Müzesi,tarih,52.012365,4.354864,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+600,44,Vermeer Merkezi,tarih,52.012381,4.359436,60,11,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+601,44,Oostpoort,tarih,52.010872,4.368471,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+602,44,Delft Kanalları (Oude Delft),doğa,52.010587,4.356811,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+603,44,Beestenmarkt,gece_hayati,52.01147,4.36254,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+604,43,Sint-Bavokerk,tarih,52.381241,4.637871,45,4.5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+605,43,Teylers Müzesi,tarih,52.380353,4.640343,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+606,43,De Adriaan Yel Değirmeni,tarih,52.383791,4.642652,45,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+607,43,Corrie ten Boom Evi,tarih,52.382263,4.635411,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+608,43,Jopenkerk,yemek,52.381205,4.629816,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+609,43,Haarlemmerhout Parkı,doğa,52.367666,4.626029,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+610,41,Escher in Het Paleis,tarih,52.083416,4.314255,90,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+611,41,Barış Sarayı,tarih,52.08639,4.295627,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+612,41,Madurodam,tarih,52.099537,4.297384,120,23,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+613,41,Kunstmuseum Den Haag,tarih,52.089724,4.280729,120,19,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+614,41,Panorama Mesdag,tarih,52.08471,4.303282,45,13,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+615,41,Scheveningen İskelesi,gece_hayati,52.11778,4.280002,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+616,41,Haagse Bos,doğa,52.091155,4.33525,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+617,41,Lahey Grote Markt,yemek,52.075831,4.309116,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+618,45,Rijksmuseum van Oudheden,tarih,52.15844,4.485624,120,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+619,45,Naturalis,tarih,52.164915,4.472888,150,18,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+620,45,Burcht van Leiden,tarih,52.158993,4.492427,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+621,45,Molen de Valk,tarih,52.164469,4.48643,45,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+622,45,Pieterskerk,tarih,52.15762,4.487853,45,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+623,45,Rapenburg Kanalı,doğa,52.155998,4.487131,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+624,45,Leiden Pazarı,yemek,52.157228,4.492589,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+625,45,Lakenhal Müzesi,tarih,52.162986,4.487553,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+626,46,De Zwarte Tulp Müzesi,tarih,52.259003,4.5546,45,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+627,40,Euromast,gece_hayati,51.905405,4.466604,60,19,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+628,40,Depot Boijmans Van Beuningen,tarih,51.913953,4.471132,120,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+629,40,Delfshaven,tarih,51.908104,4.448373,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+630,40,Witte de Withstraat,gece_hayati,51.915524,4.476784,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+631,40,Fenix Göç Müzesi,tarih,51.90209,4.484315,90,18,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+632,40,Het Park,doğa,51.906157,4.470372,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+633,40,Spido Liman Turu,doğa,51.910587,4.482594,75,18,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+634,42,Centraal Museum,tarih,52.083612,5.125664,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+635,42,Rietveld Schröder Evi,tarih,52.08533,5.147575,60,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+636,42,Speelklok Müzesi,tarih,52.090728,5.119413,60,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+637,42,Utrecht Kanal Turu,doğa,52.09323,5.116708,60,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+638,42,Wilhelminapark,doğa,52.088341,5.140572,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+639,42,Neude Meydanı,gece_hayati,52.093173,5.118646,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+640,42,Domplein,tarih,52.090619,5.121749,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+641,47,Zaans Museum,tarih,52.473524,4.822378,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+642,47,Çar Petro Evi,tarih,52.437327,4.823418,30,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+643,47,Inntel Hotel Cephesi,tarih,52.438095,4.81594,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+644,79,Nubya Köyü (Gharb Soheil),tarih,24.057682,32.860194,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+645,79,Asvan Yüksek Barajı,tarih,23.97041,32.874896,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+646,79,Bitmemiş Dikilitaş,tarih,24.076912,32.895412,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+647,79,Fil Adası (Elephantine),tarih,24.091055,32.890111,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+648,79,Nubya Müzesi,tarih,24.079486,32.889153,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+649,79,Nil'de Felucca Turu,doğa,24.092829,32.896395,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+650,79,Asvan Çarşısı,yemek,24.097844,32.901172,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+651,76,Eğri Piramit,tarih,29.790236,31.209468,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+652,76,Kara Piramit (III. Amenemhat),tarih,29.791737,31.223906,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+653,74,Panorama Noktası (Gize),doğa,29.966465,31.127918,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+654,74,Keops Piramidi İç Ziyaret,tarih,29.979165,31.134213,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+655,77,Pompey Sütunu (Serapeum),tarih,31.181943,29.896521,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+656,77,Kom el-Şukafa Katakombları,tarih,31.178393,29.893048,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+657,77,İskenderiye Ulusal Müzesi,tarih,31.20114,29.913147,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+658,77,İskenderiye Kordonu (Corniche),doğa,31.201005,29.899385,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+659,77,Ebu'l Abbas el-Mursi Camii,tarih,31.20556,29.88222,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+660,77,Enfuşi Balık Restoranları,yemek,31.210002,29.880023,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+661,77,Stanley Köprüsü,doğa,31.235904,29.949761,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+662,78,Memnon Kolosları,tarih,25.720495,32.610441,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+663,78,Medinet Habu,tarih,25.719966,32.600735,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+664,78,Kraliçeler Vadisi,tarih,25.727717,32.592758,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+665,78,Luksor Müzesi,tarih,25.707663,32.644489,90,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+666,78,Mumyalama Müzesi,tarih,25.702534,32.63988,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+667,78,Luksor Çarşısı,yemek,25.698041,32.646549,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+668,78,Deir el-Medina,tarih,25.728378,32.601044,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+669,75,İmhotep Müzesi,tarih,29.869834,31.224846,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+670,75,Sakkara Serapeumu,tarih,29.876,31.21,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+671,75,Unas Piramidi,tarih,29.868188,31.214935,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+672,75,Mereruka Mastabası,tarih,29.875799,31.221203,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+673,81,Naama Koyu,gece_hayati,27.913257,34.32666,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+674,81,Şarm Eski Pazarı,yemek,27.865955,34.294841,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+675,81,SOHO Meydanı,gece_hayati,27.962728,34.393915,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+676,81,Ras Um Sid Mercan Resifi,doğa,27.848231,34.310403,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+677,81,Sahabe Camii,tarih,27.866571,34.295213,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+678,81,Shark's Bay,doğa,27.951153,34.381165,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+679,62,Braga Katedrali,tarih,41.550001,-8.426995,60,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+680,62,Sameiro Tapınağı,tarih,41.541816,-8.369537,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+681,62,Jardim de Santa Bárbara,doğa,41.551381,-8.4259,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+682,62,Raio Sarayı,tarih,41.548339,-8.422712,45,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+683,62,Arco da Porta Nova,tarih,41.550227,-8.429325,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+684,62,Praça da República (Braga),tarih,41.551305,-8.42297,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+685,62,Biscainhos Müzesi,tarih,41.551191,-8.429739,60,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+686,62,Rua do Souto,yemek,41.550586,-8.426007,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+687,61,Eski Katedral (Sé Velha),tarih,40.208776,-8.426998,45,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+688,61,Santa Cruz Manastırı,tarih,40.211211,-8.428131,45,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+689,61,Machado de Castro Müzesi,tarih,40.209086,-8.425655,90,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+690,61,Quinta das Lágrimas,doğa,40.198792,-8.43369,60,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+691,61,Coimbra Botanik Bahçesi,doğa,40.2035,-8.423403,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+692,61,Portugal dos Pequenitos,tarih,40.20197,-8.434243,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+693,61,Fado ao Centro,gece_hayati,40.208865,-8.428396,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+694,65,Faro Eski Şehir,tarih,37.013282,-7.935226,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+695,65,Kemik Şapeli (Igreja do Carmo),tarih,37.020237,-7.934747,30,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+696,65,Arco da Vila,tarih,37.014661,-7.934822,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+697,65,Praia de Faro,doğa,37.003139,-7.98599,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+698,65,Faro Marinası,yemek,37.01524,-7.935371,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+699,65,Faro Belediye Müzesi,tarih,37.012948,-7.933838,60,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+700,65,Rua Conselheiro Bivar,gece_hayati,37.01722,-7.935937,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+701,64,Ponta da Piedade,doğa,37.079195,-8.667784,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+702,64,Praia Dona Ana,doğa,37.091328,-8.669499,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+703,64,Lagos Eski Şehir,tarih,37.102772,-8.673283,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+704,64,Forte da Ponta da Bandeira,tarih,37.098999,-8.668507,30,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+705,64,Igreja de Santo António (Lagos),tarih,37.099588,-8.671327,30,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+706,64,Meia Praia,doğa,37.109745,-8.660199,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+707,64,Rua 25 de Abril,gece_hayati,37.101912,-8.672271,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+708,64,Lagos Mağara Tekne Turu,doğa,37.109881,-8.674823,90,25,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+709,60,Clérigos Kulesi,tarih,41.145655,-8.614627,60,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+710,60,Porto Katedrali,tarih,41.142799,-8.611206,45,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+711,60,Vila Nova de Gaia Şarap Mahzenleri,yemek,41.137859,-8.619301,90,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+712,60,Serralves Müzesi,tarih,41.159132,-8.659406,150,25,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+713,60,Foz do Douro,doğa,41.148298,-8.67102,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+714,63,Kemik Şapeli (Capela dos Ossos),tarih,38.568753,-7.908371,45,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+715,63,Évora Katedrali,tarih,38.571738,-7.906721,60,4.5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+716,63,Praça do Giraldo,tarih,38.571051,-7.909676,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+717,63,Évora Su Kemeri,tarih,38.57537,-7.911951,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+718,63,Almendres Kromleki,tarih,38.557498,-8.061173,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+719,63,Évora Halk Bahçesi,doğa,38.567271,-7.908754,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+720,59,Sintra Ulusal Sarayı,tarih,38.797772,-9.390826,60,13,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+721,59,Cabo da Roca,doğa,38.780904,-9.499416,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+722,59,Piriquita (Sintra tatlıları),yemek,38.796268,-9.390763,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+723,59,Capuchos Manastırı,tarih,38.78434,-9.43818,60,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+724,58,Gulbenkian Müzesi,tarih,38.737823,-9.153515,120,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+725,58,Santa Justa Asansörü,tarih,38.712117,-9.139375,30,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+726,58,Miradouro da Senhora do Monte,doğa,38.719078,-9.132911,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+727,58,Lizbon Okyanus Akvaryumu,doğa,38.76352,-9.093716,150,25,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+728,58,MAAT,tarih,38.695934,-9.193624,90,11,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+729,72,Casco Viejo (Yedi Sokak),tarih,43.260011,-2.92265,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+730,72,Bilbao Güzel Sanatlar Müzesi,tarih,43.265459,-2.938101,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+731,72,Artxanda Füniküleri,doğa,43.271271,-2.922493,60,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+732,72,Mercado de la Ribera,yemek,43.255551,-2.924343,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+733,72,Zubizuri Köprüsü,tarih,43.266076,-2.928537,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+734,72,Vizcaya Köprüsü,tarih,43.32321,-3.017131,60,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+735,72,Plaza Nueva (Pintxo Barları),gece_hayati,43.259014,-2.922689,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+736,72,Bilbao Santiago Katedrali,tarih,43.257209,-2.923702,30,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+737,69,Mirador de San Nicolás,doğa,37.181041,-3.592662,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+738,69,Granada Katedrali,tarih,37.17646,-3.599214,60,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+739,69,Sacromonte,tarih,37.181872,-3.58499,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+740,69,Calle Calderería (Çay Evleri),yemek,37.177857,-3.596947,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+741,69,Carrera del Darro,tarih,37.178578,-3.591995,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+742,67,Reina Sofía Müzesi,tarih,40.408049,-3.694422,120,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+743,67,Thyssen-Bornemisza Müzesi,tarih,40.416041,-3.694925,120,14,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+744,67,Puerta del Sol,tarih,40.416863,-3.703876,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+745,67,Templo de Debod,tarih,40.424037,-3.717725,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+746,67,Gran Vía,gece_hayati,40.421304,-3.707558,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+747,67,Almudena Katedrali,tarih,40.415711,-3.714589,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+748,71,Gibralfaro Kalesi,tarih,36.72339,-4.411821,60,3.5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+749,71,Picasso Müzesi (Málaga),tarih,36.721551,-4.418282,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+750,71,Málaga Katedrali,tarih,36.720179,-4.419405,60,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+751,71,Málaga Roma Tiyatrosu,tarih,36.721273,-4.416831,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+752,71,Mercado Atarazanas,yemek,36.718408,-4.424061,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+753,71,La Malagueta Plajı,doğa,36.716444,-4.410939,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+754,71,Muelle Uno,gece_hayati,36.715993,-4.413804,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+755,71,La Concepción Botanik Bahçesi,doğa,36.762463,-4.426552,90,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+756,68,Metropol Parasol (Las Setas),tarih,37.393119,-5.991853,45,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+757,68,Santa Cruz Mahallesi,tarih,37.385192,-5.988455,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+758,68,Torre del Oro,tarih,37.382403,-5.996316,30,3,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+759,68,Casa de Pilatos,tarih,37.390239,-5.987249,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+760,68,María Luisa Parkı,doğa,37.374771,-5.988794,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+761,68,Sevilla Flamenko Gösterisi,gece_hayati,37.388949,-5.991133,90,30,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+762,68,Alameda de Hércules,gece_hayati,37.398884,-5.993736,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+763,70,Valensiya Katedrali,tarih,39.475568,-0.375113,60,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+764,70,La Lonja de la Seda,tarih,39.474432,-0.37826,45,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+765,70,Barrio del Carmen,gece_hayati,39.476196,-0.38018,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+766,70,Malvarrosa Plajı,doğa,39.47939,-0.32372,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+767,70,Torres de Serranos,tarih,39.479281,-0.376174,30,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+768,70,Albufera Doğal Parkı,doğa,39.311598,-0.317681,150,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+769,70,Plaza de la Virgen,tarih,39.476387,-0.375281,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+770,53,Bern Katedrali (Münster),tarih,46.947238,7.451579,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+771,53,Federal Meclis Binası,tarih,46.946488,7.444332,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+772,53,Ayı Parkı (BärenPark),doğa,46.947682,7.459185,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+773,53,Einstein Evi,tarih,46.947674,7.449971,45,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+774,53,Zentrum Paul Klee,tarih,46.949066,7.474291,120,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+775,53,Aare Nehri Kıyısı (Marzili),doğa,46.943578,7.442853,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+776,53,Bern Tarih Müzesi,tarih,46.942968,7.44887,120,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+777,53,Gurten,doğa,46.917291,7.443774,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+778,54,Birleşmiş Milletler Cenevre Ofisi,tarih,46.228251,6.142463,90,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+779,54,Kırık Sandalye,tarih,46.222804,6.138849,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+780,54,Patek Philippe Müzesi,tarih,46.1984,6.138267,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+781,54,Reformasyon Duvarı,tarih,46.200153,6.145909,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+782,54,Carouge,yemek,46.184116,6.140817,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+783,54,Kızılhaç Müzesi,tarih,46.227404,6.136791,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+784,54,Bains des Pâquis,doğa,46.210101,6.153699,60,2,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+785,54,Bourg-de-Four Meydanı,gece_hayati,46.200323,6.149137,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+786,51,Grindelwald Buzul Kanyonu,doğa,46.612259,8.049473,60,19,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+787,51,Männlichen,doğa,46.61814,7.93804,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+788,51,Grindelwald Köy Merkezi,yemek,46.624127,8.035721,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+789,51,Kleine Scheidegg,doğa,46.585173,7.96107,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+790,51,Jungfraujoch,doğa,46.547579,7.978974,240,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+791,51,Grindelwald Kilisesi,tarih,46.625107,8.046196,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+792,50,Höheweg,yemek,46.686649,7.85826,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+793,50,Unspunnen Kalesi Kalıntıları,tarih,46.668659,7.857369,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+794,50,Iseltwald (Brienz Gölü),doğa,46.71046,7.963457,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+795,50,Thun Gölü Tekne Turu,doğa,46.682837,7.850792,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+796,50,Schynige Platte,doğa,46.652085,7.911367,180,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+797,50,Casino Kursaal Interlaken,gece_hayati,46.687994,7.858629,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+798,50,St. Beatus Mağaraları,doğa,46.684671,7.782307,90,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+799,52,Mürren,doğa,46.55914,7.892879,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+800,52,Wengen,doğa,46.605441,7.921724,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+801,52,Schilthorn (Piz Gloria),doğa,46.557282,7.835174,180,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+802,52,Lauterbrunnen Köyü,tarih,46.593904,7.907802,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+803,55,Lozan Katedrali,tarih,46.522581,6.635363,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+804,55,Ouchy,doğa,46.50685,6.625219,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+805,55,Place de la Palud,tarih,46.521916,6.632976,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+806,55,Collection de l'Art Brut,tarih,46.527316,6.624692,90,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+807,55,Plateforme 10 (MCBA),tarih,46.517914,6.625336,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+808,55,Lavaux Bağ Terasları,doğa,46.474905,6.777427,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+809,55,Flon Mahallesi,gece_hayati,46.520861,6.629986,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+810,49,Musegg Surları,tarih,47.054686,8.305611,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+811,49,Pilatus Dağı,doğa,46.979371,8.255084,240,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+812,49,Luzern Cizvit Kilisesi,tarih,47.050438,8.305149,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+813,49,Rosengart Koleksiyonu,tarih,47.049685,8.307317,90,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+814,49,KKL Luzern,tarih,47.050297,8.312112,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+815,49,Weinmarkt (Luzern Eski Şehir),yemek,47.052009,8.304816,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+816,49,Rigi Dağı,doğa,47.055841,8.484077,240,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+817,49,Spreuerbrücke,tarih,47.05187,8.301695,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+818,56,Freddie Mercury Heykeli,tarih,46.432755,6.909514,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+819,56,Montreux Göl Kıyısı Yürüyüşü,doğa,46.430629,6.909012,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+820,56,Queen Studio Experience,tarih,46.429668,6.912032,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+821,56,Rochers-de-Naye,doğa,46.431819,6.976051,180,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+822,56,Montreux Eski Şehir,tarih,46.434009,6.915441,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+823,56,Chaplin's World (Vevey),tarih,46.475808,6.852167,150,30,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+824,57,Matterhorn Glacier Paradise,doğa,45.93836,7.729889,240,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+825,57,Sunnegga ve Leisee,doğa,46.014973,7.772679,150,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+826,57,Hinterdorf (Eski Ahşap Evler),tarih,46.020854,7.747613,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+827,57,Zermatt Bahnhofstrasse,yemek,46.021437,7.746917,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+828,57,Gorner Boğazı,doğa,46.008822,7.739102,60,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+829,57,5 Göl Yürüyüşü (5-Seenweg),doğa,46.013441,7.800383,210,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+830,57,Kirchbrücke (Matterhorn Manzarası),doğa,46.018912,7.748057,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+831,48,Fraumünster,tarih,47.369715,8.5412,30,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+832,48,Kunsthaus Zürih,tarih,47.370224,8.54798,150,24,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+833,48,İsviçre Ulusal Müzesi,tarih,47.37924,8.540702,120,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+834,48,Niederdorf,gece_hayati,47.375951,8.544031,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+835,48,Lindt Çikolata Evi,yemek,47.318466,8.5509,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,CHF,ucretli,,TAHMIN
+836,23,Como Katedrali,tarih,45.811768,9.083662,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+837,23,Brunate Füniküleri,doğa,45.818822,9.095308,90,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+838,23,Villa Olmo,tarih,45.818883,9.06536,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+839,23,Bellagio,tarih,45.987255,9.2613,180,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+840,23,Villa del Balbianello,tarih,45.965088,9.202502,90,25,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+841,23,Varenna,tarih,46.009979,9.283159,150,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+842,23,Piazza Cavour (Como),yemek,45.813036,9.080969,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+843,23,Tempio Voltiano,tarih,45.814832,9.075253,45,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+844,16,Accademia Galerisi (Davut),tarih,43.776917,11.258758,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+845,16,Pitti Sarayı,tarih,43.765281,11.250257,150,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+846,16,Boboli Bahçeleri,doğa,43.763278,11.249899,90,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+847,16,Santa Croce Bazilikası,tarih,43.768365,11.26302,60,10,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+848,16,Mercato Centrale,yemek,43.776546,11.254085,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+849,16,Santo Spirito Meydanı,gece_hayati,43.766735,11.247722,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+850,18,Son Akşam Yemeği (Santa Maria delle Grazie),tarih,45.46583,9.17111,45,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+851,18,Sforza Kalesi,tarih,45.470301,9.178091,90,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+852,18,Brera Pinakoteği,tarih,45.472242,9.188407,120,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+853,18,Brera Mahallesi,yemek,45.471842,9.184822,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+854,18,Scala Tiyatrosu Müzesi,tarih,45.467311,9.189258,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+855,18,Sempione Parkı,doğa,45.472996,9.176967,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+856,18,Corso Como,gece_hayati,45.481743,9.187247,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+857,18,Bosco Verticale,tarih,45.485611,9.1904,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+858,20,Napoli Ulusal Arkeoloji Müzesi,tarih,40.853606,14.25115,150,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+859,20,Napoli Yeraltı (Napoli Sotterranea),tarih,40.851079,14.256847,90,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+860,20,Castel dell'Ovo,tarih,40.827742,14.248029,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+861,20,Sansevero Şapeli,tarih,40.849299,14.254933,45,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+862,20,Castel Nuovo,tarih,40.838317,14.253731,60,6,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+863,20,Via dei Tribunali Pizzacıları,yemek,40.851814,14.259766,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+864,20,Lungomare Caracciolo,doğa,40.831929,14.237495,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+865,20,Piazza Bellini,gece_hayati,40.84994,14.252176,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+866,20,Capodimonte Müzesi,tarih,40.867031,14.250875,120,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+867,19,Pisa Katedrali,tarih,43.723283,10.395728,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+868,19,Pisa Vaftizhanesi,tarih,43.723254,10.394198,30,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+869,19,Camposanto,tarih,43.724016,10.395686,45,7,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+870,19,Piazza dei Cavalieri,tarih,43.719462,10.400091,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+871,19,Borgo Stretto,yemek,43.717426,10.402247,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+872,19,Arno Kıyısı (Lungarno),doğa,43.715627,10.404441,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+873,19,Santa Maria della Spina,tarih,43.715221,10.396668,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+874,21,Pompeii Forumu,tarih,40.749329,14.484851,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+875,21,Gizemler Villası,tarih,40.753722,14.477477,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+876,21,Pompeii Büyük Tiyatrosu,tarih,40.748824,14.488203,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+877,21,Pompeii Amfitiyatrosu,tarih,40.751257,14.494726,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+878,21,Vezüv Yanardağı,doğa,40.821396,14.426197,180,13,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+879,22,Piazza Tasso,tarih,40.626171,14.375812,20,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+880,22,Villa Comunale Sorrento,doğa,40.628089,14.372841,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+881,22,Bagni della Regina Giovanna,doğa,40.634182,14.351209,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+882,22,Sorrento Katedrali,tarih,40.625208,14.372733,30,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+883,22,Vallone dei Mulini,doğa,40.6249,14.376265,15,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+884,22,Limoncello Atölyesi,yemek,40.625724,14.373836,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+885,22,Capri Adası,doğa,40.556482,14.238162,300,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+886,22,Positano (Amalfi Kıyısı),doğa,40.628658,14.485496,240,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+887,17,Murano,tarih,45.45846,12.352971,150,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+888,17,Burano,tarih,45.485356,12.417538,150,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+889,17,Accademia Galerisi (Venedik),tarih,45.431366,12.328092,120,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+890,17,Peggy Guggenheim Koleksiyonu,tarih,45.430802,12.331541,90,18,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+891,17,San Giorgio Maggiore Kulesi,tarih,45.429389,12.343279,45,8,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+892,17,Rialto Pazarı,yemek,45.439637,12.334522,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+893,17,Campo Santa Margherita,gece_hayati,45.434293,12.323715,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+894,15,Vatikan Müzeleri ve Sistina Şapeli,tarih,41.906244,12.452743,180,20,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+895,15,Aziz Petrus Bazilikası,tarih,41.902157,12.45371,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+896,15,Castel Sant'Angelo,tarih,41.903118,12.466343,90,16,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+897,15,Campo de' Fiori,yemek,41.895577,12.472159,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+898,15,Borghese Galerisi,tarih,41.914113,12.492105,120,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+899,15,Monti Mahallesi,gece_hayati,41.894897,12.490882,120,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+900,66,Montjuïc Kalesi,tarih,41.363376,2.166144,90,5,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+901,66,Sihirli Çeşme (Font Màgica),gece_hayati,41.371156,2.151739,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+902,66,Picasso Müzesi (Barselona),tarih,41.385104,2.181201,120,15,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+903,66,Bunkers del Carmel,doğa,41.419392,2.161697,60,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+904,66,Palau de la Música Catalana,tarih,41.387584,2.175232,60,22,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+905,66,Barselona Katedrali,tarih,41.38393,2.176554,45,9,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+906,73,İbn Tulun Camii,tarih,30.028714,31.250247,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+907,73,Mısır Medeniyeti Ulusal Müzesi,tarih,30.007606,31.248363,120,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+908,73,Kahire Kulesi,gece_hayati,30.046014,31.224313,45,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+909,73,Sultan Hasan Camii,tarih,30.032409,31.256236,60,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+910,73,Bab Zuweyla,tarih,30.042793,31.257874,30,,ek_yer_2026_12,,,,arastirilacak,,TAHMIN
+911,32,Saint-Michel Katedrali,tarih,50.84778,4.36028,45,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+912,32,Parlamentarium,tarih,50.840089,4.374328,90,0,ek_yer_2026_12,,,,ucretsiz,,TAHMIN
+913,32,Horta Müzesi,tarih,50.824099,4.35538,60,12,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN
+914,32,Belçika Çizgi Roman Merkezi,tarih,50.851249,4.360178,90,13,ek_yer_2026_12,,tahmin - resmi siteden dogrulanmali,EUR,ucretli,,TAHMIN

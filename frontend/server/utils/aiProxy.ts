@@ -17,7 +17,7 @@ export async function aiProxy(event: H3Event, yol: string, method: 'GET' | 'POST
     return await $fetch(`${target}/ai/${yol}`, {
       method,
       body: method === 'POST' ? await readBody(event) : undefined,
-      headers: { cookie: `voyage_session=${encodeURIComponent(token)}` },
+      headers: { ...istemciBasligi(event), cookie: `voyage_session=${encodeURIComponent(token)}` },
       // LLM cevabı sürebilir; yoğunlukta yedek modele geçiş dahil
       timeout: 45000,
       retry: 0

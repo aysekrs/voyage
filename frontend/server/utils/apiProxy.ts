@@ -25,7 +25,10 @@ export async function apiProxy(
     return await $fetch(`${target}${yol}`, {
       method,
       body: method === 'POST' || method === 'PUT' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
-      headers: token ? { cookie: `voyage_session=${encodeURIComponent(token)}` } : {},
+      headers: {
+        ...istemciBasligi(event),
+        ...(token ? { cookie: `voyage_session=${encodeURIComponent(token)}` } : {})
+      },
       timeout: 15000,
       retry: 0
     })

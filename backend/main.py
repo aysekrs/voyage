@@ -1,7 +1,7 @@
 from fastapi.middleware.cors import CORSMiddleware
 """VoyageAI Week 2: FastAPI auth MVP, separate from legacy Nuxt/Nitro handlers."""
 from email.utils import formataddr
-import os, secrets, hashlib, hmac, smtplib
+import os, secrets, hashlib, hmac, smtplib, ipaddress
 from external_api import router as external_router
 from email.message import EmailMessage
 from datetime import datetime, timedelta, timezone
@@ -99,11 +99,37 @@ class HesapSil(BaseModel):
     sifre: str
 
 
+def _ic_ag_mi(adres: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(adres)
+    except ValueError:
+        return False
+    return ip.is_loopback or ip.is_private
+
+
+def istemci_ip(request: Request) -> str:
+    """İsteği atan tarayıcının IP adresi (istek sınırı için).
+
+    8. hafta: bütün istekler Nuxt üzerinden geldiği için request.client her zaman
+    Nuxt'un adresiydi; bir kişi sınırı doldurunca herkes kilitleniyordu. Nuxt asıl
+    adresi X-Voyage-Client-IP başlığıyla iletir. Başlığa sadece istek iç ağdan
+    (aynı bilgisayar ya da Docker ağı, yani Nuxt) geldiyse güvenilir; dışarıdan
+    gelen biri bu başlığı yazarak sınırı atlatamaz. X-Forwarded-For'a hiç güvenilmez."""
+    dogrudan = request.client.host if request.client else "unknown"
+    vekil = request.headers.get("x-voyage-client-ip", "").strip()
+    if vekil and _ic_ag_mi(dogrudan):
+        try:
+            return str(ipaddress.ip_address(vekil))
+        except ValueError:
+            pass
+    return dogrudan
+
+
 def enforce_rate_limit(request: Request, action: str, email: str | None = None,
                        ip_limit: int = 30, account_limit: int = 10,
                        window_seconds: int = 60):
     """Database-backed fixed-window limits; do not trust X-Forwarded-For from clients."""
-    ip = request.client.host if request.client else "unknown"
+    ip = istemci_ip(request)
     identities = [(f"{action}:ip:{ip}", ip_limit)]
     if email:
         # Hash personal identifiers instead of storing raw email in the limiter table.
