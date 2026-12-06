@@ -60,6 +60,8 @@ def _yerleri_oku(destination_id: int, include_candidates: bool):
         sayac = {"koordinatsiz": 0, "suresiz": 0, "aday": 0}
         uygun = []
         for yer in yerler:
+            if yer.fiyat_turu == "kapali":
+                continue  # kalıcı olarak kapanmış yer (ör. Paris AP-HP müzesi)
             lat, lon = yer.enlem, yer.boylam
             gecerli = lat is not None and lon is not None and -90 <= lat <= 90 and -180 <= lon <= 180
             aday_mi = False

@@ -1,0 +1,83 @@
+sehir,ad,sorgu,enlem,boylam,yaricap_derece,ulke
+Trabzon,Boztepe Seyir Terası,Boztepe Volkan Konak Seyir Terası,40.9963,39.7366,0.03,tr
+Trabzon,Boztepe Seyir Terası,Boztepe Parkı,40.9963,39.7366,0.03,tr
+Trabzon,Boztepe Seyir Terası,Boztepe Seyir Terası,40.9963,39.7366,0.03,tr
+Trabzon,Trabzon Kalesi (Ortahisar),Ortahisar Kalesi,41.0030,39.7180,0.03,tr
+Trabzon,Trabzon Kalesi (Ortahisar),Trabzon Kalesi,41.0030,39.7180,0.03,tr
+Trabzon,Trabzon Kalesi (Ortahisar),Zağnos Burcu,41.0030,39.7180,0.03,tr
+Antalya,Kaleiçi Yat Limanı,Kaleiçi Marina,36.8840,30.7040,0.03,tr
+Antalya,Kaleiçi Yat Limanı,Yat Limanı,36.8840,30.7040,0.03,tr
+Antalya,Kaleiçi Yat Limanı,Kaleiçi Limanı,36.8840,30.7040,0.03,tr
+Gaziantep,Emine Göğüş Mutfak Müzesi,Mutfak Müzesi,37.0650,37.3810,0.03,tr
+Gaziantep,Emine Göğüş Mutfak Müzesi,Emine Göğüş,37.0650,37.3810,0.03,tr
+İzmir,Bostanlı Sahili,Bostanlı İskelesi,38.4600,27.0960,0.03,tr
+İzmir,Bostanlı Sahili,Bostanlı Sahil,38.4600,27.0960,0.03,tr
+Hallstatt,Hallstatt Skywalk,Welterbeblick,47.5640,13.6430,0.03,at
+Hallstatt,Hallstatt Skywalk,Skywalk,47.5640,13.6430,0.03,at
+Hallstatt,Hallstatt Skywalk,Rudolfsturm,47.5640,13.6430,0.03,at
+Hallstatt,Hallstatt Kartpostal Manzarası,Hallstatt Viewpoint,47.5585,13.6475,0.02,at
+Hallstatt,Hallstatt Kartpostal Manzarası,Aussichtspunkt,47.5585,13.6475,0.02,at
+Leuven,M Leuven Müzesi,Museum M,50.8770,4.7020,0.03,be
+Leuven,M Leuven Müzesi,M Museum Leuven,50.8770,4.7020,0.03,be
+Leuven,M Leuven Müzesi,Leopold Vanderkelenstraat 28,50.8770,4.7020,0.03,be
+Leuven,Arenberg Kalesi ve Parkı,Arenbergkasteel,50.8630,4.6830,0.03,be
+Leuven,Arenberg Kalesi ve Parkı,Kasteel Arenberg,50.8630,4.6830,0.03,be
+Leuven,Arenberg Kalesi ve Parkı,Arenbergpark,50.8630,4.6830,0.03,be
+Nice,Marc Chagall Müzesi,Musée Marc Chagall,43.7090,7.2690,0.03,fr
+Nice,Marc Chagall Müzesi,Musée National Message Biblique Marc Chagall,43.7090,7.2690,0.03,fr
+Nice,Marc Chagall Müzesi,Chagall,43.7090,7.2690,0.03,fr
+Haarlem,De Adriaan Yel Değirmeni,De Adriaan,52.3838,4.6427,0.03,nl
+Haarlem,De Adriaan Yel Değirmeni,Molen Adriaan,52.3838,4.6427,0.03,nl
+Haarlem,Corrie ten Boom Evi,Corrie ten Boom,52.3820,4.6365,0.03,nl
+Haarlem,Corrie ten Boom Evi,Barteljorisstraat 19,52.3820,4.6365,0.03,nl
+Leiden,Molen de Valk,Molenmuseum De Valk,52.1620,4.4870,0.03,nl
+Leiden,Molen de Valk,De Valk,52.1620,4.4870,0.03,nl
+Leiden,Molen de Valk,2e Binnenvestgracht 1,52.1620,4.4870,0.03,nl
+Sakkara,Mereruka Mastabası,Mereruka,29.8755,31.2225,0.05,eg
+Sakkara,Mereruka Mastabası,مصطبة مري روكا,29.8755,31.2225,0.05,eg
+Sakkara,Mereruka Mastabası,Mastaba of Mereruka,29.8755,31.2225,0.05,eg
+Coimbra,Machado de Castro Müzesi,Museu Machado de Castro,40.2088,-8.4255,0.03,pt
+Coimbra,Machado de Castro Müzesi,Museu Nacional Machado de Castro,40.2088,-8.4255,0.03,pt
+Coimbra,Machado de Castro Müzesi,Machado de Castro,40.2088,-8.4255,0.03,pt
+Faro,Faro Katedrali,Sé Catedral de Faro,37.0130,-7.9350,0.02,pt
+Faro,Faro Katedrali,Igreja de Santa Maria,37.0130,-7.9350,0.02,pt
+Faro,Faro Katedrali,Sé de Faro,37.0130,-7.9350,0.02,pt
+Bilbao,Casco Viejo (Yedi Sokak),Casco Viejo,43.2575,-2.9235,0.03,es
+Bilbao,Casco Viejo (Yedi Sokak),Zazpi Kaleak,43.2575,-2.9235,0.03,es
+Bilbao,Casco Viejo (Yedi Sokak),Alde Zaharra,43.2575,-2.9235,0.03,es
+Roma,Aziz Petrus Bazilikası,Basilica di San Pietro,41.9022,12.4539,0.03,"va,it"
+Roma,Aziz Petrus Bazilikası,Basilica Papale di San Pietro in Vaticano,41.9022,12.4539,0.03,"va,it"
+Roma,Aziz Petrus Bazilikası,Piazza San Pietro,41.9022,12.4539,0.03,"va,it"
+Roma,Vatikan Müzeleri ve Sistina Şapeli,Musei Vaticani,41.9065,12.4536,0.03,"va,it"
+Roma,Vatikan Müzeleri ve Sistina Şapeli,Cappella Sistina,41.9065,12.4536,0.03,"va,it"
+Lozan,Flon Mahallesi,Le Flon,46.5210,6.6290,0.02,ch
+Lozan,Flon Mahallesi,Place de l'Europe,46.5210,6.6290,0.02,ch
+Lozan,Lavaux Bağ Terasları,Lavaux Vinorama,46.4920,6.7100,0.1,ch
+Lozan,Lavaux Bağ Terasları,Vinorama,46.4920,6.7100,0.1,ch
+Évora,Évora Halk Bahçesi,Jardim Público de Évora,38.5665,-7.9090,0.02,pt
+Évora,Évora Halk Bahçesi,Jardim Público,38.5665,-7.9090,0.02,pt
+Évora,Évora Halk Bahçesi,Palácio de D. Manuel,38.5665,-7.9090,0.02,pt
+Sorrento,Villa Comunale Sorrento,Villa Comunale di Sorrento,40.6280,14.3750,0.02,it
+Sorrento,Villa Comunale Sorrento,Villa Comunale,40.6280,14.3750,0.02,it
+Sorrento,Bagni della Regina Giovanna,Bagni della Regina Giovanna,40.6340,14.3550,0.05,it
+Sorrento,Bagni della Regina Giovanna,Regina Giovanna,40.6340,14.3550,0.05,it
+Sorrento,Bagni della Regina Giovanna,Villa di Pollio Felice,40.6340,14.3550,0.05,it
+Asvan,Nubya Köyü (Gharb Soheil),Gharb Soheil,24.0560,32.8700,0.1,eg
+Asvan,Nubya Köyü (Gharb Soheil),Gharb Seheil,24.0560,32.8700,0.1,eg
+Asvan,Nubya Köyü (Gharb Soheil),غرب سهيل,24.0560,32.8700,0.1,eg
+Asvan,Nil'de Felucca Turu,Corniche El Nil,24.0880,32.8900,0.03,eg
+Asvan,Nil'de Felucca Turu,كورنيش النيل,24.0880,32.8900,0.03,eg
+Gize,Panorama Noktası (Gize),Panorama Point,29.9720,31.1300,0.03,eg
+Gize,Panorama Noktası (Gize),Pyramids Panorama,29.9720,31.1300,0.03,eg
+Interlaken,Iseltwald (Brienz Gölü),Iseltwald,46.7110,7.9640,0.05,ch
+Braga,Rua do Souto,Rua do Souto,41.5510,-8.4255,0.01,pt
+Lagos,Rua 25 de Abril,Rua 25 de Abril,37.1023,-8.6730,0.01,pt
+Grindelwald,Grindelwald Kilisesi,Kirche Grindelwald,46.6240,8.0360,0.03,ch
+Grindelwald,Grindelwald Kilisesi,Reformierte Kirche,46.6240,8.0360,0.03,ch
+Montreux,Montreux Eski Şehir,Vieille Ville,46.4390,6.9150,0.02,ch
+Montreux,Montreux Eski Şehir,Rue du Pont,46.4390,6.9150,0.02,ch
+Bordeaux,Cité du Vin,Cité du Vin,44.8625,-0.5503,0.02,fr
+İskenderiye,Enfuşi Balık Restoranları,Kadoura,31.2050,29.8800,0.03,eg
+İskenderiye,İskenderiye Kordonu (Corniche),Saad Zaghloul Square,31.2050,29.9000,0.05,eg
+Kahire,Sultan Hasan Camii,Sultan Hassan,30.0322,31.2565,0.03,eg
+Nice,Vieux Nice,Vieux Nice,43.6975,7.2760,0.02,fr

@@ -1585,14 +1585,7 @@ async function cikisYap() {
     radial-gradient(ellipse 45% 62% at 95% 70%, rgba(251,204,156,.32), transparent 90%),
     linear-gradient(120deg, #edf5fd 0%, #fbfdff 46%, #f5f1fc 100%);
 }
-.sayfa.theme-dark:has(.form-kart) {
-  background:
-    radial-gradient(ellipse 45% 65% at 5% 45%, rgba(45,86,153,.34), transparent 85%),
-    radial-gradient(ellipse 45% 65% at 97% 72%, rgba(95,68,166,.26), transparent 85%),
-    linear-gradient(120deg, #0b1428 0%, #121c37 55%, #16172e 100%);
-}
 .sayfa:has(.form-kart)::before { z-index: 0; opacity: .7; }
-.sayfa.theme-dark:has(.form-kart)::before { opacity: .22; }
 /* Wide screens: scenic panels outside the form, not overflowing the viewport. */
 .sayfa:has(.form-kart)::after {
   content: ''; position: absolute; z-index: 0; pointer-events: none;
@@ -1603,10 +1596,6 @@ async function cikisYap() {
   border-radius: 10px;
   background: linear-gradient(160deg, rgba(37,91,175,.15), rgba(34,67,139,.04)), url('/voyage-coast.jpg') center / cover;
   box-shadow: 0 22px 70px rgba(35,55,100,.18);
-}
-.sayfa.theme-dark:has(.form-kart)::after {
-  border-color: rgba(225,236,255,.82);
-  box-shadow: 0 22px 80px rgba(77, 86, 140, 0.16);
 }
 .sayfa .form-kart {
   position: relative; z-index: 2; flex: 0 1 500px;
@@ -1619,32 +1608,6 @@ async function cikisYap() {
   border: 1px solid #e5e7f0;
   box-shadow: 0 24px 75px rgba(39,65,102,.16);
 }
-.sayfa.theme-dark .form-kart {
-  background: rgba(20,31,55,.97);
-  border: 1px solid rgba(152,176,223,.23);
-  box-shadow: 0 28px 85px rgba(77, 86, 140, 0.16);
-}
-/* Keep original typefaces, branding and gradient buttons. */
-.sayfa.theme-dark .voyage-brand .baslik { color: #f4f7ff; }
-.sayfa.theme-dark .voyage-brand .baslik em { color: #8397ff; }
-.sayfa.theme-dark .voyage-brand .alt-baslik { color: #b5c4df; }
-.sayfa.theme-dark .brand-star { color: #a7b5ff; }
-.sayfa.theme-dark .form-kart .sekme-grup { background: #202e4a; border-color: #35476b; }
-.sayfa.theme-dark .form-kart .sekme { color: #c0cee5; }
-.sayfa.theme-dark .form-kart .sekme.aktif { color: white; }
-.sayfa.theme-dark .form-kart .alan label { color: #d4def0; }
-.sayfa.theme-dark .form-kart .alan input:not([type=checkbox]) {
-  background: #ffffff; border-color: #455777; color: #f8fbff;
-}
-.sayfa.theme-dark .form-kart .alan input::placeholder { color: #9aabc6; }
-.sayfa.theme-dark .form-kart .hatirla-alan { color: #d0daec; }
-.sayfa.theme-dark .form-kart .btn-link { color: #b0baff; }
-.sayfa.theme-dark .form-kart .goz-btn { color: #b4c5e3; }
-.sayfa.theme-dark .form-kart .goz-btn:hover { color: #fff; }
-.sayfa.theme-dark .form-kart .mesaj.hata, .sayfa.theme-dark .form-kart .kilitli-uyari {
-  background: #3b202b; color: #ffc5ca;
-}
-.sayfa.theme-dark .form-kart .mesaj.basari { background: #153a34; color: #a8f3d6; }
 .form-kart .alan input:not([type=checkbox]):focus-visible { border-color: #7786ff; box-shadow: 0 0 0 3px rgba(91,83,241,.18); }
 .form-kart .sekme:focus-visible, .form-kart button:focus-visible { outline: 3px solid #93a5ff; outline-offset: 3px; }
 .form-kart .form, .form-kart .alan { min-width: 0; }

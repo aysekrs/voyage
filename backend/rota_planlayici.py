@@ -97,7 +97,49 @@ def gunlere_bol(yerler: list[dict], gun_sayisi: int, gunluk_dk: int) -> tuple[li
             sigmayanlar.append(sirali.pop())
         gunler[i] = sirali
 
+    # 8. hafta: tur sırayla doldurulunca bir yer o güne sığmazsa sonraki güne
+    # geçiliyor ve önceki günde boş saat kalıyordu (ör. Paris, 4 gün x 7 saat:
+    # günler 3-4 saatte kalırken 17 yer dışarıda). Dışarıda kalanları boş yeri
+    # olan günlere, en az yol süresi ekleyen yere yerleştir.
+    # Sıra iyileşince yol kısalıp yeni boşluk açılabilir: değişmeyene kadar tekrarla
+    for _ in range(5):
+        onceki = len(sigmayanlar)
+        sigmayanlar = bosluklari_doldur(gunler, sigmayanlar, gunluk_dk)
+        if len(sigmayanlar) == onceki:
+            break
     return gunler, sigmayanlar
+
+
+def bosluklari_doldur(gunler: list[list[dict]], sigmayanlar: list[dict], gunluk_dk: int) -> list[dict]:
+    """Sığmayan yerleri günlük limiti aşmadan günlere ekler (en ucuz ekleme).
+    gunler yerinde değişir; hâlâ sığmayanları döndürür. Kısa ziyaretler önce
+    denenir, böylece aynı boşluğa daha çok yer girer."""
+    kalanlar = []
+    for yer in sorted(sigmayanlar, key=lambda y: y["ziyaret_suresi"]):
+        en_iyi = None  # (eklenen_dk, gün_toplamı, gün_no, sıra)
+        for gun_no, gun in enumerate(gunler):
+            onceki_toplam = gun_toplam_dk(gun)
+            if onceki_toplam + yer["ziyaret_suresi"] > gunluk_dk:
+                continue
+            for sira in range(len(gun) + 1):
+                yeni_toplam = gun_toplam_dk(gun[:sira] + [yer] + gun[sira:])
+                if yeni_toplam > gunluk_dk:
+                    continue
+                aday = (yeni_toplam - onceki_toplam, onceki_toplam, gun_no, sira)
+                if en_iyi is None or aday < en_iyi:
+                    en_iyi = aday
+        if en_iyi is None:
+            kalanlar.append(yer)
+            continue
+        _, _, gun_no, sira = en_iyi
+        gunler[gun_no].insert(sira, yer)
+
+    # Eklemelerden sonra gün içi sırayı yeniden iyileştir (limiti aşarsa eski sıra kalır)
+    for i, gun in enumerate(gunler):
+        sirali = rota_olustur(gun)["rota"]
+        if gun_toplam_dk(sirali) <= gun_toplam_dk(gun):
+            gunler[i] = sirali
+    return kalanlar
 
 
 def gun_toplam_dk(gun: list[dict]) -> int:

@@ -19,3 +19,8 @@ sehir_yer*.sql
 
 # 6. hafta: ai_test.py çıktısı (rapora konur, repoya değil)
 backend/ai_test_sonuclari.csv
+
+# OpenStreetMap arama önbelleği (koordinat_dogrula.py)
+backend/veri/osm_onbellek.json
+backend/veri/koordinat_kontrol.csv
+backend/veri/koordinat_ikinci_tur_sonuc.csv

@@ -139,6 +139,32 @@ def kalkis_bul(metin: str, kalkis_sozlugu: dict[str, tuple[str, str]]) -> tuple[
     return None
 
 
+def kisa_kalkis_cevabi(metin: str, kalkis_sozlugu: dict[str, tuple[str, str]]) -> tuple[str, str] | None:
+    """"Hangi şehirden yola çıkacaksın?" sorusuna verilen kısa cevap: "roma", "Ankara",
+    "izmirden", küçük yazım hatasıyla "romma". (şehir, IATA) döner; tanınmazsa None."""
+    import difflib
+
+    from havalimani_arama import normalize
+
+    temiz = normalize(metin)
+    if not temiz or any(c.isdigit() for c in temiz) or len(temiz.split()) > 3:
+        return None
+    adaylar = [temiz]
+    eksiz = re.sub(r"\s*(den|dan|ten|tan)$", "", temiz)
+    if eksiz and eksiz != temiz:
+        adaylar.append(eksiz)
+    for aday in adaylar:
+        if aday in kalkis_sozlugu:
+            return kalkis_sozlugu[aday]
+    # Küçük yazım hatası ("romma", "istambul"): çok yakın tek bir şehir adı
+    for aday in adaylar:
+        if len(aday) >= 4:
+            yakin = difflib.get_close_matches(aday, list(kalkis_sozlugu), n=1, cutoff=0.85)
+            if yakin:
+                return kalkis_sozlugu[yakin[0]]
+    return None
+
+
 def kural_tabanli_cikar(metin: str, bugun: date, sehirler: list[str] | None = None,
                         kalkis_sozlugu: dict | None = None, kodlar: set[str] | None = None) -> dict:
     """Cümleden bulabildiği alanları döndürür. Bulamadığı alan sözlükte yer almaz.
@@ -453,6 +479,10 @@ TESEKKUR = re.compile(r"\b(te[şs]ekk[üu]r\w*|sa[ğg] ?ol\w*|eyvallah)\b")
 KIMSIN = re.compile(r"(sen kimsin|ne yapabilirsin|neler yapabilirsin|nas[ıi]l [çc]al[ıi][şs][ıi]yorsun|"
                     r"yard[ıi]m|ne i[şs]e yar)")
 
+# Kalkış sorusuna şehir değil, gündelik bir cevap ("tamam", "bilmiyorum")
+GUNLUK_CEVAP = re.compile(r"\b(tamam|evet|hay[ıi]r|bilmiyorum|olur|peki|ok|okey|tabii|belki|"
+                          r"fark etmez|farketmez|emin de[ğg]ilim|yok)\b")
+
 DAVET = ("Nasıl bir seyahat düşündüğünü bir cümleyle anlatabilirsin: nereden, ne zaman, "
          "kaç kişi, bütçen ve neleri sevdiğin.")
 
@@ -482,16 +512,48 @@ def cikar_ve_sohbet(kullanici_mesajlari: list[str], bugun: date,
     ona verilecek cevabı da bulur. (bilgi, kaynak, sohbet) döner."""
     kural: dict = {}
     son_bilgi: dict = {}
-    for mesaj in kullanici_mesajlari:  # sonraki mesaj öncekini günceller
+    kalkis_cevabi = None   # son mesaj kalkış sorusuna kısa cevapsa o şehir
+    kalkis_uyarisi = None  # son mesaj kalkış sorusuna cevap ama kullanılamıyor
+    son = kullanici_mesajlari[-1] if kullanici_mesajlari else ""
+    for sira, mesaj in enumerate(kullanici_mesajlari):  # sonraki mesaj öncekini günceller
         son_bilgi = kural_tabanli_cikar(mesaj, bugun, sehirler, kalkis_sozlugu, kodlar)
+        # Konuşma sürüyor ve kalkış şehri hâlâ eksikse asistan onu sormuştur:
+        # "roma" gibi tek kelimelik cevap kalkış şehridir (eksiz yazıldığı için
+        # kural_tabanli_cikar onu tanımaz).
+        if (kural and kalkis_sozlugu and not kural.get("origin_city")
+                and not son_bilgi.get("origin_city")):
+            bulunan = kisa_kalkis_cevabi(mesaj, kalkis_sozlugu)
+            son_mu = sira == len(kullanici_mesajlari) - 1
+            hedef = kural.get("destination")
+            if bulunan and hedef and kucult(hedef) == kucult(bulunan[0]):
+                if son_mu:
+                    kalkis_uyarisi = (f"{hedef} gideceğin şehir; yola çıkacağın şehir "
+                                      "farklı olmalı (örn. İstanbul).")
+            elif bulunan:
+                son_bilgi = {k: v for k, v in son_bilgi.items() if k != "destination"}
+                son_bilgi["origin_city"], son_bilgi["origin_airport_code"] = bulunan
+                if son_mu:
+                    kalkis_cevabi = bulunan[0]
+            elif son_mu and not son_bilgi and not kural_sohbet(mesaj, {}) and len(mesaj.split()) <= 3 \
+                    and not any(c.isdigit() for c in mesaj) and not GUNLUK_CEVAP.search(kucult(mesaj)):
+                kalkis_uyarisi = (f"\u201c{mesaj.strip()}\u201d adında havalimanı olan bir şehir "
+                                  "bulamadım; yazımını kontrol eder misin?")
         kural = birlestir(kural, son_bilgi)
+
+    uyari = {"tur": "soru", "cevap": kalkis_uyarisi} if kalkis_uyarisi else None
     llm, sohbet = llm_ile_cikar_tam(kullanici_mesajlari, bugun)
     if llm is None:
-        son = kullanici_mesajlari[-1] if kullanici_mesajlari else ""
-        return kural, "kural", kural_sohbet(son, son_bilgi)
-    if sohbet is None and kullanici_mesajlari:
+        return kural, "kural", uyari or kural_sohbet(son, son_bilgi)
+    if kalkis_cevabi:
+        # LLM tek kelimelik cevabı varış sanmış olabilir; kalkış olarak bunu kullan
+        llm = {k: v for k, v in llm.items() if k not in ("origin_city", "origin_airport_code")
+               and not (k == "destination" and kucult(str(v)) == kucult(kalkis_cevabi))}
+        sohbet = None
+    if uyari:
+        sohbet = uyari
+    elif sohbet is None and kullanici_mesajlari:
         # LLM tür/cevap vermediyse hazır cevaplara bak
-        sohbet = kural_sohbet(kullanici_mesajlari[-1], son_bilgi)
+        sohbet = kural_sohbet(son, son_bilgi)
     # LLM'in boş bıraktığını kurallarla tamamla
     return birlestir(kural, llm), "llm", sohbet
 

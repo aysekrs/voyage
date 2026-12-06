@@ -130,7 +130,8 @@ def get_places(
         )
 
     yerler = db.query(Yer).filter(
-        Yer.sehir_id == destination_id
+        Yer.sehir_id == destination_id,
+        Yer.fiyat_turu.is_distinct_from("kapali"),  # kapanmış yerler listelenmez
     ).order_by(Yer.ad).all()
 
     # Hafta 2 kaynak denetimi yaln─▒zca be┼ş pilot ┼şehir i├ğin haz─▒r.

@@ -12,6 +12,7 @@ interface Sehir {
 
 const { kullanici, yenile } = useKullanici()
 const { fotolar, getir: fotoGetir } = useSehirFotografi()
+const { favoriMi, yukle: favorileriYukle } = useFavoriler()
 
 const sehirler = ref<Sehir[]>([])
 const yukleniyor = ref(true)
@@ -42,7 +43,9 @@ const filtrelenmis = computed(() => {
     )
   }
 
-  if (secilenKategori.value !== 'hepsi') {
+  if (secilenKategori.value === 'favori') {
+    liste = liste.filter(s => favoriMi(s.id))
+  } else if (secilenKategori.value !== 'hepsi') {
     const k = secilenKategori.value as keyof Sehir['categories']
     liste = liste
       .filter(s => s.categories[k] > 0)
@@ -82,6 +85,7 @@ async function planla() {
 }
 
 onMounted(async () => {
+  if (kullanici.value ?? (await yenile())) favorileriYukle()
   try {
     sehirler.value = await $fetch<Sehir[]>('/api/kesfet')
   } catch {
@@ -184,11 +188,29 @@ onMounted(async () => {
         >
           {{ k.ikon }} {{ k.ad }}
         </button>
+        <button
+          v-if="kullanici"
+          type="button"
+          class="v-cip"
+          :class="{ aktif: secilenKategori === 'favori' }"
+          @click="secilenKategori = 'favori'"
+        >
+          ♥ Favorilerim
+        </button>
       </div>
 
-      <p v-if="yukleniyor" class="durum">Şehirler yükleniyor…</p>
+      <!-- Yüklenirken iskelet kartlar -->
+      <div v-if="yukleniyor" class="sehir-izgara" aria-busy="true" aria-label="Şehirler yükleniyor">
+        <div v-for="n in 8" :key="n" class="iskelet-kart">
+          <div class="v-iskelet iskelet-gorsel" />
+          <div class="v-iskelet iskelet-satir" />
+          <div class="v-iskelet iskelet-satir kisa" />
+        </div>
+      </div>
       <p v-else-if="hata" class="durum hata">{{ hata }}</p>
-      <p v-else-if="!filtrelenmis.length" class="durum">Aramana uygun şehir bulunamadı.</p>
+      <p v-else-if="!filtrelenmis.length" class="durum">
+        {{ secilenKategori === 'favori' ? 'Henüz favori şehrin yok. Kartlardaki kalbe dokunarak ekleyebilirsin.' : 'Aramana uygun şehir bulunamadı.' }}
+      </p>
 
       <div class="sehir-izgara">
         <NuxtLink
@@ -207,6 +229,7 @@ onMounted(async () => {
             >
             <span v-else class="kart-harf" aria-hidden="true">{{ sehir.name[0] }}</span>
             <span class="kart-ikon" aria-hidden="true">{{ baskinKategori(sehir).ikon }}</span>
+            <FavoriButonu class="kart-favori" :sehir="sehir" />
           </div>
 
           <div class="kart-yazi">
@@ -536,6 +559,32 @@ onMounted(async () => {
 @keyframes belir {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+.kart-favori {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  right: 14px;
+}
+
+.iskelet-kart {
+  display: grid;
+  gap: 10px;
+}
+
+.iskelet-gorsel {
+  aspect-ratio: 1 / 0.8;
+  border-radius: 20px;
+}
+
+.iskelet-satir {
+  height: 16px;
+  width: 70%;
+}
+
+.iskelet-satir.kisa {
+  width: 40%;
 }
 
 .kart-ikon {

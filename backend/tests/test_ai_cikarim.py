@@ -290,3 +290,68 @@ def test_karttaki_sehirden_kod_bulunur():
 
 def test_normalize():
     assert normalize("İSTANBUL Münih  ÇORLU") == "istanbul munih corlu"
+
+
+# ---------- kalkış sorusuna kısa cevap (8. hafta) ----------
+
+from ai_cikarim import cikar_ve_sohbet, kisa_kalkis_cevabi  # noqa: E402
+
+ILK = "15-18 Mart'ta 2 kişi Paris'e gitmek istiyoruz, bütçemiz 50 bin TL"
+
+
+def _sohbet(mesajlar, monkeypatch):
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    return cikar_ve_sohbet(mesajlar, BUGUN, ["Paris", "Roma"], SOZLUK, KODLAR)
+
+
+@pytest.mark.parametrize("cevap,sehir", [
+    ("roma", "Roma"), ("Ankara", "Ankara"), ("izmirden", "İzmir"),
+    ("romma", "Roma"), ("istambul", "İstanbul"), ("Münih", "Münih"),
+])
+def test_kisa_kalkis_cevabi(cevap, sehir):
+    assert kisa_kalkis_cevabi(cevap, SOZLUK)[0] == sehir
+
+
+@pytest.mark.parametrize("cevap", ["50 bin tl", "evet bence de çok güzel olur", "xqzt"])
+def test_kisa_kalkis_cevabi_degil(cevap):
+    assert kisa_kalkis_cevabi(cevap, SOZLUK) is None
+
+
+def test_soruya_tek_kelimeyle_kalkis_cevabi(monkeypatch):
+    bilgi, _, sohbet = _sohbet([ILK, "roma"], monkeypatch)
+    assert bilgi["origin_city"] == "Roma" and bilgi["origin_airport_code"] == "FCO"
+    assert bilgi["destination"] == "Paris", "varış değişmemeli"
+    assert sohbet is None
+
+
+def test_yazim_hatali_kalkis_cevabi(monkeypatch):
+    bilgi, _, _ = _sohbet([ILK, "istambul"], monkeypatch)
+    assert bilgi["origin_city"] == "İstanbul"
+
+
+def test_kalkis_varisla_ayni_olursa_aciklar(monkeypatch):
+    bilgi, _, sohbet = _sohbet([ILK, "paris"], monkeypatch)
+    assert not bilgi.get("origin_city")
+    assert "gideceğin şehir" in sohbet["cevap"]
+
+
+def test_bilinmeyen_kisa_cevap_aciklanir(monkeypatch):
+    bilgi, _, sohbet = _sohbet([ILK, "hayalkent"], monkeypatch)
+    assert not bilgi.get("origin_city")
+    assert "bulamadım" in sohbet["cevap"]
+
+
+def test_ilk_mesaj_tek_kelime_kalkis_sayilmaz(monkeypatch):
+    bilgi, _, _ = _sohbet(["roma"], monkeypatch)
+    assert not bilgi.get("origin_city")
+
+
+def test_kalkis_varken_tek_kelime_degistirmez(monkeypatch):
+    bilgi, _, _ = _sohbet(["İzmir'den " + ILK, "roma"], monkeypatch)
+    assert bilgi["origin_city"] == "İzmir"
+
+
+def test_gunluk_cevap_sehir_sanilmaz(monkeypatch):
+    bilgi, _, sohbet = _sohbet([ILK, "bilmiyorum"], monkeypatch)
+    assert not bilgi.get("origin_city")
+    assert not (sohbet and "bulamadım" in sohbet.get("cevap", ""))

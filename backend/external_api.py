@@ -2,7 +2,12 @@ from fastapi import APIRouter, Query, HTTPException
 from rapidapi_service import search_real_flights, find_airport
 from rapidapi_service import search_real_hotels, find_hotel_destination
 from datetime import date as Date
-import httpx
+import logging
+import os
+
+import kur_servisi
+
+log = logging.getLogger("voyageai.dis_api")
 router = APIRouter(prefix="/external", tags=["External APIs"])
 
 
@@ -73,16 +78,8 @@ def get_exchange_rate(
     to_currency: str = Query(..., min_length=3, max_length=3),
     amount: float = Query(1, gt=0)
 ):
-    # Tamamen temsili test kurları
-    mock_rates_to_try = {
-        "TRY": 1.0,
-        "USD": 45.0,
-        "EUR": 52.0,
-        "GBP": 60.0,
-        # Öneri hesabındaki İsviçre ve Mısır şehirleri için
-        "CHF": 55.0,
-        "EGP": 0.9
-    }
+    # Temsili kurlar: tek liste kur_servisi.YEDEK_KURLAR_TL'de
+    mock_rates_to_try = {k: float(v) for k, v in kur_servisi.YEDEK_KURLAR_TL.items()}
 
     source = from_currency.upper()
     target = to_currency.upper()
@@ -122,6 +119,8 @@ async def get_real_flights(
     destination = destination.upper()
 
     try:
+        if not os.getenv("FLIGHT_API_KEY"):
+            raise ValueError("FLIGHT_API_KEY tanımlı değil")
         # Havalimanlarının gerçek ID'lerini otomatik bul
         origin_airport = await find_airport(origin)
         destination_airport = await find_airport(destination)
@@ -172,7 +171,7 @@ async def get_real_flights(
         }
 
     except Exception as e:
-        print("GERÇEK UÇUŞ HATASI:", type(e).__name__, str(e))
+        log.warning("Gerçek uçuş API'si kullanılamadı: %s: %s", type(e).__name__, e)
         mock_result = get_flights(
             origin=origin,
             destination=destination,
@@ -203,6 +202,8 @@ async def get_real_hotels(
     nights = (check_out - check_in).days
 
     try:
+        if not os.getenv("HOTEL_API_KEY"):
+            raise ValueError("HOTEL_API_KEY tanımlı değil")
         destination_id = await find_hotel_destination(destination)
 
         result = await search_real_hotels(
@@ -250,7 +251,8 @@ async def get_real_hotels(
             "hotels": hotels
         }
 
-    except Exception:
+    except Exception as e:
+        log.warning("Gerçek otel API'si kullanılamadı: %s: %s", type(e).__name__, e)
         mock_result = get_hotels(
             destination=destination,
             nights=nights
@@ -267,54 +269,50 @@ async def get_real_hotels(
 
 
 @router.get("/exchange/real")
-async def get_real_exchange_rate(
+def get_real_exchange_rate(
     from_currency: str = Query(..., min_length=3, max_length=3),
     to_currency: str = Query(..., min_length=3, max_length=3),
     amount: float = Query(1, gt=0)
 ):
-    source = from_currency.upper()
-    target = to_currency.upper()
-
-    if source == target:
-        return {
-            "data_source": "real",
-            "from_currency": source,
-            "to_currency": target,
-            "amount": amount,
-            "exchange_rate": 1.0,
-            "converted_amount": round(amount, 2)
-        }
-
+    """Frankfurter kuru (önbellekli, zaman aşımlı); ulaşılamazsa yedek kur."""
     try:
-        url = f"https://api.frankfurter.dev/v2/rate/{source}/{target}"
+        sonuc = kur_servisi.servis.cevir(amount, from_currency, to_currency)
+    except kur_servisi.KurBulunamadi:
+        raise HTTPException(status_code=400, detail="Desteklenmeyen para birimi")
+    cevap = {
+        "data_source": "mock" if sonuc.kaynak == "yedek" else "real",
+        "from_currency": from_currency.upper(),
+        "to_currency": to_currency.upper(),
+        "amount": amount,
+        "exchange_rate": float(sonuc.oran),
+        "converted_amount": float(sonuc.tutar),
+        "date": sonuc.tarih,
+    }
+    if sonuc.kaynak == "yedek":
+        cevap["fallback"] = True
+        cevap["message"] = "Gerçek döviz kuruna ulaşılamadı. Örnek kur kullanılıyor."
+    return cevap
 
-        async with httpx.AsyncClient(timeout=15) as client:
-            response = await client.get(url)
-            response.raise_for_status()
-            data = response.json()
 
-        rate = float(data["rate"])
+@router.get("/exchange/try")
+def tl_karsiligi(
+    amount: float = Query(..., gt=0, le=1_000_000_000),
+    currency: str = Query(..., min_length=3, max_length=3),
+    date: Date | None = Query(None, description="Masraf tarihi; boşsa bugünün kuru"),
+):
+    """7. hafta: masraf formu için bir tutarın TL karşılığı (Kişi B'nin masraf modülü).
 
-        return {
-            "data_source": "real",
-            "from_currency": source,
-            "to_currency": target,
-            "amount": amount,
-            "exchange_rate": rate,
-            "converted_amount": round(amount * rate, 2),
-            "date": data.get("date")
-        }
-
-    except (httpx.HTTPError, ValueError, KeyError, TypeError):
-        mock_result = get_exchange_rate(
-            from_currency=source,
-            to_currency=target,
-            amount=amount
-        )
-
-        return {
-            **mock_result,
-            "data_source": "mock",
-            "fallback": True,
-            "message": "Gerçek döviz kuruna ulaşılamadı. Örnek kur kullanılıyor."
-        }
+    Backend'de masraf kaydederken bu uç nokta yerine doğrudan
+    kur_servisi.servis.cevir(...) çağrılmalı (amount_try sunucuda hesaplanır)."""
+    try:
+        sonuc = kur_servisi.servis.cevir(amount, currency, "TRY", date)
+    except kur_servisi.KurBulunamadi:
+        raise HTTPException(status_code=400, detail=f"{currency.upper()} para birimi TL'ye çevrilemiyor.")
+    return {
+        "amount": amount,
+        "currency": currency.upper(),
+        "amount_try": float(sonuc.tutar),
+        "rate": float(sonuc.oran),
+        "source": sonuc.kaynak,
+        "rate_date": sonuc.tarih,
+    }

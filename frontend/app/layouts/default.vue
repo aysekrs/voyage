@@ -17,12 +17,42 @@ import AppHeader from '~/components/AppHeader.vue'
       </div>
     </footer>
 
+    <!-- Telefonda alt sekme çubuğu -->
+    <AltSekmeCubugu class="yazdirma-gizle" />
+
     <!-- Sağ alttaki AI asistan (Kişi B, 5. hafta) -->
     <ClientOnly>
       <AsistanBalonu />
     </ClientOnly>
   </div>
 </template>
+
+<style>
+/* Telefonda asistan balonu alt sekme çubuğunun üstünde dursun */
+@media (max-width: 760px) {
+  body.alt-cubuk-var .asistan-balonu {
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Masaüstünde balon alt bilgideki yazının ve sayfanın son satırlarının
+   üstüne binmesin: sağda ve altta balon kadar boşluk bırak (Nazlı, hafta 8) */
+@media (min-width: 761px) {
+  .site-alt .alt-ic {
+    padding-right: 110px;
+  }
+
+  .site-govde {
+    padding-bottom: 40px;
+  }
+}
+
+@media print {
+  .asistan-balonu {
+    display: none !important;
+  }
+}
+</style>
 
 <style scoped>
 .site {

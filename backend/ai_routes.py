@@ -264,7 +264,7 @@ def sohbeti_sil(voyage_session: str | None = Cookie(default=None)):
 
 
 @router.post("/onayla", status_code=201)
-def onayla(data: OnayGirdisi, voyage_session: str | None = Cookie(default=None)):
+def onayla(data: OnayGirdisi, request: Request, voyage_session: str | None = Cookie(default=None)):
     """Kullanıcı kartı onaylayınca seyahati oluşturur."""
     main = _main()
     user_id, _ = _kullanici(voyage_session)
@@ -303,8 +303,10 @@ def onayla(data: OnayGirdisi, voyage_session: str | None = Cookie(default=None))
     except ValidationError as hata:
         raise HTTPException(422, hata.errors()[0].get("msg", "Bilgiler geçersiz."))
 
-    # A'nın POST /trips kodu: seyahat + trip_members (sahip) + trip_preferences
-    seyahat = main.create_trip(seyahat_girdisi, voyage_session)
+    # A'nın POST /trips kodu: seyahat + trip_members (sahip) + trip_preferences.
+    # 7. haftada create_trip'e request (hız sınırı) eklendi; adlarıyla veriyoruz ki
+    # imza değişirse sessizce yanlış parametreye gitmesin.
+    seyahat = main.create_trip(data=seyahat_girdisi, request=request, voyage_session=voyage_session)
 
     with main.conn() as db:
         db.execute(

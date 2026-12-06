@@ -6,6 +6,7 @@ import UcusSonuclari from './UcusSonuclari.vue'
 import OtelSonuclari from './OtelSonuclari.vue'
 import SehirOnerileri from './SehirOnerileri.vue'
 import SeyahatRotasi from './SeyahatRotasi.vue'
+import SeyahatMasraflari from './SeyahatMasraflari.vue'
 
 interface SeyahatDetay {
   id: number
@@ -58,14 +59,25 @@ async function detayGetir(id: number) {
   }
 }
 
-// Veritabanındaki durum kodunu (planning, planned...) Türkçe göster
+// Durum kodunu ekranda düzgün göster (6. haftadan beri taslak/planlandı/tamamlandı)
 const DURUM_ADLARI: Record<string, string> = {
-  draft: 'Taslak',
-  planning: 'Planlanıyor',
-  planned: 'Planlandı',
-  completed: 'Tamamlandı',
-  cancelled: 'İptal edildi'
+  taslak: 'Taslak',
+  planlandı: 'Planlandı',
+  tamamlandı: 'Tamamlandı'
 }
+
+const ROL_ADLARI: Record<string, string> = { owner: 'Sahip', member: 'Katılımcı' }
+
+// Seçilen şehrin fotoğrafı (üst alanda)
+const { fotolar, getir: fotoGetir } = useSehirFotografi()
+const foto = computed(() =>
+  seyahat.value?.selected_destination_id ? fotolar.value[seyahat.value.selected_destination_id] : undefined
+)
+watch(
+  () => [seyahat.value?.selected_destination_id, seyahat.value?.destination] as const,
+  ([id, ad]) => { if (id && ad) fotoGetir(id, ad) },
+  { immediate: true }
+)
 
 function durumYaz(durum: string | null | undefined) {
   if (!durum) return '—'
@@ -121,13 +133,14 @@ const geceSayisi = computed(() => {
 
 // Sekmeler: şehir seçilmemişse "Şehir seç", seçilmişse "Uçuşlar" ile açılır
 // (6. hafta: adresde ?sekme=rota varsa Rota sekmesi açılır)
-type Sekme = 'sehir' | 'ucus' | 'otel' | 'rota'
+type Sekme = 'sehir' | 'ucus' | 'otel' | 'rota' | 'masraf'
 const sekme = ref<Sekme | null>(null)
 const route = useRoute()
 
 watch(seyahat, yeni => {
   if (yeni && sekme.value === null) {
     if (route.query.sekme === 'rota' && yeni.selected_destination_id) sekme.value = 'rota'
+    else if (route.query.sekme === 'masraf') sekme.value = 'masraf'
     else sekme.value = yeni.selected_destination_id ? 'ucus' : 'sehir'
   }
 })
@@ -163,8 +176,11 @@ watch(
 <template>
   <section class="trip-detail">
 
-    <div v-if="yukleniyor" class="detail-state">
-      Seyahat bilgileri yükleniyor...
+    <div v-if="yukleniyor" class="iskelet-alan" aria-busy="true" aria-label="Seyahat bilgileri yükleniyor">
+      <div class="v-iskelet" style="height: 260px; border-radius: 22px" />
+      <div class="iskelet-paneller">
+        <div v-for="n in 3" :key="n" class="v-iskelet" style="height: 130px; border-radius: 24px" />
+      </div>
     </div>
 
     <div v-else-if="hata" class="detail-state error-state">
@@ -228,11 +244,22 @@ watch(
           />
         </div>
 
-        <div class="overview-decoration" aria-hidden="true">
+        <div
+          v-if="foto?.url"
+          class="overview-decoration overview-photo"
+          :style="{ backgroundImage: `url(${foto.url})` }"
+          role="img"
+          :aria-label="`${seyahat.destination} fotoğrafı`"
+        />
+        <div v-else class="overview-decoration" aria-hidden="true">
           <div class="decoration-sun"></div>
           <div class="decoration-hill hill-back"></div>
           <div class="decoration-hill hill-front"></div>
         </div>
+
+        <NuxtLink :to="`/seyahatler/${seyahat.id}/ozet`" class="ozet-link yazdirma-gizle">
+          🖨 Özeti yazdır
+        </NuxtLink>
       </div>
 
       <!-- Bilgi alanı -->
@@ -274,11 +301,29 @@ watch(
         </div>
       </div>
 
+      <!-- Bütçe, hava durumu ve kişiler -->
+      <div class="detail-panels">
+        <ButceGostergesi
+          :key="`butce-${seyahat.selected_destination_id}-${sekme}`"
+          :trip-id="seyahat.id"
+          :budget="seyahat.budget_try"
+          :destination-id="seyahat.selected_destination_id"
+        />
+        <HavaDurumu
+          v-if="seyahat.selected_destination_id"
+          :key="`hava-${seyahat.selected_destination_id}`"
+          :destination-id="seyahat.selected_destination_id"
+          :start-date="seyahat.start_date"
+          :end-date="seyahat.end_date"
+        />
+        <Katilimcilar :trip-id="seyahat.id" />
+      </div>
+
       <div class="detail-role">
         <span>
           Seyahatteki rolün:
           <strong>
-            {{ seyahat.role === 'owner' ? 'Sahip' : seyahat.role }}
+            {{ ROL_ADLARI[seyahat.role] ?? seyahat.role }}
           </strong>
         </span>
       </div>
@@ -320,6 +365,15 @@ watch(
         >
           <span class="sekme-no">4</span>
           Rota
+        </button>
+        <button
+          type="button"
+          class="sekme"
+          :class="{ aktif: sekme === 'masraf' }"
+          @click="sekme = 'masraf'"
+        >
+          <span class="sekme-no">5</span>
+          Masraflar
         </button>
       </nav>
 
@@ -406,6 +460,25 @@ watch(
             :check-out="seyahat.end_date"
             :adults="seyahat.people_count"
           />
+        </div>
+      </div>
+
+      <!-- 7. hafta (Kişi B): Ortak masraf (şehir seçilmeden de kullanılabilir) -->
+      <div v-if="sekme === 'masraf'" class="detail-service">
+        <div class="service-heading">
+          <div>
+            <span class="service-eyebrow">ORTAK MASRAF</span>
+            <h3>Kim ne ödedi, kim kime borçlu?</h3>
+            <p>
+              Yolculuktaki harcamaları ekle; borçlar en az sayıda ödemeyle kapanacak şekilde hesaplanır.
+            </p>
+          </div>
+
+          <span class="service-mark" aria-hidden="true">₺</span>
+        </div>
+
+        <div class="service-content">
+          <SeyahatMasraflari :key="seyahat.id" :trip-id="seyahat.id" />
         </div>
       </div>
 
@@ -652,6 +725,69 @@ watch(
   bottom: -130px;
   transform: rotate(10deg);
   background: #aac1e9;
+}
+
+/* Şehir fotoğrafı: sağ tarafta, yazının altına doğru soluklaşır */
+.overview-photo {
+  width: 46%;
+  background-position: center;
+  background-size: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+
+.ozet-link {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--v-ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.ozet-link:hover {
+  background: white;
+}
+
+.iskelet-paneller {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* Bütçe / hava / kişiler panelleri */
+.detail-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.detail-panels > * {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .detail-panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .detail-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .overview-photo {
+    opacity: 0.35;
+    width: 100%;
+  }
 }
 
 /* Bilgi şeridi */

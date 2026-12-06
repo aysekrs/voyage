@@ -225,3 +225,154 @@ textarea:focus {
   background: var(--v-ink);
   color: white;
 }
+
+.v-cip-kucuk {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+/* ---------- Form alanları (bütün formlar aynı görünsün) ---------- */
+
+.v-etiket {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--v-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.v-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e3e1ec;
+  border-radius: 14px;
+  background: white;
+  color: var(--v-ink);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.v-input::placeholder {
+  color: var(--v-soft);
+}
+
+.v-input:disabled {
+  background: var(--v-surface-soft);
+  color: var(--v-muted);
+}
+
+.v-yardim {
+  margin-top: 6px;
+  color: var(--v-muted);
+  font-size: 12px;
+}
+
+.v-hata {
+  padding: 12px 14px;
+  border: 1px solid #f3cfdb;
+  border-radius: 14px;
+  background: #fff1f4;
+  color: #9d4c68;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.v-bilgi {
+  padding: 12px 14px;
+  border: 1px solid #dfe7f7;
+  border-radius: 14px;
+  background: #f3f7fd;
+  color: #4d5f8f;
+  font-size: 14px;
+}
+
+/* "Tahmini" rozeti: fiyat gerçek veri değil, tahmin */
+.v-tahmini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fbf1e4;
+  color: #a26f32;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: help;
+}
+
+/* ---------- İskelet yükleme (veri gelene kadar gri kutular) ---------- */
+
+.v-iskelet {
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f1eff7 0%, #f8f7fc 40%, #f1eff7 80%);
+  background-size: 200% 100%;
+  animation: v-iskelet-kay 1.3s ease-in-out infinite;
+}
+
+@keyframes v-iskelet-kay {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-iskelet { animation: none; }
+}
+
+/* ---------- Mobil alt sekme çubuğu için boşluk ---------- */
+
+@media (max-width: 760px) {
+  body.alt-cubuk-var {
+    padding-bottom: 72px;
+  }
+}
+
+/* ---------- Yazdırma (seyahat özeti) ---------- */
+
+@media print {
+  .yazdirma-gizle,
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .v-kart {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+
+/* ---------- 7. hafta: telefon uyumu ---------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Taşan bir öğe yüzünden sayfa yana kaymasın (clip, sticky'yi bozmaz) */
+body {
+  overflow-x: clip;
+}
+
+@media (max-width: 760px) {
+  /* iPhone, 16 px'ten küçük yazılı alana dokununca sayfayı yakınlaştırıyor */
+  input,
+  select,
+  textarea,
+  .v-input {
+    font-size: 16px;
+  }
+
+  /* Parmakla basılabilir boyut */
+  .v-buton,
+  .v-buton-ikincil {
+    min-height: 44px;
+  }
+}
