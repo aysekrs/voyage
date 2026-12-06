@@ -214,6 +214,7 @@ def register(app, conn, current_user):
                 FROM sehirler s
                 LEFT JOIN yerler y ON y.sehir_id = s.sehir_id
                      AND y.enlem IS NOT NULL AND y.boylam IS NOT NULL
+                     AND y.fiyat_turu IS DISTINCT FROM 'kapali'
                 WHERE s.sehir_id = %s
                 GROUP BY s.sehir_id, s.ad, s.ulke
                 """,

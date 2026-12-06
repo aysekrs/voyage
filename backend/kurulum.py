@@ -10,8 +10,12 @@ Adımlar (hepsi tekrar çalıştırılabilir; var olan veriye dokunmaz):
     yedeğinden geliyordu. Migration'lar onlara sadece sütun ekliyor.
  3. yerel_veritabani_hazirla.py: trips / trip_members / preferences ilk halleri
  4. alembic upgrade head: bütün migration'lar (havalimanları dahil)
- 5. sehirler boşsa veriyi yükle: 88 şehir + yerler (voyageai_seed.py),
-    yeni yerler (yeni_yerleri_yukle.py), giriş ücretleri (ucretleri_yukle.py)
+ 5. sehirler boşsa veriyi yükle:
+    - veri/sehirler_tam.csv ve veri/yerler_tam.csv varsa (veri_disari_aktar.py ile
+      tam bir veritabanından alınmış kopya) onlar yüklenir; koordinatlar, puanlar,
+      süreler ve ücretler dahil, numaralar korunarak
+    - yoksa eski yol: voyageai_seed.py + yeni_yerleri_yukle.py + ucretleri_yukle.py
+      (bu CSV'lerde koordinat/puan olmadığı için veri eksik kalır, uyarı verilir)
  6. --demo verildiyse (ya da DEMO_VERI=true) demo kullanıcı ve seyahatler
 """
 from __future__ import annotations
@@ -65,6 +69,58 @@ def sehir_tablolarini_olustur() -> None:
     Base.metadata.create_all(engine, tables=[Sehir.__table__, Yer.__table__])
 
 
+ANLIK_GORUNTU = (
+    ("sehirler", "sehir_id", BACKEND / "veri" / "sehirler_tam.csv"),
+    ("yerler", "yer_id", BACKEND / "veri" / "yerler_tam.csv"),
+)
+
+
+def anlik_goruntu_var() -> bool:
+    return all(yol.exists() for _, _, yol in ANLIK_GORUNTU)
+
+
+def anlik_goruntuyu_yukle(url: str) -> None:
+    """Tam veri kopyasını yükler. CSV'de tabloda olmayan bir sütun varsa atlanır;
+    değerler geçici bir metin tablosundan sütunun kendi tipine çevrilerek yazılır."""
+    import csv
+
+    import psycopg
+
+    with psycopg.connect(url) as db:
+        for tablo, anahtar, yol in ANLIK_GORUNTU:
+            with open(yol, encoding="utf-8", newline="") as f:
+                baslik = next(csv.reader(f))
+            tipler = dict(db.execute(
+                """
+                SELECT a.attname, format_type(a.atttypid, a.atttypmod)
+                FROM pg_attribute a
+                WHERE a.attrelid = %s::regclass AND a.attnum > 0 AND NOT a.attisdropped
+                """,
+                (tablo,),
+            ).fetchall())
+            ortak = [s for s in baslik if s in tipler]
+            atlanan = [s for s in baslik if s not in tipler]
+            gecici = f"gecici_{tablo}"
+            sutunlar = ", ".join(f'"{s}" text' for s in baslik)
+            db.execute(f"CREATE TEMP TABLE {gecici} ({sutunlar}) ON COMMIT DROP")
+            with db.cursor() as cur, open(yol, "rb") as dosya:
+                with cur.copy(f"COPY {gecici} FROM STDIN WITH (FORMAT csv, HEADER true)") as kopya:
+                    while parca := dosya.read(65536):
+                        kopya.write(parca)
+            hedef = ", ".join(f'"{s}"' for s in ortak)
+            kaynak = ", ".join(f'"{s}"::{tipler[s]}' for s in ortak)
+            eklenen = db.execute(
+                f"INSERT INTO {tablo} ({hedef}) SELECT {kaynak} FROM {gecici} "
+                f"ON CONFLICT ({anahtar}) DO NOTHING"
+            ).rowcount
+            # Numara sayacı varsa ileri al (uygulama yeni kayıt eklerken çakışmasın)
+            sayac = db.execute("SELECT pg_get_serial_sequence(%s, %s)", (tablo, anahtar)).fetchone()[0]
+            if sayac:
+                db.execute(f"SELECT setval(%s, (SELECT COALESCE(MAX({anahtar}), 1) FROM {tablo}))", (sayac,))
+            print(f"{tablo}: {eklenen} satır yüklendi" + (f" (atlanan sütunlar: {atlanan})" if atlanan else ""))
+        db.commit()
+
+
 def sehir_sayisi(url: str) -> int:
     import psycopg
 
@@ -92,9 +148,15 @@ def main() -> None:
 
     adim("5/6 Şehir ve yer verisi")
     if sehir_sayisi(url) == 0:
-        calistir("voyageai_seed.py")
-        calistir("yeni_yerleri_yukle.py", "--evet")
-        calistir("ucretleri_yukle.py", "--evet")
+        if anlik_goruntu_var():
+            anlik_goruntuyu_yukle(url)
+        else:
+            print("UYARI: veri/sehirler_tam.csv yok; eksik CSV'lerden yükleniyor "
+                  "(yerlerin çoğunda koordinat, şehirlerde puan olmayacak). "
+                  "Tam veri için: python veri_disari_aktar.py")
+            calistir("voyageai_seed.py")
+            calistir("yeni_yerleri_yukle.py", "--evet")
+            calistir("ucretleri_yukle.py", "--evet")
     else:
         print("Şehirler zaten yüklü, atlandı.")
 

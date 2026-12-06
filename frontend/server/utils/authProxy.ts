@@ -17,7 +17,7 @@ export async function authProxy(event: H3Event, path: string, method: 'GET' | 'P
     const result = await $fetch.raw(`${target}/auth/${path}`, {
       method,
       body,
-      headers: cookie ? { cookie } : {},
+      headers: { ...istemciBasligi(event), ...(cookie ? { cookie } : {}) },
       retry: 0
     })
     const newCookie = result.headers.get('set-cookie')

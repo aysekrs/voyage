@@ -108,6 +108,7 @@ def _aday_sehirler(db, origin_airport_code: str | None):
                COUNT(*) FILTER (WHERE y.kategori = 'gece_hayati') AS gece_sayisi
         FROM sehirler s
         JOIN yerler y ON y.sehir_id = s.sehir_id
+             AND y.fiyat_turu IS DISTINCT FROM 'kapali'  -- kalıcı kapanmış yerler (Kişi B, 8. hafta)
         WHERE s.havalimani_kodu IS DISTINCT FROM %s
         GROUP BY s.sehir_id
         HAVING COUNT(y.yer_id) >= %s

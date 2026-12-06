@@ -34,7 +34,7 @@ export async function tripProxy(
       method,
       query: sorgu,
       body: method !== 'GET' ? ((await readBody(event).catch(() => null)) ?? {}) : undefined,
-      headers: { cookie: `voyage_session=${encodeURIComponent(token)}` },
+      headers: { ...istemciBasligi(event), cookie: `voyage_session=${encodeURIComponent(token)}` },
       // AI isteği LLM'e gider; yoğunlukta yedek modele geçiş sürebilir
       timeout: zamanAsimi,
       retry: 0

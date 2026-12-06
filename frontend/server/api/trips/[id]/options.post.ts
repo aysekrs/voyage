@@ -32,7 +32,7 @@ export default defineEventHandler(async (event) => {
   try {
     return await $fetch(`${target}/trips/${id}/options`, {
       method: 'POST',
-      headers: { cookie: `voyage_session=${encodeURIComponent(token)}` },
+      headers: { ...istemciBasligi(event), cookie: `voyage_session=${encodeURIComponent(token)}` },
       retry: 0
     })
   } catch (err: any) {
