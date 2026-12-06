@@ -1,0 +1,3 @@
+# Kabuk betikleri Windows'ta da LF kalsın (Docker konteynerinde CRLF ile çalışmaz)
+*.sh text eol=lf
+Dockerfile text eol=lf

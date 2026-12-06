@@ -15,7 +15,8 @@ interface OneriCevabi {
   aciklama: string;
 }
 
-const API_URL = "http://127.0.0.1:8000";
+// 8. hafta: backend'e Nuxt sunucusu üzerinden (canlıda backend dışarı açık değil)
+const API_URL = "/api";
 const emit = defineEmits<{
   (e: "sehirKesfet", ulke: string, sehir: string): void;
 }>();
@@ -58,7 +59,7 @@ async function onerileriGetir() {
     });
 
     const response = await fetch(
-      `${API_URL}/recommendations?${params.toString()}`
+      `${API_URL}/sehir-onerileri?${params.toString()}`
     );
 
     if (!response.ok) {

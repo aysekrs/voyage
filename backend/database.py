@@ -13,7 +13,11 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 if not DATABASE_URL:
     raise RuntimeError("DATABASE_URL bulunamadi!")
 
-# PostgreSQL bağlantısını hazırla
+# PostgreSQL bağlantısını hazırla.
+# 8. hafta: "postgresql://" adresinde SQLAlchemy psycopg2 arar; projede psycopg 3
+# kurulu (requirements.txt), bu yüzden sürücü açıkça psycopg yapılır (Docker'da gerekli).
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://"):]
 engine = create_engine(DATABASE_URL)
 
 # Veritabanı oturumlarını oluştur

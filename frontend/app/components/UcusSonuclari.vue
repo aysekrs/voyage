@@ -237,7 +237,7 @@ async function ucusGetir(
   })
 
   const response = await fetch(
-    `http://localhost:8000/external/flights/real?${params}`
+    `/api/dis/ucuslar?${params}`
   )
 
   if (!response.ok) {
@@ -388,7 +388,7 @@ async function ucusuKaydet(
 
   try {
     const response = await fetch(
-      `http://localhost:8000/trips/${props.tripId}/flights`,
+      `/api/trips/${props.tripId}/flights`,
       {
         method: 'POST',
         credentials: 'include',
@@ -413,9 +413,8 @@ async function ucusuKaydet(
     if (!response.ok) {
       const body = await response.json().catch(() => ({}))
       throw new Error(
-        typeof body.detail === 'string'
-          ? body.detail
-          : `Kayıt başarısız (${response.status}).`
+        body.message || (typeof body.detail === 'string' ? body.detail : '') ||
+          `Kayıt başarısız (${response.status}).`
       )
     }
 

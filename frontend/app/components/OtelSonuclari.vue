@@ -99,7 +99,7 @@ async function otelAra() {
     })
 
     const response = await fetch(
-      `http://localhost:8000/external/hotels/real?${params}`
+      `/api/dis/oteller?${params}`
     )
 
     if (!response.ok) {

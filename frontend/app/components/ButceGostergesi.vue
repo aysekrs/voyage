@@ -1,7 +1,13 @@
 <script setup lang="ts">
 // Bütçe göstergesi: planlanan bütçe, seçilen şehrin tahmini toplam maliyeti
 // ve 7. haftadan beri Kişi B'nin masraf modülündeki gerçek harcamalar.
-const props = defineProps<{ tripId: number, budget: number | string | null, destinationId: number | null }>()
+const props = defineProps<{
+  tripId: number
+  budget: number | string | null
+  destinationId: number | null
+  duzenlenebilir?: boolean
+}>()
+const emit = defineEmits<{ (e: 'duzenle'): void }>()
 
 interface Secenek {
   destination_id: number
@@ -55,7 +61,10 @@ onMounted(async () => {
   <section class="butce v-kart" aria-label="Bütçe durumu">
     <div class="ust">
       <h3>Bütçe</h3>
-      <span v-if="tahmini" class="v-tahmini" title="Uçuş ya da otel kaydetmediysen tahmini fiyat kullanılır.">≈ tahmini</span>
+      <div class="ust-sag">
+        <span v-if="tahmini" class="v-tahmini" title="Uçuş ya da otel kaydetmediysen tahmini fiyat kullanılır.">≈ tahmini</span>
+        <button v-if="duzenlenebilir" type="button" class="degistir" @click="emit('duzenle')">Değiştir</button>
+      </div>
     </div>
 
     <div v-if="yukleniyor" class="v-iskelet iskelet" />
@@ -113,6 +122,28 @@ onMounted(async () => {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
+}
+
+.ust-sag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.degistir {
+  padding: 3px 10px;
+  border: 1px solid var(--v-line);
+  border-radius: 999px;
+  background: white;
+  color: var(--v-lilac-deep);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.degistir:hover {
+  background: var(--v-surface-soft);
 }
 
 h3 {
