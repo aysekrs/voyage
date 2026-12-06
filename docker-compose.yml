@@ -1,0 +1,48 @@
+# VoyageAI - tek komutla bütün sistem:   docker compose up --build
+# Site: http://localhost:3005   (backend dışarı açık değil; Nuxt üzerinden konuşulur)
+#
+# Gerekenler: backend/.env (JWT_SECRET, API anahtarları vb.; .env.example'a bakın).
+# DATABASE_URL burada konteynerdeki veritabanına göre ayarlanır, .env'dekinin yerine geçer.
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: voyageai_db
+      POSTGRES_USER: voyage
+      POSTGRES_PASSWORD: ${DB_SIFRE:-voyage-yerel-sifre}
+    volumes:
+      - veritabani:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U voyage -d voyageai_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://voyage:${DB_SIFRE:-voyage-yerel-sifre}@db:5432/voyageai_db
+      DEMO_VERI: ${DEMO_VERI:-false}
+      # Site http üzerinden açılıyorsa false; https arkasında true yapın
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${SITE_ADRESI:-http://localhost:3005}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    environment:
+      FASTAPI_URL: http://backend:8000
+    ports:
+      - "3005:3000"
+    depends_on:
+      - backend
+
+volumes:
+  veritabani:

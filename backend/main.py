@@ -569,7 +569,9 @@ app.add_middleware(
     CORSMiddleware,
     # Nuxt varsayılan olarak 3000'de açılır; 3005 eski ayar
     allow_origins=["http://localhost:3000", "http://127.0.0.1:3000",
-                   "http://localhost:3005", "http://127.0.0.1:3005"],
+                   "http://localhost:3005", "http://127.0.0.1:3005"]
+    # 8. hafta: canlı site adresi (virgülle birden fazla) docker-compose / .env'den
+    + [o.strip() for o in os.environ.get("CORS_ORIGINS", "").split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
