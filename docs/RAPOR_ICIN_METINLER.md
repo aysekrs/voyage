@@ -22,7 +22,7 @@ commit'ler bu süreçte asistanla hazırlanan değişikliklerdir.
 ## Değerlendirme
 
 ### Otomatik testler
-Backend'de [210] test fonksiyonu bulunmaktadır. Saf hesap modülleri (maliyet
+Backend'de 210 test fonksiyonu bulunmaktadır; parametreli testlerle birlikte 440 test durumu çalıştırılır (son çalıştırmada 431 geçti, 9'u dış servis gerektirdiği için atlandı). Saf hesap modülleri (maliyet
 ve puan hesabı, fiyat tahmini, rota algoritması, masraf bölüşümü, AI bilgi
 çıkarma) veritabanı olmadan; erişim kontrolü, seyahat API'si, masraf API'si
 ve uçtan uca akış testleri ise geçici bir PostgreSQL veritabanında çalışır.
