@@ -133,6 +133,17 @@ def _seyahat_uc_noktalari(ortam):
         ("DELETE", f"/trips/{t}/guests/1", None),
         ("POST", f"/trips/{t}/settlements", {"debtor_member_id": 1, "creditor_member_id": 2, "amount_try": 5}),
         ("DELETE", f"/trips/{t}/settlements/1", None),
+        # 9. hafta (Ayşe): bütçe koçu, grup uzlaştırıcı, fiş okuma
+        ("GET", f"/trips/{t}/butce-kocu", None),
+        ("GET", f"/trips/{t}/grup-tercihleri", None),
+        # Olmayan bir üye: katılımcı kendi tercihini girebilir ama başkasınınkini (burada
+        # seyahatte olmayan birinin) giremez; yabancı ve oturumsuz zaten reddedilir.
+        ("PUT", f"/trips/{t}/grup-tercihleri", {
+            "member_id": 999999999, "nature_weight": 25, "food_weight": 25,
+            "history_weight": 25, "nightlife_weight": 25,
+        }),
+        ("GET", f"/trips/{t}/grup-uzlasma", None),
+        ("POST", f"/trips/{t}/expenses/fis-oku", {"gorsel": "data:image/jpeg;base64," + "A" * 40}),
     ]
 
 
@@ -143,8 +154,10 @@ MASRAF = {
 # Katılımcının yapması NORMAL olan değişiklikler (ortak masraf, misafir, ödeme)
 KATILIMCI_YAPABILIR = {
     ("POST", "/expenses"), ("POST", "/guests"), ("POST", "/settlements"),
+    # 9. hafta: fiş okuma bir şey kaydetmez, masraf formunu doldurur
+    ("POST", "/fis-oku"),
 }
-UC_NOKTA_SAYISI = 26
+UC_NOKTA_SAYISI = 31
 
 
 # ---------------------------------------------------------------- testler

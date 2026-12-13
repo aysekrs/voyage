@@ -17,7 +17,9 @@ tasarım kararları ekip tarafından belirlenmiştir. Asistanın önerdiği her
 değişiklik ekip üyelerince yerel ortamda çalıştırılıp denenmiş, GitHub
 üzerinde ayrı dallarda tutulmuş ve çekme isteği (pull request) ile
 incelenerek birleştirilmiştir. Depo geçmişinde "Claude" adıyla görünen
-commit'ler bu süreçte asistanla hazırlanan değişikliklerdir.
+commit'ler bu süreçte asistanla hazırlanan değişikliklerdir; son haftada
+eklenen özellikler de asistan desteğiyle hazırlanmış ve ekip üyesinin adıyla
+commit edilmiştir.
 
 ## Değerlendirme
 

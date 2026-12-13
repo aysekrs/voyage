@@ -154,3 +154,18 @@ def current_user(token):
             raise HTTPException(401, "Oturum geçersiz. Lütfen yeniden giriş yapın.")
 
     return payload, row["email"]
+
+
+def seyahat_uyeligi(db, trip_id: int, user_id: int):
+    """Kullanıcının bu seyahatteki üyeliği: {"member_id", "role"}.
+
+    Üye değilse 404 döner (403 değil): başkasının seyahatinin varlığı bile
+    belli olmasın. 9. haftada eklenen uç noktalar (bütçe koçu, grup
+    uzlaştırıcı, fiş okuma) bunu kullanır."""
+    satir = db.execute(
+        "SELECT id AS member_id, role FROM trip_members WHERE trip_id = %s AND user_id = %s",
+        (trip_id, user_id),
+    ).fetchone()
+    if not satir:
+        raise HTTPException(404, "Seyahat bulunamadı.")
+    return satir
