@@ -17,6 +17,14 @@ from psycopg.rows import dict_row
 from fastapi import HTTPException, Request
 from pwdlib import PasswordHash
 
+# .env burada, ayarlar okunmadan ÖNCE yüklenir. (Bölmeden önce main.py'de bu iş
+# dolaylı olarak database.py'nin içe aktarılmasıyla yapılıyordu.) Ortamda zaten
+# tanımlı değerler (docker compose, Render, CI) .env'dekilerin önüne geçer.
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
+
 DATABASE_URL = os.environ.get("DATABASE_URL", "")
 JWT_SECRET = os.environ.get("JWT_SECRET", "")
 DEV_MODE = os.environ.get("DEV_MODE", "false").lower() == "true"
