@@ -1,0 +1,77 @@
+# 9. hafta: Render Blueprint. Render panelinde "New > Blueprint" ile bu repo
+# seçilince veritabanı, backend ve frontend birlikte kurulur.
+# Adım adım anlatım: docs/YAYIN_RENDER.md
+#
+# Not: "sync: false" olan değerleri Render ilk kurulumda panelde sorar;
+# anahtarlar bu dosyaya ya da repoya hiçbir zaman yazılmaz.
+
+databases:
+  - name: voyageai-db
+    plan: free
+    databaseName: voyageai_db
+    user: voyage
+
+services:
+  - type: web
+    name: voyageai-backend
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: voyageai-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DEV_MODE
+        value: "false"
+      # Demo kullanıcısı ve hazır seyahatler (kurulum.py --demo ile aynı)
+      - key: DEMO_VERI
+        value: "true"
+      # Ücretsiz planda bellek az: tek işçi
+      - key: WEB_WORKERS
+        value: "1"
+      # Frontend'in adresi, ör. https://voyageai-frontend.onrender.com
+      - key: CORS_ORIGINS
+        sync: false
+      # AI asistan (boş bırakılırsa kural tabanlı çalışır)
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      # Gerçek uçuş/otel verisi (boşsa örnek veri)
+      - key: FLIGHT_API_KEY
+        sync: false
+      - key: FLIGHT_API_HOST
+        sync: false
+      - key: HOTEL_API_KEY
+        sync: false
+      - key: HOTEL_API_HOST
+        sync: false
+      # Kayıt kodunu e-postayla göndermek için
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+
+  - type: web
+    name: voyageai-frontend
+    runtime: docker
+    plan: free
+    rootDir: frontend
+    dockerfilePath: ./Dockerfile
+    envVars:
+      # Backend'in adresi, ör. https://voyageai-backend.onrender.com
+      - key: FASTAPI_URL
+        sync: false

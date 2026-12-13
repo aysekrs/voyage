@@ -2,6 +2,8 @@
 
 Yapay zekâ destekli seyahat ve bütçe planlayıcı (bitirme projesi).
 
+[![Testler](https://github.com/aysekrs/voyage/actions/workflows/testler.yml/badge.svg)](https://github.com/aysekrs/voyage/actions/workflows/testler.yml)
+
 Kullanıcı ne istediğini cümleyle yazar ("3 kişiyiz, 40 bin TL bütçeyle tarih ve yemek
 ağırlıklı bir yere gitmek istiyoruz"); VoyageAI seyahati oluşturur, bütçeye ve ilgi
 alanlarına göre şehir önerir, seçilen şehir için günlük gezi rotası çıkarır ve yolculuk
@@ -117,13 +119,60 @@ Hesaplar kuruş cinsinden tam sayıyla yapılır; bölüşümde kuruş kaybolmaz
 
 | Konu | Dosyalar | Ne yapar |
 |---|---|---|
-| Giriş ve hesap güvenliği | `main.py`, `frontend/app/pages/login.vue`, `server/utils/authProxy.ts` | E-posta doğrulamalı kayıt, argon2 şifre, HttpOnly JWT çerezi, oturum iptali, giriş kilidi, istek sınırı, güvenlik kayıtları, KVKK onayı |
-| Seyahatler ve üyeler | `main.py`, `trip_durumu.py`, `dashboard_routes.py`, `ek_routes.py` | Seyahat oluşturma/düzenleme/silme, taslak → planlandı → tamamlandı, panel, katılımcı ekleme, favori şehirler, yazdırılabilir özet |
+| Giriş ve hesap güvenliği | `auth_routes.py`, `cekirdek.py`, `frontend/app/pages/login.vue`, `server/utils/authProxy.ts` | E-posta doğrulamalı kayıt, argon2 şifre, HttpOnly JWT çerezi, oturum iptali, giriş kilidi, istek sınırı, güvenlik kayıtları, KVKK onayı |
+| Seyahatler ve üyeler | `trip_routes.py`, `trip_durumu.py`, `dashboard_routes.py`, `ek_routes.py` | Seyahat oluşturma/düzenleme/silme, taslak → planlandı → tamamlandı, panel, katılımcı ekleme, favori şehirler, yazdırılabilir özet |
 | Uçuş, otel, kur | `external_api.py`, `rapidapi_service.py`, `kur_servisi.py` | RapidAPI ile canlı uçuş/otel (yoksa örnek veri), Frankfurter kurları; önbellek (`api_cache`), zaman aşımı, tekrar deneme, devre kesici |
 | Maliyet ve puanlama | `cost_calculator.py`, `fiyat_tahmini.py`, `trip_options.py` | Her aday şehir için uçuş + konaklama + yemek + aktivite + ulaşım; kayıtlı fiyat yoksa mesafe ve ülke seviyesine göre tahmin; genel puan = %60 ilgi + %40 bütçe uyumu |
 | Arayüz | `frontend/app/` (Keşfet, öneriler, seyahat sayfası, panel, profil) | Ortak tasarım bileşenleri, şehir fotoğrafları (Vikipedi), hava durumu (Open-Meteo), karşılaştırma, telefon uyumu |
 | Güvenlik ve test | `tests/test_erisim.py`, `tests/test_uctan_uca.py`, `guvenlik_kontrol.py` | Seyahate bağlı 26 uç noktada yabancı/katılımcı/oturumsuz erişim testi, baştan sona akış testi, anahtar sızıntısı kontrolü |
-| Kurulum | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile`, `kurulum.py` | Tek komutla production kurulumu, boş veritabanını otomatik hazırlama |
+| Kurulum ve yayın | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile`, `kurulum.py`, `render.yaml` | Tek komutla production kurulumu, boş veritabanını otomatik hazırlama, Render'da yayın |
+| Sürekli entegrasyon | `.github/workflows/testler.yml` | Her push/PR'da PostgreSQL üzerinde backend testleri ve frontend build |
 
 Para hesapları Decimal ile yapılır, kuruşa yuvarlanır; bütün dış servisler çökse de site
 yedek veriyle çalışmaya devam eder.
+
+## Backend dosya düzeni
+
+`main.py` yalnızca uygulamayı kurar ve router'ları bağlar. Ortak altyapı
+(veritabanı bağlantısı, oturum doğrulama, istek sınırı) `cekirdek.py`'dedir;
+her özellik kendi `*_routes.py` dosyasındadır. Tablolar yalnızca Alembic
+migration'larıyla oluşturulur (`python -m alembic upgrade head`).
+
+**Adlandırma:** Veritabanı tablo ve sütun adları İngilizce, snake_case (plan
+belgesindeki şema tek kaynaktır). Python dosya ve fonksiyon adları
+geliştirme sırasında Türkçe ve İngilizce karışık verilmiştir; iki kişinin
+kodunu kırmamak için toplu yeniden adlandırma yapılmadı. Yeni kodda dosya
+adları Türkçe, API ve veritabanı adları İngilizce tutulur.
+
+## Yayın
+
+Render'da yayın için: [`docs/YAYIN_RENDER.md`](docs/YAYIN_RENDER.md).
+
+## Değerlendirme
+
+AI asistanın cümleden bilgi çıkarma başarısı 50 cümlelik bir test setiyle ölçülür:
+
+```
+python degerlendirme/ai_degerlendir.py          # kural tabanlı
+python degerlendirme/ai_degerlendir.py --llm    # backend/.env'deki LLM ile
+```
+
+Sonuçlar `degerlendirme/sonuclar/` altına yazılır. Son ölçüm (kural tabanlı):
+alan doğruluğu %98, bütün alanları doğru cümle 40/50.
+
+## Geliştirme süreci ve yapay zekâ araçları
+
+Geliştirmede yapay zekâ destekli kodlama asistanları kullanıldı; depo
+geçmişinde "Claude" yazarlı commit'ler bu asistanla hazırlanan değişikliklerdir.
+Gereksinimler, 9 haftalık plan, veritabanı şeması, iş bölümü ve tasarım
+kararları ekibe aittir. Her değişiklik ayrı bir dalda tutulup çalıştırılarak
+denendi ve pull request ile incelenip birleştirildi.
+
+## Belgeler
+
+| Belge | İçerik |
+|---|---|
+| [`docs/YAYIN_RENDER.md`](docs/YAYIN_RENDER.md) | Render'da yayın adımları |
+| [`docs/RAPOR_ICIN_METINLER.md`](docs/RAPOR_ICIN_METINLER.md) | Rapora eklenecek değerlendirme, sınırlılıklar ve beyan metinleri |
+| [`docs/SAVUNMA_REHBERI_AYSE.md`](docs/SAVUNMA_REHBERI_AYSE.md) | Kişi A modülleri için sözlü savunma hazırlığı |
+| [`docs/NAZLI_ICIN_YAPILACAKLAR.md`](docs/NAZLI_ICIN_YAPILACAKLAR.md) | Kişi B alanında kalan işler |
