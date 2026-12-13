@@ -189,6 +189,59 @@ function duzenle(m: Masraf) {
   formAcik.value = true
 }
 
+// 9. hafta (Ayşe, Nazlı'nın onayıyla): fişin fotoğrafından formu doldur.
+// Görüntü önce tarayıcıda küçültülür (en fazla 1600 px, JPEG), sonra LLM'e gider.
+// Sonuç kaydedilmez; sadece forma yazılır, kullanıcı kontrol edip kaydeder.
+const fisOkunuyor = ref(false)
+const fisGirdisi = ref<HTMLInputElement | null>(null)
+
+function gorseliKucult(dosya: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(dosya)
+    const img = new Image()
+    img.onload = () => {
+      const oran = Math.min(1, 1600 / Math.max(img.width, img.height))
+      const tuval = document.createElement('canvas')
+      tuval.width = Math.round(img.width * oran)
+      tuval.height = Math.round(img.height * oran)
+      tuval.getContext('2d')!.drawImage(img, 0, 0, tuval.width, tuval.height)
+      URL.revokeObjectURL(url)
+      resolve(tuval.toDataURL('image/jpeg', 0.85))
+    }
+    img.onerror = () => {
+      URL.revokeObjectURL(url)
+      reject(new Error('Görüntü açılamadı.'))
+    }
+    img.src = url
+  })
+}
+
+async function fisOku(e: Event) {
+  const dosya = (e.target as HTMLInputElement).files?.[0]
+  if (!dosya) return
+  fisOkunuyor.value = true
+  hata.value = ''
+  bilgi.value = ''
+  try {
+    const gorsel = await gorseliKucult(dosya)
+    const s = await $fetch<{ description: string | null, amount: number | null, currency: string | null,
+      category: string, expense_date: string | null }>(
+      `/api/trips/${props.tripId}/expenses/fis-oku`, { method: 'POST', body: { gorsel } }
+    )
+    if (s.description) form.description = s.description
+    if (s.amount) form.amount = s.amount
+    if (s.currency) form.currency = s.currency
+    if (s.category) form.category = s.category
+    if (s.expense_date) form.expense_date = s.expense_date
+    bilgi.value = 'Fiş okundu. Bilgileri kontrol edip kaydet.'
+  } catch (err: any) {
+    hata.value = hataMesaji(err, 'Fiş okunamadı.')
+  } finally {
+    fisOkunuyor.value = false
+    if (fisGirdisi.value) fisGirdisi.value.value = ''
+  }
+}
+
 function formIptal() {
   formAcik.value = false
   formuSifirla()
@@ -343,7 +396,14 @@ onMounted(yukle)
         </div>
 
         <form v-if="formAcik" class="form" @submit.prevent="kaydet">
-          <p class="form-baslik">{{ duzenlenen ? 'Masrafı düzenle' : 'Yeni masraf' }}</p>
+          <div class="form-ust">
+            <p class="form-baslik">{{ duzenlenen ? 'Masrafı düzenle' : 'Yeni masraf' }}</p>
+            <label class="v-buton-ikincil fis-dugme" :class="{ pasif: fisOkunuyor }">
+              <input ref="fisGirdisi" type="file" accept="image/*" capture="environment" hidden
+                :disabled="fisOkunuyor" @change="fisOku" />
+              <span aria-hidden="true">📷</span> {{ fisOkunuyor ? 'Fiş okunuyor…' : 'Fişten doldur' }}
+            </label>
+          </div>
           <div class="izgara">
             <label class="genis">
               <span class="v-etiket">Açıklama</span>
@@ -581,6 +641,24 @@ onMounted(yukle)
 .form-baslik {
   margin: 0;
   font-weight: 800;
+}
+
+/* 9. hafta: fişten doldur */
+.form-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fis-dugme {
+  padding: 7px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fis-dugme.pasif {
+  opacity: 0.6;
+  pointer-events: none;
 }
 
 .izgara {

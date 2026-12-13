@@ -456,6 +456,12 @@ watch(
             :is-owner="seyahat.role === 'owner'"
             @secildi="secimSonrasiYenile"
           />
+
+          <!-- 9. hafta: önerilerden sonra bütçe koçu ve grup uzlaştırıcı -->
+          <div class="ek-araclar">
+            <ButceKocu :key="`koc-${seyahat.id}-${yenileme}`" :trip-id="seyahat.id" />
+            <GrupUzlastirici :key="`grup-${seyahat.id}`" :trip-id="seyahat.id" />
+          </div>
         </div>
       </div>
 

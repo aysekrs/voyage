@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import type { Agirliklar, Kisilik } from '~/utils/kisilik'
 
 const emit = defineEmits<{ (e: 'olusturuldu', id: number): void }>()
 const route = useRoute()
@@ -36,6 +37,18 @@ const form = reactive({
 
 const yukleniyor = ref(false)
 const mesaj = ref('')
+
+// 9. hafta: seyahat kişiliği testi ağırlıkları doldurur
+const testAcik = ref(false)
+const kisilik = ref<Kisilik | null>(null)
+function testiUygula(sonuc: { agirliklar: Agirliklar, kisilik: Kisilik }) {
+  form.nature_weight = sonuc.agirliklar.nature
+  form.food_weight = sonuc.agirliklar.food
+  form.history_weight = sonuc.agirliklar.history
+  form.nightlife_weight = sonuc.agirliklar.nightlife
+  kisilik.value = sonuc.kisilik
+  testAcik.value = false
+}
 const basarili = ref(false)
 
 const toplamAgirlik = computed(() =>
@@ -205,6 +218,15 @@ async function seyahatOlustur() {
         <h2>Nelerden hoşlanırsın?</h2>
         <p class="v-yardim ust-not">Şehir önerileri bu dağılıma göre puanlanır.</p>
 
+        <button type="button" class="kisilik-dugme" @click="testAcik = true">
+          <span aria-hidden="true">✦</span>
+          {{ kisilik ? 'Testi yeniden çöz' : 'Emin değil misin? 5 soruluk kişilik testini çöz' }}
+        </button>
+        <p v-if="kisilik" class="kisilik-etiket">
+          {{ kisilik.ikon }} <strong>{{ kisilik.ad }}</strong> · ağırlıklar testine göre ayarlandı
+        </p>
+        <KisilikTesti v-if="testAcik" @uygula="testiUygula" @kapat="testAcik = false" />
+
         <label v-for="alan in ilgiAlanlari" :key="alan.key" class="ilgi" :for="`weight-${alan.key}`">
           <span class="ilgi-ad"><span class="ilgi-ikon">{{ alan.icon }}</span>{{ alan.label }}</span>
           <strong>{{ form[alan.key] }}</strong>
@@ -232,6 +254,26 @@ async function seyahatOlustur() {
 </template>
 
 <style scoped>
+.kisilik-dugme {
+  width: 100%;
+  margin: 4px 0 14px;
+  padding: 11px 14px;
+  border: 1px dashed var(--v-lilac);
+  border-radius: 14px;
+  background: var(--v-surface-soft);
+  color: var(--v-lilac-deep);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kisilik-dugme:hover {
+  background: #f0ebf9;
+}
+.kisilik-etiket {
+  margin: -6px 0 14px;
+  color: var(--v-muted);
+  font-size: 14px;
+}
 .yeni-ust {
   max-width: 680px;
   margin-bottom: 24px;

@@ -126,6 +126,10 @@ Hesaplar kuruş cinsinden tam sayıyla yapılır; bölüşümde kuruş kaybolmaz
 | Arayüz | `frontend/app/` (Keşfet, öneriler, seyahat sayfası, panel, profil) | Ortak tasarım bileşenleri, şehir fotoğrafları (Vikipedi), hava durumu (Open-Meteo), karşılaştırma, telefon uyumu |
 | Güvenlik ve test | `tests/test_erisim.py`, `tests/test_uctan_uca.py`, `guvenlik_kontrol.py` | Seyahate bağlı 26 uç noktada yabancı/katılımcı/oturumsuz erişim testi, baştan sona akış testi, anahtar sızıntısı kontrolü |
 | Kurulum ve yayın | `docker-compose.yml`, `backend/Dockerfile`, `frontend/Dockerfile`, `kurulum.py`, `render.yaml` | Tek komutla production kurulumu, boş veritabanını otomatik hazırlama, Render'da yayın |
+| Bütçe koçu | `butce_kocu.py`, `ButceKocu.vue` | Bütçe aşılınca kaç gece kısaltılacağını, bütçeye giren en uygun şehri, en büyük maliyet kalemini ve gereken artışı hesaplar; LLM sonucu doğal dille anlatır |
+| Grup uzlaştırıcı | `grup_uzlasma.py`, `GrupUzlastirici.vue` | Her üyenin ilgi ağırlıklarından şehirleri ortalama ve "en az mutsuzluk" yöntemleriyle sıralar; kimseyi geride bırakmayan şehri önerir |
+| Seyahat kişiliği testi | `app/utils/kisilik.ts`, `KisilikTesti.vue` | 5 soruyla ilgi ağırlıklarını ve bir kişilik kartı ("Kültür Kâşifi") üretir; yeni seyahat formunda ve grup uzlaştırıcıda kullanılır |
+| Fişten masraf okuma | `fis_okuma.py`, `SeyahatMasraflari.vue` (Nazlı'nın onayıyla) | Fiş fotoğrafından açıklama, tutar, para birimi, kategori ve tarih; LLM cevabı kurallarla doğrulanır, sadece formu doldurur |
 | Sürekli entegrasyon | `.github/workflows/testler.yml` | Her push/PR'da PostgreSQL üzerinde backend testleri ve frontend build |
 
 Para hesapları Decimal ile yapılır, kuruşa yuvarlanır; bütün dış servisler çökse de site
@@ -164,6 +168,8 @@ alan doğruluğu %98, bütün alanları doğru cümle 40/50.
 
 Geliştirmede yapay zekâ destekli kodlama asistanları kullanıldı; depo
 geçmişinde "Claude" yazarlı commit'ler bu asistanla hazırlanan değişikliklerdir.
+9. haftadaki özellikler (bütçe koçu, grup uzlaştırıcı, kişilik testi, fiş okuma)
+de asistan desteğiyle hazırlanıp ekip üyesinin adıyla commit edilmiştir.
 Gereksinimler, 9 haftalık plan, veritabanı şeması, iş bölümü ve tasarım
 kararları ekibe aittir. Her değişiklik ayrı bir dalda tutulup çalıştırılarak
 denendi ve pull request ile incelenip birleştirildi.
