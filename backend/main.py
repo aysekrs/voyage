@@ -128,3 +128,12 @@ ek_routes.register(app, conn, current_user)
 # 7. hafta (Kişi B): ortak masraf
 from expense_routes import router as expense_router  # noqa: E402
 app.include_router(expense_router)
+
+# 9. hafta (Ayşe): bütçe koçu, grup uzlaştırıcı, fişten masraf okuma
+from butce_kocu import router as butce_kocu_router  # noqa: E402
+from grup_uzlasma import router as grup_uzlasma_router  # noqa: E402
+from fis_okuma import router as fis_okuma_router  # noqa: E402
+
+app.include_router(butce_kocu_router)
+app.include_router(grup_uzlasma_router)
+app.include_router(fis_okuma_router)
