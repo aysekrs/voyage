@@ -112,7 +112,7 @@ kapalıysa atlanır. AI asistanın gerçek modelle denemesi: `python ai_test.py`
 | AI asistan | `ai_cikarim.py`, `ai_routes.py`, `rota_istek.py`, `llm_dene.py` (LLM bağlantı denemesi) | Cümleden seyahat bilgisi çıkarma, sohbet, "müze yerine kafe" gibi rota isteklerini anlama |
 | Rota | `rota_planlayici.py`, `rota_algoritmasi.py`, `rota_filtre.py`, `rota_servisi.py`, `itinerary_routes.py` | En yakın komşu + 2-opt, yakın yerleri aynı güne toplama, filtreli ve sürümlü rota |
 | Sonuç açıklaması | `sonuc_aciklama.py`, `aciklama_routes.py` | Şehrin neden önerildiğini sade dille anlatma |
-| Ortak masraf | `masraf_hesap.py`, `expense_routes.py` | Eşit / özel bölme, döviz çevirme, bakiyeler, en az transferle borç sadeleştirme |
+| Ortak masraf | `masraf_hesap.py`, `expense_routes.py` | Eşit / özel bölme, döviz çevirme, bakiyeler, borç sadeleştirme (en fazla kişi − 1 ödeme) |
 
 Hesaplar kuruş cinsinden tam sayıyla yapılır; bölüşümde kuruş kaybolmaz.
 
@@ -170,6 +170,13 @@ Sonuçlar `degerlendirme/sonuclar/` altına yazılır. 50 cümlelik setteki ilk 
 doğruluğu, 40/50 tam doğru cümleydi; bulunan hatalar düzeltildi. Bu set düzeltmede kullanıldığı
 için genelleme başarısı, düzeltmelerden sonra yazılan 30 cümlelik ayrı setle ölçüldü:
 **alan doğruluğu %98, bütün alanları doğru cümle 26/30** (kural tabanlı).
+
+Rota ve ortak masraf da veritabanı gerekmeden ölçülür:
+
+```
+python degerlendirme/rota_degerlendir.py      # 86 şehirde sırasız / NN / NN + 2-opt, küçük şehirlerde en kısa yol
+python degerlendirme/masraf_degerlendir.py    # 1000 rastgele seyahatte kuruş korunumu ve ödeme sayısı
+```
 
 ## Geliştirme süreci ve yapay zekâ araçları
 
