@@ -77,7 +77,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 364,Berlin,Luisenbad,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kütüphane
 370,Berlin,Polizeimuseum,arastirilacak,,,,,
 373,Berlin,Panoramapunkt,ucretli,9,EUR,https://panoramapunkt.de/en/prices-tickets/,2026-12-01,Standart
-166,Bern,Zytglogge Saat Kulesi,arastirilacak,,,,,
+166,Bern,Zytglogge Saat Kulesi,ucretli,20,CHF,https://www.myswitzerland.com/en-ch/experiences/events/tour-of-the-zytglogge-clock-tower/,2026-12-14,Yetişkin rehberli kule turu (dışarıdan izlemek ücretsiz)
 167,Bern,Bern Eski Şehir,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi şehir merkezi
 168,Bern,Gül Bahçesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 225,Bilbao,Guggenheim Müzesi,ucretli,15,EUR,https://tickets.guggenheim-bilbao.eus/,2026-12-01,"Genel giriş, sesli rehber dahil"
@@ -136,7 +136,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 90,Hamburg,Speicherstadt,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi depo bölgesi
 91,Hamburg,Planten un Blomen,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 92,Hamburg,Reeperbahn,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: cadde
-267,Innsbruck,Altın Çatı,arastirilacak,,,,,
+267,Innsbruck,Altın Çatı,ucretli,7.2,EUR,https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl,2026-12-14,Yetişkin müze + Şehir Müzesi bileti (dışarıdan görmek ücretsiz)
 268,Innsbruck,Bergisel Kayakla Atlama Tepesi,ucretli,12,EUR,https://www.bergisel.info/at/ticketshop.php,2026-12-01,"Stadyum + asansör, yetişkin online"
 269,Innsbruck,Nordkette,ucretli,59,EUR,https://nordkette.com/en/service/tariffs/,2026-12-01,Innsbruck-Hafelekar gidiş-dönüş
 160,Interlaken,Harder Kulm,ucretli,22,CHF,https://www.jungfrau.ch/en-gb/harder-kulm/,2026-12-01,"Harderbahn, en düşük (""from"")"
@@ -363,3 +363,44 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 13,İzmir,İzmir Saat Kulesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan/anıt
 14,İzmir,Kordon,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: sahil yolu
 250,Şarm eş-Şeyh,Ras Muhammed Milli Parkı,ucretli,5,USD,https://cairoscene.com/Buzz/New-Fee-System-to-Be-Applied-on-Entrance-and-Use-of-Natural-Protectorates-Across-Egypt,2026-12-01,Koruma alanı yabancı günlük ücreti 5 USD (haber kaynağı)
+414,Nevşehir,Derinkuyu Yeraltı Şehri,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4,2026-12-14,T.C. vatandaşı yetişkin
+415,Nevşehir,Kaymaklı Yeraltı Şehri,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2207-nevsehir-kaymakli-underground-city/2207/4,2026-12-14,T.C. vatandaşı yetişkin
+412,Nevşehir,Paşabağları,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2211-nevsehir-zelve-pasabaglari-archaeological-site/2211/4,2026-12-14,T.C. vatandaşı yetişkin; Zelve-Paşabağları ortak bilet
+404,Antalya,Perge Antik Kenti,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/1969-antalya-perge-archaeological-site/1969/4,2026-12-14,T.C. vatandaşı yetişkin; 2027 tarifesine göre 1.4.2027'den itibaren T.C. vatandaşına ücretsiz
+24,Trabzon,Sümela Manastırı,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2245-trabzon-sumela-monastery/2245/4,2026-12-14,T.C. vatandaşı yetişkin
+410,Muğla,Kaunos Antik Kenti ve Kral Mezarları,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2186-mugla-kaunos-archaeological-site/2186/4,2026-12-14,T.C. vatandaşı yetişkin
+407,Muğla,Kayaköy,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4,2026-12-14,T.C. vatandaşı yetişkin
+408,Muğla,Amintas Kaya Mezarları,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2177-mugla-fethiye-amintas-orenyeri/2177/4,2026-12-14,T.C. vatandaşı yetişkin
+379,Trabzon,Trabzon Müzesi (Kostaki Konağı),ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2244-trabzon-museum-kostaki-house/2244/4,2026-12-14,T.C. vatandaşı yetişkin
+392,İzmir,İzmir Agora Ören Yeri,ucretli,6,EUR,https://www.turkishmuseums.com/museum/detail/2090-izmir-agora-archaeological-site/2090/4,2026-12-14,Tüm yetişkinler (yerli ve yabancı) tek tarife
+400,Antalya,Antalya Müzesi,kapali,,,https://www.gazetevatan.com/galeri/antalyada-ucret-tarifesi-var-kendisi-yok-1-yil-once-yikildigi-unutuldu-saskinlik-gizlenemedi-2406007,2026-12-14,"KAPALI: müze binası yıkıldı, yeni bina yapılıyor; rotadan çıkarılmalı"
+646,Asvan,Bitmemiş Dikilitaş,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/the-unfinished-obelisk,2026-12-14,Yabancı yetişkin
+647,Asvan,Fil Adası (Elephantine),ucretli,200,EGP,https://egymonuments.gov.eg/en/archaeological-sites/elephantine-1/,2026-12-14,Yabancı yetişkin
+648,Asvan,Nubya Müzesi,ucretli,400,EGP,https://egymonuments.gov.eg/en/museums/nubia-museum,2026-12-14,Yabancı yetişkin
+654,Gize,Keops Piramidi İç Ziyaret,ucretli,1000,EGP,https://egymonuments.gov.eg/en/monuments/the-great-pyramid/,2026-12-14,Yabancı yetişkin; ayrıca Gize alan bileti gerekir
+655,İskenderiye,Pompey Sütunu (Serapeum),ucretli,200,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-12-14,Yabancı yetişkin (Bakanlık tarifesi 5.11.2024)
+656,İskenderiye,Kom el-Şukafa Katakombları,ucretli,200,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-12-14,Yabancı yetişkin (Bakanlık tarifesi 5.11.2024)
+657,İskenderiye,İskenderiye Ulusal Müzesi,ucretli,220,EGP,https://egymonuments.gov.eg/en/museums/alexandria-national-museum,2026-12-14,Yabancı yetişkin
+663,Luksor,Medinet Habu,ucretli,230,EGP,https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu,2026-12-14,Yabancı yetişkin
+664,Luksor,Kraliçeler Vadisi,ucretli,220,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-12-14,Yabancı yetişkin (Bakanlık tarifesi 5.11.2024); Nefertari mezarı ayrı bilet
+665,Luksor,Luksor Müzesi,ucretli,400,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-12-14,Yabancı yetişkin (Bakanlık tarifesi 5.11.2024)
+666,Luksor,Mumyalama Müzesi,ucretli,220,EGP,https://egymonuments.gov.eg/en/museums/mummification-museum,2026-12-14,Yabancı yetişkin
+668,Luksor,Deir el-Medina,ucretli,220,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf,2026-12-14,Yabancı yetişkin (Bakanlık tarifesi 5.11.2024)
+670,Sakkara,Sakkara Serapeumu,ucretli,340,EGP,https://egymonuments.gov.eg/en/monuments/serapeum,2026-12-14,Yabancı yetişkin; Sakkara alan bileti ayrı
+907,Kahire,Mısır Medeniyeti Ulusal Müzesi,ucretli,550,EGP,https://egymonuments.gov.eg/en/museums/national-museum-of-egyptian-civilization-nmec,2026-12-14,Yabancı yetişkin
+909,Kahire,Sultan Hasan Camii,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/mosque-and-madrasa-of-sultan-hasan,2026-12-14,Yabancı yetişkin; Rifai Camii dahil
+910,Kahire,Bab Zuweyla,ucretli,100,EGP,https://egymonuments.gov.eg/en/monuments/bab-zuwayla,2026-12-14,Yabancı yetişkin
+787,Grindelwald,Männlichen,ucretli,34,CHF,https://www.myswitzerland.com/en-ch/planning/offers/grindelwald/,2026-12-14,"Yetişkin, Grindelwald Terminal–Männlichen gidiş-dönüş (en düşük)"
+790,Grindelwald,Jungfraujoch,ucretli,129.6,CHF,https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe,2026-12-14,"Yetişkin gidiş-dönüş, en düşük 'from' fiyatı; 1 Mayıs–31 Ekim 10 CHF zorunlu koltuk rezervasyonu"
+795,Interlaken,Thun Gölü Tekne Turu,ucretli,83,CHF,https://www.bls.ch/de/freizeit-und-ferien/ausfluege/schifffahrt-thunersee,2026-12-14,Yetişkin 2. sınıf günlük gemi kartı (Thun ve Brienz gölleri)
+796,Interlaken,Schynige Platte,ucretli,34,CHF,https://www.jungfrau.ch/shop/en/rucksack,2026-12-14,"Yetişkin, Wilderswil–Schynige Platte en düşük 'from' fiyatı"
+801,Lauterbrunnen,Schilthorn (Piz Gloria),ucretli,115,CHF,https://shop.schilthorn.ch/en/single-tickets/stechelberg-schilthorn,2026-12-14,"Yetişkin, Stechelberg–Schilthorn gidiş-dönüş"
+811,Luzern,Pilatus Dağı,ucretli,115,CHF,https://www.pilatus.ch/en/booking/prices,2026-12-14,"Yetişkin Golden Round Trip (2. sınıf gemi dahil, Mayıs–Ekim)"
+816,Luzern,Rigi Dağı,ucretli,84,CHF,https://www.rigi.ch/en/inform/q-a,2026-12-14,Yetişkin Rigi Bahnen günlük kartı
+821,Montreux,Rochers-de-Naye,ucretli,72.8,CHF,https://www.myswitzerland.com/en-gb/planning/offers/ticket-montreux-rochers-de-naye/,2026-12-14,"Yetişkin Montreux–Rochers-de-Naye gidiş-dönüş (yarım tarife 36,40 CHF)"
+824,Zermatt,Matterhorn Glacier Paradise,ucretli,120,CHF,https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2026/einzelfahrten-2026-27.pdf,2026-12-14,"Yetişkin Zermatt–Matterhorn Glacier Paradise gidiş-dönüş, temel sezon; sezona göre değişir"
+825,Zermatt,Sunnegga ve Leisee,ucretli,30,CHF,https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2026/einzelfahrten-2026-27.pdf,2026-12-14,"Yetişkin Zermatt–Sunnegga gidiş-dönüş, temel sezon; Leisee yürüyüşü ücretsiz"
+482,Hallstatt,Dachstein Buz Mağarası,ucretli,51.4,EUR,https://a.storyblok.com/f/243512/x/3e2085a577/dk_sommerfolder_dachstein-krippenstein_de.pdf,2026-12-14,"Yetişkin Dachstein Höhlenticket (teleferik 1. kısım + Buz ve Mamut mağarası), gişe fiyatı, Yaz 2026"
+262,Salzburg,Hohensalzburg Kalesi,ucretli,15.5,EUR,https://www.salzburg.info/de/veranstaltungen/veranstaltungskalender/festung-hohensalzburg_az_7955,2026-12-14,"Yetişkin Basic bilet, FestungsBahn gidiş-dönüş dahil"
+270,Hallstatt,Hallstatt Gölü,ucretsiz,0,,,2026-12-14,Giriş ücreti yok: göl kıyısı halka açık
+97,Heidelberg,Heidelberg Kalesi,ucretli,11,EUR,https://www.schloesser-und-gaerten.de/fileadmin/Presse/pressemeldungen/17_heidelberg_2026/ssg_schloss-heidelberg_pm_zukunft-schlossgarten_260630.pdf,2026-12-14,Yetişkin Schlossticket (alt Bergbahn gidiş-dönüş dahil)
