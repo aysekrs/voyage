@@ -1,23 +1,23 @@
 sehir,ad,osm_arama,kategori,enlem,boylam,koordinat_kaynagi,ziyaret_suresi,fiyat_turu,tutar,para_birimi,kaynak
 Trabzon,Uzungöl,Uzungöl,doğa,40.619126,40.29481,osm,180,ucretsiz,,,
 Trabzon,Trabzon Ayasofya Camii,Ayasofya Camii,tarih,41.003092,39.696108,osm,60,ucretsiz,,,
-Trabzon,Atatürk Köşkü,Atatürk Köşkü,tarih,40.979785,39.697459,osm,60,arastirilacak,,,
+Trabzon,Atatürk Köşkü,Atatürk Köşkü,tarih,40.979785,39.697459,osm,60,ucretli,100,TRY,https://61saat.com/yabanciya-aninda-ayri-tarife
 Trabzon,Boztepe Seyir Terası,Boztepe,doğa,40.998889,39.731813,osm,60,ucretsiz,,,
 Trabzon,Atatürk Alanı (Meydan Parkı),Atatürk Alanı,tarih,41.005162,39.730811,osm,45,ucretsiz,,,
-Trabzon,Trabzon Müzesi (Kostaki Konağı),Trabzon Müzesi,tarih,41.005001,39.726556,osm,60,arastirilacak,,,
+Trabzon,Trabzon Müzesi (Kostaki Konağı),Trabzon Müzesi,tarih,41.005001,39.726556,osm,60,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2244-trabzon-museum-kostaki-house/2244/4
 Trabzon,Zağnos Vadisi Parkı,Zağnos Vadisi,doğa,41.005402,39.718374,osm,45,ucretsiz,,,
 Trabzon,Trabzon Bedesteni ve Kemeraltı Çarşısı,Bedesten,yemek,41.007801,39.723656,osm,60,ucretsiz,,,
 Trabzon,Hamsiköy,Hamsiköy,yemek,40.687587,39.482189,osm,60,ucretsiz,,,
-Gaziantep,Gaziantep Kalesi ve Panorama Müzesi,Gaziantep Kalesi,tarih,37.066459,37.383206,osm,90,arastirilacak,,,
+Gaziantep,Gaziantep Kalesi ve Panorama Müzesi,Gaziantep Kalesi,tarih,37.066459,37.383206,osm,90,ucretli,100,TRY,https://yandex.com.tr/maps/org/25_aralik_panorama_muzesi/207472219136/
 Gaziantep,Bakırcılar Çarşısı,Bakırcılar Çarşısı,tarih,37.06225,37.386421,osm,60,ucretsiz,,,
 Gaziantep,Zincirli Bedesten,Zincirli Bedesten,tarih,37.062971,37.385467,osm,45,ucretsiz,,,
 Gaziantep,Tahmis Kahvesi,Tahmis Kahvesi,yemek,37.061219,37.387718,osm,45,ucretsiz,,,
 Gaziantep,Kurtuluş Camii,Kurtuluş Camii,tarih,37.060227,37.37562,osm,30,ucretsiz,,,
 Gaziantep,100. Yıl Atatürk Kültür Parkı,100. Yıl Atatürk Kültür Parkı,doğa,37.063768,37.365776,osm,60,ucretsiz,,,
-Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061316,37.377131,osm,45,arastirilacak,,,
+Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061316,37.377131,osm,45,ucretli,15,TRY,https://gazete27.com/gaziantep-te-muzelerin-guncel-giris-ucretleri/1082/
 İzmir,Kadifekale,Kadifekale,tarih,38.413784,27.144956,osm,60,ucretsiz,,,
 İzmir,Tarihi Asansör,Tarihi Asansör,tarih,38.408629,27.117479,osm,45,ucretsiz,,,
-İzmir,İzmir Agora Ören Yeri,İzmir Agorası,tarih,38.41907,27.138434,osm,60,arastirilacak,,,
+İzmir,İzmir Agora Ören Yeri,İzmir Agorası,tarih,38.41907,27.138434,osm,60,ucretli,6,EUR,https://www.turkishmuseums.com/museum/detail/2090-izmir-agora-archaeological-site/2090/4
 İzmir,Kızlarağası Hanı,Kızlarağası Hanı,tarih,38.421235,27.13326,osm,45,ucretsiz,,,
 İzmir,Alsancak,Kıbrıs Şehitleri Caddesi,gece_hayati,38.437242,27.143217,osm,120,ucretsiz,,,
 İzmir,Kültürpark,Kültürpark,doğa,38.427893,27.145528,osm,60,ucretsiz,,,
@@ -25,26 +25,26 @@ Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061
 İzmir,Şirince,Şirince,tarih,37.942352,27.432834,osm,120,ucretsiz,,,
 Antalya,Hadrian Kapısı,Hadrian Kapısı,tarih,36.885265,30.708548,osm,30,ucretsiz,,,
 Antalya,Yivli Minare,Yivli Minare,tarih,36.886503,30.704671,osm,30,ucretsiz,,,
-Antalya,Antalya Müzesi,Antalya Müzesi,tarih,36.885768,30.679758,osm,120,arastirilacak,,,
-Antalya,Kurşunlu Şelalesi,Kurşunlu Şelalesi,doğa,37.002354,30.820154,osm,90,arastirilacak,,,
+Antalya,Antalya Müzesi,Antalya Müzesi,tarih,36.885768,30.679758,osm,120,kapali,,,https://www.gazetevatan.com/galeri/antalyada-ucret-tarifesi-var-kendisi-yok-1-yil-once-yikildigi-unutuldu-saskinlik-gizlenemedi-2406007
+Antalya,Kurşunlu Şelalesi,Kurşunlu Şelalesi,doğa,37.002354,30.820154,osm,90,ucretli,95,TRY,https://www.tarimorman.gov.tr/DKMP/Menu/39/Korunan-Alanlar-Ucret-Tarifesi
 Antalya,Karaalioğlu Parkı,Karaalioğlu Parkı,doğa,36.879682,30.704812,osm,45,ucretsiz,,,
 Antalya,Lara Plajı,Lara Plajı,doğa,36.849331,30.834502,osm,180,ucretsiz,,,
-Antalya,Perge Antik Kenti,Perge,tarih,36.964466,30.85487,osm,120,arastirilacak,,,
+Antalya,Perge Antik Kenti,Perge,tarih,36.964466,30.85487,osm,120,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/1969-antalya-perge-archaeological-site/1969/4
 Antalya,Kaleiçi Yat Limanı,Kaleiçi Yat Limanı,gece_hayati,36.884363,30.70215,osm,90,ucretsiz,,,
-Muğla,Kelebekler Vadisi,Kelebekler Vadisi,doğa,36.497469,29.127172,osm,180,arastirilacak,,,
-Muğla,Kayaköy,Kayaköy,tarih,36.578132,29.087459,osm,90,arastirilacak,,,
-Muğla,Amintas Kaya Mezarları,Amintas Kaya Mezarı,tarih,36.618688,29.118143,osm,45,arastirilacak,,,
+Muğla,Kelebekler Vadisi,Kelebekler Vadisi,doğa,36.497469,29.127172,osm,180,ucretli,250,TRY,https://www.adayachtsailing.com/tr/blog/fethiye-kelebekler-vadisi-ne-nasil-gidilir-giris-ucreti-var-mi
+Muğla,Kayaköy,Kayaköy,tarih,36.578132,29.087459,osm,90,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4
+Muğla,Amintas Kaya Mezarları,Amintas Kaya Mezarı,tarih,36.618688,29.118143,osm,45,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2177-mugla-fethiye-amintas-orenyeri/2177/4
 Muğla,Fethiye Balık Pazarı,Fethiye Balık Pazarı,yemek,36.621041,29.111581,osm,90,ucretsiz,,,
-Muğla,Kaunos Antik Kenti ve Kral Mezarları,Kaunos,tarih,36.824524,28.624252,osm,120,arastirilacak,,,
+Muğla,Kaunos Antik Kenti ve Kral Mezarları,Kaunos,tarih,36.824524,28.624252,osm,120,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2186-mugla-kaunos-archaeological-site/2186/4
 Muğla,İztuzu Plajı,İztuzu,doğa,36.78835,28.625021,osm,180,ucretsiz,,,
-Nevşehir,Paşabağları,Paşabağları,doğa,38.677005,34.854906,osm,60,arastirilacak,,,
+Nevşehir,Paşabağları,Paşabağları,doğa,38.677005,34.854906,osm,60,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2211-nevsehir-zelve-pasabaglari-archaeological-site/2211/4
 Nevşehir,Devrent Vadisi,Devrent Vadisi,doğa,38.675075,34.884337,osm,45,ucretsiz,,,
-Nevşehir,Derinkuyu Yeraltı Şehri,Derinkuyu Yeraltı Şehri,tarih,38.373576,34.735122,osm,90,arastirilacak,,,
-Nevşehir,Kaymaklı Yeraltı Şehri,Kaymaklı Yeraltı Şehri,tarih,38.459927,34.752488,osm,90,arastirilacak,,,
+Nevşehir,Derinkuyu Yeraltı Şehri,Derinkuyu Yeraltı Şehri,tarih,38.373576,34.735122,osm,90,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2203-nevsehir-derinkuyu-underground-city/2203/4
+Nevşehir,Kaymaklı Yeraltı Şehri,Kaymaklı Yeraltı Şehri,tarih,38.459927,34.752488,osm,90,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2207-nevsehir-kaymakli-underground-city/2207/4
 Nevşehir,Avanos Çömlek Atölyeleri,Avanos,tarih,38.718737,34.846866,osm,60,ucretsiz,,,
 Nevşehir,Güvercinlik Vadisi,Güvercinlik Vadisi,doğa,38.630378,34.813069,osm,60,ucretsiz,,,
 Nevşehir,Kızılçukur Vadisi,Kızılçukur,doğa,38.650992,34.853594,osm,90,ucretsiz,,,
-Nevşehir,Ortahisar Kalesi,Ortahisar Kalesi,tarih,38.619809,34.864431,osm,45,arastirilacak,,,
+Nevşehir,Ortahisar Kalesi,Ortahisar Kalesi,tarih,38.619809,34.864431,osm,45,ucretli,100,TRY,https://kapadokyalist.com/blogs/kapadokya-gezi-rehberi/ortahisar-kalesi
 Dresden,Semperoper,Semperoper,tarih,51.05454,13.735226,osm,60,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
 Dresden,Residenzschloss,Residenzschloss Dresden,tarih,51.052567,13.73661,osm,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
 Dresden,Brühl Terası,Brühlsche Terrasse,tarih,51.05341,13.740608,osm,45,ucretsiz,,,
@@ -110,7 +110,7 @@ Hallstatt,Hallstatt Skywalk,Skywalk Hallstatt,doğa,47.561204,13.643534,osm,45,u
 Hallstatt,Kemik Evi (Beinhaus),Beinhaus,tarih,47.563638,13.648688,osm,20,ucretli,2,EUR,tahmin - resmi siteden dogrulanmali
 Hallstatt,Hallstatt Kartpostal Manzarası,Gosaumühlstraße,doğa,47.564594,13.649947,osm,20,ucretsiz,,,
 Hallstatt,Hallstatt Müzesi,Museum Hallstatt,tarih,47.561926,13.648974,osm,60,ucretli,10,EUR,tahmin - resmi siteden dogrulanmali
-Hallstatt,Dachstein Buz Mağarası,Dachstein-Rieseneishöhle,doğa,47.534901,13.718708,osm,180,arastirilacak,,,
+Hallstatt,Dachstein Buz Mağarası,Dachstein-Rieseneishöhle,doğa,47.534901,13.718708,osm,180,ucretli,51.4,EUR,https://a.storyblok.com/f/243512/x/3e2085a577/dk_sommerfolder_dachstein-krippenstein_de.pdf
 Innsbruck,Innsbruck Hofburg,Hofburg Innsbruck,tarih,47.268864,11.394899,osm,90,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
 Innsbruck,Ambras Şatosu,Schloss Ambras,tarih,47.256643,11.435199,osm,120,ucretli,16,EUR,tahmin - resmi siteden dogrulanmali
 Innsbruck,Maria-Theresien-Straße,Maria-Theresien-Straße,tarih,47.266117,11.393969,osm,45,ucretsiz,,,
@@ -281,33 +281,33 @@ Zaandam,Çar Petro Evi,Czaar Peterhuisje,tarih,52.437327,4.823418,osm,30,ucretli
 Zaandam,Inntel Hotel Cephesi,Inntel Hotels Amsterdam Zaandam,tarih,52.438095,4.81594,osm,20,ucretsiz,,,
 Zaandam,De Kat Boya Değirmeni,De Kat,tarih,52.474989,4.81786,osm,30,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
 Asvan,Nubya Köyü (Gharb Soheil),Gharb Soheil,tarih,24.057682,32.860194,osm,120,ucretsiz,,,
-Asvan,Asvan Yüksek Barajı,Aswan High Dam,tarih,23.97041,32.874896,osm,45,arastirilacak,,,
-Asvan,Bitmemiş Dikilitaş,Unfinished Obelisk,tarih,24.076912,32.895412,osm,45,arastirilacak,,,
-Asvan,Fil Adası (Elephantine),Elephantine,tarih,24.091055,32.890111,osm,90,arastirilacak,,,
-Asvan,Nubya Müzesi,Nubian Museum,tarih,24.079486,32.889153,osm,90,arastirilacak,,,
-Asvan,Nil'de Felucca Turu,Aswan Corniche,doğa,24.092829,32.896395,osm,90,arastirilacak,,,
+Asvan,Asvan Yüksek Barajı,Aswan High Dam,tarih,23.97041,32.874896,osm,45,ucretli,200,EGP,https://travelermania.com/guides/activities/sightseeing-aswan/
+Asvan,Bitmemiş Dikilitaş,Unfinished Obelisk,tarih,24.076912,32.895412,osm,45,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/the-unfinished-obelisk
+Asvan,Fil Adası (Elephantine),Elephantine,tarih,24.091055,32.890111,osm,90,ucretli,200,EGP,https://egymonuments.gov.eg/en/archaeological-sites/elephantine-1/
+Asvan,Nubya Müzesi,Nubian Museum,tarih,24.079486,32.889153,osm,90,ucretli,400,EGP,https://egymonuments.gov.eg/en/museums/nubia-museum
+Asvan,Nil'de Felucca Turu,Aswan Corniche,doğa,24.092829,32.896395,osm,90,ucretli,300,EGP,https://semelegantvoyage.com/en-us/aswan-felucca-sunset-ride/
 Asvan,Asvan Çarşısı,Aswan Souq,yemek,24.097844,32.901172,osm,60,ucretsiz,,,
 Dahşur,Eğri Piramit,Bent Pyramid,tarih,29.790236,31.209468,osm,60,ucretsiz,,,
 Dahşur,Kara Piramit (III. Amenemhat),Black Pyramid,tarih,29.791737,31.223906,osm,30,ucretsiz,,,
 Ebu Simbel,Ebu Simbel Ses ve Işık Gösterisi,Abu Simbel,gece_hayati,22.33712,31.625797,osm,60,arastirilacak,,,
 Gize,Panorama Noktası (Gize),Giza Panorama,doğa,29.966465,31.127918,osm,30,ucretsiz,,,
-Gize,Keops Piramidi İç Ziyaret,Great Pyramid of Giza,tarih,29.979165,31.134213,osm,45,arastirilacak,,,
-İskenderiye,Pompey Sütunu (Serapeum),Pompey's Pillar,tarih,31.181943,29.896521,osm,45,arastirilacak,,,
-İskenderiye,Kom el-Şukafa Katakombları,Catacombs of Kom El Shoqafa,tarih,31.178393,29.893048,osm,60,arastirilacak,,,
-İskenderiye,İskenderiye Ulusal Müzesi,Alexandria National Museum,tarih,31.20114,29.913147,osm,90,arastirilacak,,,
+Gize,Keops Piramidi İç Ziyaret,Great Pyramid of Giza,tarih,29.979165,31.134213,osm,45,ucretli,1000,EGP,https://egymonuments.gov.eg/en/monuments/the-great-pyramid/
+İskenderiye,Pompey Sütunu (Serapeum),Pompey's Pillar,tarih,31.181943,29.896521,osm,45,ucretli,200,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf
+İskenderiye,Kom el-Şukafa Katakombları,Catacombs of Kom El Shoqafa,tarih,31.178393,29.893048,osm,60,ucretli,200,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf
+İskenderiye,İskenderiye Ulusal Müzesi,Alexandria National Museum,tarih,31.20114,29.913147,osm,90,ucretli,220,EGP,https://egymonuments.gov.eg/en/museums/alexandria-national-museum
 İskenderiye,İskenderiye Kordonu (Corniche),Corniche,doğa,31.201005,29.899385,osm,60,ucretsiz,,,
 İskenderiye,Ebu'l Abbas el-Mursi Camii,Abu al-Abbas al-Mursi Mosque,tarih,31.20556,29.88222,wikipedia,30,ucretsiz,,,
 İskenderiye,Enfuşi Balık Restoranları,Anfoushi,yemek,31.210002,29.880023,osm,90,ucretsiz,,,
 İskenderiye,Stanley Köprüsü,Stanley Bridge,doğa,31.235904,29.949761,osm,20,ucretsiz,,,
 Luksor,Memnon Kolosları,Colossi of Memnon,tarih,25.720495,32.610441,osm,20,ucretsiz,,,
-Luksor,Medinet Habu,Medinet Habu,tarih,25.719966,32.600735,osm,90,arastirilacak,,,
-Luksor,Kraliçeler Vadisi,Valley of the Queens,tarih,25.727717,32.592758,osm,90,arastirilacak,,,
-Luksor,Luksor Müzesi,Luxor Museum,tarih,25.707663,32.644489,osm,90,arastirilacak,,,
-Luksor,Mumyalama Müzesi,Mummification Museum,tarih,25.702534,32.63988,osm,45,arastirilacak,,,
+Luksor,Medinet Habu,Medinet Habu,tarih,25.719966,32.600735,osm,90,ucretli,230,EGP,https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu
+Luksor,Kraliçeler Vadisi,Valley of the Queens,tarih,25.727717,32.592758,osm,90,ucretli,220,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf
+Luksor,Luksor Müzesi,Luxor Museum,tarih,25.707663,32.644489,osm,90,ucretli,400,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf
+Luksor,Mumyalama Müzesi,Mummification Museum,tarih,25.702534,32.63988,osm,45,ucretli,220,EGP,https://egymonuments.gov.eg/en/museums/mummification-museum
 Luksor,Luksor Çarşısı,Luxor Souq,yemek,25.698041,32.646549,osm,60,ucretsiz,,,
-Luksor,Deir el-Medina,Deir el-Medina,tarih,25.728378,32.601044,osm,60,arastirilacak,,,
+Luksor,Deir el-Medina,Deir el-Medina,tarih,25.728378,32.601044,osm,60,ucretli,220,EGP,https://www.mota.gov.eg/media/5a2ja2iu/ticket-english-5-11-2024-1.pdf
 Sakkara,İmhotep Müzesi,Imhotep Museum,tarih,29.869834,31.224846,osm,45,ucretsiz,,,
-Sakkara,Sakkara Serapeumu,Serapeum of Saqqara,tarih,29.876,31.21,wikipedia,60,arastirilacak,,,
+Sakkara,Sakkara Serapeumu,Serapeum of Saqqara,tarih,29.876,31.21,wikipedia,60,ucretli,340,EGP,https://egymonuments.gov.eg/en/monuments/serapeum
 Sakkara,Unas Piramidi,Pyramid of Unas,tarih,29.868188,31.214935,osm,30,ucretsiz,,,
 Sakkara,Mereruka Mastabası,Mastaba of Mereruka,tarih,29.875799,31.221203,osm,45,ucretsiz,,,
 Şarm eş-Şeyh,Naama Koyu,Naama Bay,gece_hayati,27.913257,34.32666,osm,120,ucretsiz,,,
@@ -315,7 +315,7 @@ Sakkara,Mereruka Mastabası,Mastaba of Mereruka,tarih,29.875799,31.221203,osm,45
 Şarm eş-Şeyh,SOHO Meydanı,Soho Square,gece_hayati,27.962728,34.393915,osm,90,ucretsiz,,,
 Şarm eş-Şeyh,Ras Um Sid Mercan Resifi,Ras Um Sid,doğa,27.848231,34.310403,osm,120,ucretsiz,,,
 Şarm eş-Şeyh,Sahabe Camii,Al Sahaba Mosque,tarih,27.866571,34.295213,osm,30,ucretsiz,,,
-Şarm eş-Şeyh,Shark's Bay,Sharks Bay,doğa,27.951153,34.381165,osm,120,arastirilacak,,,
+Şarm eş-Şeyh,Shark's Bay,Sharks Bay,doğa,27.951153,34.381165,osm,120,ucretsiz,,,https://beachesforkings.pages.dev/sharm-el-sheikh/sharks-bay/
 Braga,Braga Katedrali,Sé de Braga,tarih,41.550001,-8.426995,osm,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
 Braga,Sameiro Tapınağı,Santuário do Sameiro,tarih,41.541816,-8.369537,osm,45,ucretsiz,,,
 Braga,Jardim de Santa Bárbara,Jardim de Santa Bárbara,doğa,41.551381,-8.4259,osm,30,ucretsiz,,,
@@ -428,21 +428,21 @@ Cenevre,Kızılhaç Müzesi,Musée international de la Croix-Rouge et du Croissa
 Cenevre,Bains des Pâquis,Bains des Pâquis,doğa,46.210101,6.153699,osm,60,ucretli,2,CHF,tahmin - resmi siteden dogrulanmali
 Cenevre,Bourg-de-Four Meydanı,Place du Bourg-de-Four,gece_hayati,46.200323,6.149137,osm,90,ucretsiz,,,
 Grindelwald,Grindelwald Buzul Kanyonu,Gletscherschlucht Grindelwald,doğa,46.612259,8.049473,osm,60,ucretli,19,CHF,tahmin - resmi siteden dogrulanmali
-Grindelwald,Männlichen,Männlichen,doğa,46.61814,7.93804,osm,120,arastirilacak,,,
+Grindelwald,Männlichen,Männlichen,doğa,46.61814,7.93804,osm,120,ucretli,34,CHF,https://www.myswitzerland.com/en-ch/planning/offers/grindelwald/
 Grindelwald,Grindelwald Köy Merkezi,Grindelwald Dorfstrasse,yemek,46.624127,8.035721,osm,60,ucretsiz,,,
 Grindelwald,Kleine Scheidegg,Kleine Scheidegg,doğa,46.585173,7.96107,osm,90,ucretsiz,,,
-Grindelwald,Jungfraujoch,Jungfraujoch,doğa,46.547579,7.978974,osm,240,arastirilacak,,,
+Grindelwald,Jungfraujoch,Jungfraujoch,doğa,46.547579,7.978974,osm,240,ucretli,129.6,CHF,https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe
 Grindelwald,Grindelwald Kilisesi,Reformierte Kirche Grindelwald,tarih,46.625107,8.046196,osm,15,ucretsiz,,,
 Interlaken,Höheweg,Höheweg,yemek,46.686649,7.85826,osm,60,ucretsiz,,,
 Interlaken,Unspunnen Kalesi Kalıntıları,Burgruine Unspunnen,tarih,46.668659,7.857369,osm,45,ucretsiz,,,
 Interlaken,Iseltwald (Brienz Gölü),Iseltwald,doğa,46.71046,7.963457,osm,90,ucretsiz,,,
-Interlaken,Thun Gölü Tekne Turu,Interlaken West,doğa,46.682837,7.850792,osm,120,arastirilacak,,,
-Interlaken,Schynige Platte,Schynige Platte,doğa,46.652085,7.911367,osm,180,arastirilacak,,,
+Interlaken,Thun Gölü Tekne Turu,Interlaken West,doğa,46.682837,7.850792,osm,120,ucretli,83,CHF,https://www.bls.ch/de/freizeit-und-ferien/ausfluege/schifffahrt-thunersee
+Interlaken,Schynige Platte,Schynige Platte,doğa,46.652085,7.911367,osm,180,ucretli,34,CHF,https://www.jungfrau.ch/shop/en/rucksack
 Interlaken,Casino Kursaal Interlaken,Kursaal Interlaken,gece_hayati,46.687994,7.858629,osm,90,ucretsiz,,,
 Interlaken,St. Beatus Mağaraları,St. Beatus-Höhlen,doğa,46.684671,7.782307,osm,90,ucretli,20,CHF,tahmin - resmi siteden dogrulanmali
 Lauterbrunnen,Mürren,Mürren,doğa,46.55914,7.892879,osm,180,ucretsiz,,,
 Lauterbrunnen,Wengen,Wengen,doğa,46.605441,7.921724,osm,120,ucretsiz,,,
-Lauterbrunnen,Schilthorn (Piz Gloria),Schilthorn,doğa,46.557282,7.835174,osm,180,arastirilacak,,,
+Lauterbrunnen,Schilthorn (Piz Gloria),Schilthorn,doğa,46.557282,7.835174,osm,180,ucretli,115,CHF,https://shop.schilthorn.ch/en/single-tickets/stechelberg-schilthorn
 Lauterbrunnen,Lauterbrunnen Köyü,Lauterbrunnen,tarih,46.593904,7.907802,osm,45,ucretsiz,,,
 Lozan,Lozan Katedrali,Cathédrale de Lausanne,tarih,46.522581,6.635363,osm,45,ucretsiz,,,
 Lozan,Ouchy,Place de la Navigation,doğa,46.50685,6.625219,osm,60,ucretsiz,,,
@@ -453,22 +453,22 @@ Lozan,Lavaux Bağ Terasları,Lavaux,doğa,46.474905,6.777427,osm,180,ucretsiz,,,
 Lozan,Flon Mahallesi,Le Flon,gece_hayati,46.520861,6.629986,osm,120,ucretsiz,,,
 Lozan,Escaliers du Marché,Escaliers du Marché,tarih,46.521965,6.633716,osm,15,ucretsiz,,,
 Luzern,Musegg Surları,Museggmauer,tarih,47.054686,8.305611,osm,60,ucretsiz,,,
-Luzern,Pilatus Dağı,Pilatus Kulm,doğa,46.979371,8.255084,osm,240,arastirilacak,,,
+Luzern,Pilatus Dağı,Pilatus Kulm,doğa,46.979371,8.255084,osm,240,ucretli,115,CHF,https://www.pilatus.ch/en/booking/prices
 Luzern,Luzern Cizvit Kilisesi,Jesuitenkirche,tarih,47.050438,8.305149,osm,20,ucretsiz,,,
 Luzern,Rosengart Koleksiyonu,Sammlung Rosengart,tarih,47.049685,8.307317,osm,90,ucretli,20,CHF,tahmin - resmi siteden dogrulanmali
 Luzern,KKL Luzern,KKL Luzern,tarih,47.050297,8.312112,osm,30,ucretsiz,,,
 Luzern,Weinmarkt (Luzern Eski Şehir),Weinmarkt,yemek,47.052009,8.304816,osm,60,ucretsiz,,,
-Luzern,Rigi Dağı,Rigi Kulm,doğa,47.055841,8.484077,osm,240,arastirilacak,,,
+Luzern,Rigi Dağı,Rigi Kulm,doğa,47.055841,8.484077,osm,240,ucretli,84,CHF,https://www.rigi.ch/en/inform/q-a
 Luzern,Spreuerbrücke,Spreuerbrücke,tarih,47.05187,8.301695,osm,15,ucretsiz,,,
 Montreux,Freddie Mercury Heykeli,Freddie Mercury,tarih,46.432755,6.909514,osm,15,ucretsiz,,,
 Montreux,Montreux Göl Kıyısı Yürüyüşü,Quai de la Rouvenaz,doğa,46.430629,6.909012,osm,90,ucretsiz,,,
 Montreux,Queen Studio Experience,Queen Studio Experience,tarih,46.429668,6.912032,osm,45,ucretsiz,,,
-Montreux,Rochers-de-Naye,Rochers de Naye,doğa,46.431819,6.976051,osm,180,arastirilacak,,,
+Montreux,Rochers-de-Naye,Rochers de Naye,doğa,46.431819,6.976051,osm,180,ucretli,72.8,CHF,https://www.myswitzerland.com/en-gb/planning/offers/ticket-montreux-rochers-de-naye/
 Montreux,Montreux Eski Şehir,Vieille Ville Montreux,tarih,46.434009,6.915441,osm,45,ucretsiz,,,
 Montreux,Chaplin's World (Vevey),Chaplin's World,tarih,46.475808,6.852167,osm,150,ucretli,30,CHF,tahmin - resmi siteden dogrulanmali
 Montreux,Montreux Kapalı Pazarı,Marché couvert,yemek,46.432278,6.909746,osm,45,ucretsiz,,,
-Zermatt,Matterhorn Glacier Paradise,Klein Matterhorn,doğa,45.93836,7.729889,osm,240,arastirilacak,,,
-Zermatt,Sunnegga ve Leisee,Leisee,doğa,46.014973,7.772679,osm,150,arastirilacak,,,
+Zermatt,Matterhorn Glacier Paradise,Klein Matterhorn,doğa,45.93836,7.729889,osm,240,ucretli,120,CHF,https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2026/einzelfahrten-2026-27.pdf
+Zermatt,Sunnegga ve Leisee,Leisee,doğa,46.014973,7.772679,osm,150,ucretli,30,CHF,https://www.matterhornparadise.ch/ZBAG/17-PDF/flyer/flyer-sommer/2026/einzelfahrten-2026-27.pdf
 Zermatt,Hinterdorf (Eski Ahşap Evler),Hinterdorfstrasse,tarih,46.020854,7.747613,osm,30,ucretsiz,,,
 Zermatt,Zermatt Bahnhofstrasse,Bahnhofstrasse,yemek,46.021437,7.746917,osm,60,ucretsiz,,,
 Zermatt,Gorner Boğazı,Gornerschlucht,doğa,46.008822,7.739102,osm,60,ucretli,5,CHF,tahmin - resmi siteden dogrulanmali
@@ -529,7 +529,7 @@ Sorrento,Bagni della Regina Giovanna,Bagni della Regina Giovanna,doğa,40.634182
 Sorrento,Sorrento Katedrali,Cattedrale di Sorrento,tarih,40.625208,14.372733,osm,30,ucretsiz,,,
 Sorrento,Vallone dei Mulini,Vallone dei Mulini,doğa,40.6249,14.376265,osm,15,ucretsiz,,,
 Sorrento,Limoncello Atölyesi,Corso Italia,yemek,40.625724,14.373836,osm,45,ucretsiz,,,
-Sorrento,Capri Adası,Marina Grande Capri,doğa,40.556482,14.238162,osm,300,arastirilacak,,,
+Sorrento,Capri Adası,Marina Grande Capri,doğa,40.556482,14.238162,osm,300,ucretli,40,EUR,https://www.ferryhopper.com/en/ferry-routes/direct/ferry-sorrento-capri-traghetti
 Sorrento,Positano (Amalfi Kıyısı),Positano,doğa,40.628658,14.485496,osm,240,ucretsiz,,,
 Venedik,Murano,Murano,tarih,45.45846,12.352971,osm,150,ucretsiz,,,
 Venedik,Burano,Burano,tarih,45.485356,12.417538,osm,150,ucretsiz,,,
@@ -551,10 +551,10 @@ Barselona,Bunkers del Carmel,Bunkers del Carmel,doğa,41.419392,2.161697,osm,60,
 Barselona,Palau de la Música Catalana,Palau de la Música Catalana,tarih,41.387584,2.175232,osm,60,ucretli,22,EUR,tahmin - resmi siteden dogrulanmali
 Barselona,Barselona Katedrali,Catedral de Barcelona,tarih,41.38393,2.176554,osm,45,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
 Kahire,İbn Tulun Camii,Mosque of Ibn Tulun,tarih,30.028714,31.250247,osm,45,ucretsiz,,,
-Kahire,Mısır Medeniyeti Ulusal Müzesi,National Museum of Egyptian Civilization,tarih,30.007606,31.248363,osm,120,arastirilacak,,,
-Kahire,Kahire Kulesi,Cairo Tower,gece_hayati,30.046014,31.224313,osm,45,arastirilacak,,,
-Kahire,Sultan Hasan Camii,Mosque-Madrassa of Sultan Hassan,tarih,30.032409,31.256236,osm,60,arastirilacak,,,
-Kahire,Bab Zuweyla,Bab Zuweila,tarih,30.042793,31.257874,osm,30,arastirilacak,,,
+Kahire,Mısır Medeniyeti Ulusal Müzesi,National Museum of Egyptian Civilization,tarih,30.007606,31.248363,osm,120,ucretli,550,EGP,https://egymonuments.gov.eg/en/museums/national-museum-of-egyptian-civilization-nmec
+Kahire,Kahire Kulesi,Cairo Tower,gece_hayati,30.046014,31.224313,osm,45,ucretli,350,EGP,https://www.tripadvisor.ca/Attraction_Review-g294201-d459794-Reviews-Cairo_Tower-Cairo_Cairo_Governorate.html
+Kahire,Sultan Hasan Camii,Mosque-Madrassa of Sultan Hassan,tarih,30.032409,31.256236,osm,60,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/mosque-and-madrasa-of-sultan-hasan
+Kahire,Bab Zuweyla,Bab Zuweila,tarih,30.042793,31.257874,osm,30,ucretli,100,EGP,https://egymonuments.gov.eg/en/monuments/bab-zuwayla
 Brüksel,Saint-Michel Katedrali,Cathédrale des Saints-Michel-et-Gudule,tarih,50.84778,4.36028,wikipedia,45,ucretsiz,,,
 Brüksel,Parlamentarium,Parlamentarium,tarih,50.840089,4.374328,osm,90,ucretsiz,,,
 Brüksel,Horta Müzesi,Musée Horta,tarih,50.824099,4.35538,osm,60,ucretli,12,EUR,tahmin - resmi siteden dogrulanmali
