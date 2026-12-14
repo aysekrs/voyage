@@ -106,14 +106,18 @@ kapalıysa atlanır. AI asistanın gerçek modelle denemesi: `python ai_test.py`
 
 | Konu | Dosyalar | Ne yapar |
 |---|---|---|
-| Şehir ve yer verisi | `voyageai_sehirler.csv`, `voyageai_yerler.csv`, `voyageai_seed.py` | 88 şehir, 364 gezilecek yer; kategori, koordinat, ziyaret süresi |
+| Şehir ve yer verisi | `veri/sehirler_tam.csv`, `veri/yerler_tam.csv`, `voyageai_seed.py` | 88 şehir, 914 gezilecek yer; kategori, koordinat, ziyaret süresi, ilgi puanları |
+| Yer ekleme ve konum kontrolü | `veri/yeni_yerler.csv`, `yeni_yerleri_yukle.py`, `koordinat_dogrula.py`, `koordinat_ikinci_tur.py` | Az yeri olan şehirlere 9. haftada eklenen 560 yer; her konum OpenStreetMap ile doğrulandı |
 | Giriş ücretleri | `veri/yer_ucretleri.csv`, `ucretleri_yukle.py` | Resmi sitelerden yetişkin tam bilet fiyatı, kaynak ve kontrol tarihiyle; kapanmış yerler `kapali` |
-| AI asistan | `ai_cikarim.py`, `ai_routes.py`, `rota_istek.py` | Cümleden seyahat bilgisi çıkarma, sohbet, "müze yerine kafe" gibi rota isteklerini anlama |
+| AI asistan | `ai_cikarim.py`, `ai_routes.py`, `rota_istek.py`, `llm_dene.py` (LLM bağlantı denemesi) | Cümleden seyahat bilgisi çıkarma, sohbet, "müze yerine kafe" gibi rota isteklerini anlama |
 | Rota | `rota_planlayici.py`, `rota_algoritmasi.py`, `rota_filtre.py`, `rota_servisi.py`, `itinerary_routes.py` | En yakın komşu + 2-opt, yakın yerleri aynı güne toplama, filtreli ve sürümlü rota |
 | Sonuç açıklaması | `sonuc_aciklama.py`, `aciklama_routes.py` | Şehrin neden önerildiğini sade dille anlatma |
-| Ortak masraf | `masraf_hesap.py`, `expense_routes.py` | Eşit / özel bölme, döviz çevirme, bakiyeler, en az transferle borç sadeleştirme |
+| Ortak masraf | `masraf_hesap.py`, `expense_routes.py` | Eşit / özel bölme, döviz çevirme, bakiyeler, borç sadeleştirme (en fazla kişi − 1 ödeme) |
 
 Hesaplar kuruş cinsinden tam sayıyla yapılır; bölüşümde kuruş kaybolmaz.
+
+Verinin 2–4. haftalarda nasıl toplanıp doğrulandığını gösteren betikler `arsiv/veri-hazirlama/`
+altındadır; uygulamanın çalışması için gerekli değildir.
 
 ## Modüller (Ayşe Kıraş)
 
@@ -154,15 +158,25 @@ Render'da yayın için: [`docs/YAYIN_RENDER.md`](docs/YAYIN_RENDER.md).
 
 ## Değerlendirme
 
-AI asistanın cümleden bilgi çıkarma başarısı 50 cümlelik bir test setiyle ölçülür:
+AI asistanın cümleden bilgi çıkarma başarısı iki test setiyle ölçülür:
 
 ```
-python degerlendirme/ai_degerlendir.py          # kural tabanlı
-python degerlendirme/ai_degerlendir.py --llm    # backend/.env'deki LLM ile
+python degerlendirme/ai_degerlendir.py                # 50 cümle, kural tabanlı
+python degerlendirme/ai_degerlendir.py --set yeni     # 30 cümle, ayrı tutulan test seti
+python degerlendirme/ai_degerlendir.py --llm          # backend/.env'deki LLM ile
 ```
 
-Sonuçlar `degerlendirme/sonuclar/` altına yazılır. Son ölçüm (kural tabanlı):
-alan doğruluğu %98, bütün alanları doğru cümle 40/50.
+Sonuçlar `degerlendirme/sonuclar/` altına yazılır. 50 cümlelik setteki ilk ölçüm %98 alan
+doğruluğu, 40/50 tam doğru cümleydi; bulunan hatalar düzeltildi. Bu set düzeltmede kullanıldığı
+için genelleme başarısı, düzeltmelerden sonra yazılan 30 cümlelik ayrı setle ölçüldü:
+**alan doğruluğu %98, bütün alanları doğru cümle 26/30** (kural tabanlı).
+
+Rota ve ortak masraf da veritabanı gerekmeden ölçülür:
+
+```
+python degerlendirme/rota_degerlendir.py      # 86 şehirde sırasız / NN / NN + 2-opt, küçük şehirlerde en kısa yol
+python degerlendirme/masraf_degerlendir.py    # 1000 rastgele seyahatte kuruş korunumu ve ödeme sayısı
+```
 
 ## Geliştirme süreci ve yapay zekâ araçları
 

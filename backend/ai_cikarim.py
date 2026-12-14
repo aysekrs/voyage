@@ -48,15 +48,57 @@ SAYI_KELIMELERI = {
 }
 ILGI_KELIMELERI = {
     "nature_weight": ["doğa", "deniz", "plaj", "sahil", "kamp", "yürüyüş", "dağ", "göl",
-                      "orman", "şelale", "park", "manzara", "yeşil"],
-    "food_weight": ["yemek", "gastronomi", "lezzet", "restoran", "mutfak", "yeme içme",
-                    "kahve", "tatlı", "şarap"],
+                      "orman", "şelale", "park", "manzara", "yeşil", "kayak", "tekne"],
+    "food_weight": ["yemek", "yiyelim", "yiyeceğiz", "gastronomi", "lezzet", "restoran", "mutfak",
+                    "yeme içme", "kahve", "tatlı", "şarap", "pizza", "makarna", "kebap",
+                    "deniz ürün", "sokak lezzet", "dondurma"],
     "history_weight": ["tarih", "müze", "antik", "kale", "saray", "kültür", "sanat",
-                       "mimari", "katedral", "cami"],
+                       "mimari", "katedral", "cami", "kilise", "piramit", "tapınak", "harabe",
+                       "ören yeri", "arkeoloji", "anıt"],
     "nightlife_weight": ["gece hayatı", "gece", "eğlence", "parti", "bar", "kulüp",
-                         "konser", "festival"],
+                         "konser", "festival", "dans"],
 }
-OLUMSUZ = r"(istemiyorum|istemem|sevmiyorum|sevmem|olmasın|gerek yok|ilgilenmiyorum|hiç)"
+# İlgi kelimesinin hemen ardından gelen olumsuzluk: "müze gezmek istemiyoruz",
+# "doğa umrumda değil". Pencere virgül/nokta/"ama" gibi bir yerde kesilir ki sonraki
+# cümleciğin olumsuzluğu bu kelimeye bağlanmasın.
+OLUMSUZ = (r"(istemiyor\w*|istemem\w*|istemeyiz|sevmiyor\w*|sevmem\w*|sevmeyiz|olmasın|olmasin|"
+           r"gerek yok|ilgilenmiyor\w*|ilgilenmem\w*|umu?rumda değil|önemli değil|"
+           r"ilgi\w* çekmiyor|hiç)")
+CUMLECIK_SONU = re.compile(r"[,.;!?\n]|\b(ama|fakat|ancak|lakin|yalnız)\b")
+# "tarih 18-21 Nisan", "tarihler esnek": burada "tarih" seyahat tarihi demek, tarih ilgisi değil
+TARIH_TARIHI = re.compile(
+    r"tarih(?:inde\b|lerinde\b|"
+    r"(?:ler\w*|im\w*|i)?\s*[:=\-–]?\s*(?:\d|esnek|belli|henüz|net|kesin))"
+)
+# İngilizce/yerel yazımlar -> veritabanındaki ad ("Barcelona'ya" -> Barselona).
+# Sadece listede olan şehir eşleşir; veritabanında şehir yoksa yok sayılır.
+SEHIR_ESANLAMLI = {
+    "barcelona": "Barselona", "lisbon": "Lizbon", "lisboa": "Lizbon", "rome": "Roma",
+    "venice": "Venedik", "venezia": "Venedik", "florence": "Floransa", "firenze": "Floransa",
+    "milan": "Milano", "naples": "Napoli", "vienna": "Viyana", "wien": "Viyana",
+    "munich": "Münih", "münchen": "Münih", "munih": "Münih", "cologne": "Köln", "koln": "Köln",
+    "brussels": "Brüksel", "bruxelles": "Brüksel", "bruksel": "Brüksel",
+    "antwerp": "Anvers", "antwerpen": "Anvers", "bruges": "Brugge", "ghent": "Gent",
+    "den haag": "Lahey", "the hague": "Lahey", "geneva": "Cenevre", "genève": "Cenevre",
+    "zurich": "Zürih", "zürich": "Zürih", "zurih": "Zürih", "lucerne": "Luzern",
+    "lausanne": "Lozan", "seville": "Sevilla", "valencia": "Valensiya",
+    "marseille": "Marsilya", "strasbourg": "Strazburg", "versailles": "Versay",
+    "cairo": "Kahire", "alexandria": "İskenderiye", "giza": "Gize", "aswan": "Asvan",
+    "luxor": "Luksor", "evora": "Évora", "malaga": "Málaga", "istanbul": "İstanbul",
+    "izmir": "İzmir",
+}
+# Küçük harfle tek başına yazılınca Türkçe bir kelimeyle karışabilecek şehir adları
+KARISAN_ADLAR = {"nice"}
+# Cümlenin bir seyahat isteği olduğunu gösteren ipuçları (küçük harfli şehir adı için)
+SEYAHAT_IPUCU = re.compile(
+    r"\d|kişi|kisi|tek başıma|yalnız|bütçe|butce|\btl\b|lira|\bbin\b|gezi|gezme|gidi|gide|"
+    r"gitmek|gitme|gidelim|tatil|seyahat|uçuş|bilet|tur\b|ocak|şubat|mart|nisan|mayıs|haziran|"
+    r"temmuz|ağustos|eylül|ekim|kasım|aralık|hafta|gün|gece"
+)
+# "yanımda annem de olacak" -> 2 kişi. Çoğul ("arkadaşlarla") sayılamaz, bakılmaz.
+YAKINLAR = re.compile(r"\b(annem|babam|eşim|kardeşim|ablam|abim|kızım|oğlum|arkadaşım|"
+                      r"sevgilim|nişanlım|teyzem|halam|dayım|amcam|anneannem|babaannem|dedem)"
+                      r"(?!\w*lar)(?=\w*\b)")
 
 
 # ---------------------------------------------------------------- yardımcılar
@@ -103,19 +145,38 @@ def varis_bul(metin: str, sehirler: list[str]) -> str | None:
     """Gidilecek şehri bulur: "Paris'e", "Roma'ya", "Viyana'da", "Lizbon gezisi".
     Sadece veritabanındaki şehir adları aranır; "İzmir'den" gibi kalkış ekleri sayılmaz."""
     k = kucult(metin)
-    for sehir in sorted(sehirler, key=len, reverse=True):  # uzun ad önce (ör. "Ebu Simbel")
-        s = re.escape(kucult(sehir))
+    adlar = _sehir_adlari(sehirler)  # (küçük harfli yazım, veritabanındaki ad), uzun ad önce
+    for yazim, sehir in adlar:
+        s = re.escape(yazim)
         if re.search(rf"(?<!\w){s}['’]?(y?a|y?e|da|de|ta|te)(?!\w)", k) or re.search(
             rf"(?<!\w){s}['’]?\s+(gezisi|gezi|tatili|tatil|seyahati|turu|tur)\b", k
         ):
             return sehir
-    # Eksiz yazıldıysa ("İzmir Roma 3 kişi"): şehir adı büyük harfle ayrı bir kelime olarak geçiyorsa
-    for sehir in sorted(sehirler, key=len, reverse=True):
-        if re.search(rf"(?<!\w){re.escape(sehir)}(?![\w'’])", metin) and not re.search(
-            rf"(?<!\w){re.escape(kucult(sehir))}['’]?(den|dan|ten|tan|\s+çıkış|\s+kalkış)", k
+    # Eksiz yazıldıysa ("İzmir Roma 3 kişi", "tek başıma paris", "2 kişi berlin"): şehir adı
+    # ayrı bir kelime olarak geçiyor ve kalkış eki ("-den", "çıkışlı") almamışsa varış sayılır.
+    # Küçük harfle Türkçe bir kelimeyle karışabilecek adlar ("nice") sadece büyük harfle kabul edilir.
+    # Birden çok eksiz şehir varsa ("istanbul paris") sonuncusu varış kabul edilir.
+    # Küçük harfle yazılmış ad ancak cümlede seyahat ipucu varsa sayılır ("roma rakamı" sayılmaz).
+    ipucu = bool(SEYAHAT_IPUCU.search(k))
+    adaylar = []
+    for yazim, sehir in adlar:
+        gecti = re.search(rf"(?<!\w){re.escape(sehir)}(?![\w'’])", metin)
+        if not gecti and yazim not in KARISAN_ADLAR and ipucu:
+            gecti = re.search(rf"(?<!\w){re.escape(yazim)}(?![\w'’])", k)
+        if gecti and not re.search(
+            rf"(?<!\w){re.escape(yazim)}['’]?(den|dan|ten|tan|\s+çıkış|\s+kalkış)", k
         ):
-            return sehir
-    return None
+            adaylar.append((gecti.start(), sehir))
+    return max(adaylar)[1] if adaylar else None
+
+
+def _sehir_adlari(sehirler: list[str]) -> list[tuple[str, str]]:
+    """Şehir adları ve listede olan şehirlerin eş anlamlı yazımları, uzun yazım önce."""
+    adlar = {kucult(s): s for s in sehirler}
+    for yazim, sehir in SEHIR_ESANLAMLI.items():
+        if sehir in sehirler:
+            adlar.setdefault(yazim, sehir)
+    return sorted(adlar.items(), key=lambda x: len(x[0]), reverse=True)
 
 
 def kalkis_bul(metin: str, kalkis_sozlugu: dict[str, tuple[str, str]]) -> tuple[str, str] | None:
@@ -209,13 +270,18 @@ def kural_tabanli_cikar(metin: str, bugun: date, sehirler: list[str] | None = No
             sonuc["budget_try"] = round(sayi, 2)
 
     # Kişi sayısı
-    kisi = re.search(r"\b(\d+|" + "|".join(SAYI_KELIMELERI) + r")\s*(kişi|kişiyiz|kişilik)", k)
+    # "kisi": Türkçe klavyesi olmayan yazım ("3 kisi gidecegiz")
+    kisi = re.search(r"\b(\d+|" + "|".join(SAYI_KELIMELERI) + r")\s*(kişi|kisi)", k)
+    yakinlar = {m.group(1) for m in YAKINLAR.finditer(k)}
     if kisi and _sayi(kisi.group(1)):
         sonuc["people_count"] = _sayi(kisi.group(1))
     elif re.search(r"tek başıma|yalnız|kendim için|solo", k):
         sonuc["people_count"] = 1
-    elif re.search(r"eşimle|sevgilimle|nişanlımla|kız arkadaşımla|erkek arkadaşımla|balayı", k):
+    elif re.search(r"balayı", k):
         sonuc["people_count"] = 2
+    elif yakinlar:
+        # "yanımda annem de olacak" -> 2, "annem ve babamla" -> 3 (kullanıcı + yakınlar)
+        sonuc["people_count"] = 1 + len(yakinlar)
 
     # Tarihler
     ay_deseni = "|".join(AYLAR)
@@ -267,13 +333,28 @@ def kural_tabanli_cikar(metin: str, bugun: date, sehirler: list[str] | None = No
                         sonuc["end_date"] = (bas + timedelta(days=gun_say)).isoformat()
 
     # İlgi alanları
+    # Şehir adları silinir: "Barselona" içindeki "bar" gece hayatı sayılmasın.
+    ki = k
+    for yazim, _ in _sehir_adlari(sehirler or []):
+        ki = re.sub(rf"(?<!\w){re.escape(yazim)}", " " * len(yazim), ki)
     puan: dict[str, float] = {}
     bahsedildi = False
     for alan, kelimeler in ILGI_KELIMELERI.items():
         for kelime in kelimeler:
-            for m in re.finditer(rf"\b{kelime}", k):
+            for m in re.finditer(rf"\b{kelime}", ki):
+                if kelime == "tarih" and TARIH_TARIHI.match(ki, m.start()):
+                    continue  # "tarih 18-21 Nisan": seyahat tarihi
+                if kelime == "deniz" and ki.startswith("deniz ürün", m.start()):
+                    continue  # "deniz ürünleri" yemek sayılır
+                if kelime == "gece" and re.search(
+                    r"(\d+|" + "|".join(SAYI_KELIMELERI) + r")\s*$", ki[: m.start()]
+                ):
+                    continue  # "4 gece kalacağız": konaklama süresi, gece hayatı değil
                 bahsedildi = True
-                sonra = k[m.end(): m.end() + 30]
+                sonra = ki[m.end(): m.end() + 30]
+                kesim = CUMLECIK_SONU.search(sonra)
+                if kesim:
+                    sonra = sonra[: kesim.start()]
                 if re.search(OLUMSUZ, sonra):
                     puan[alan] = -1  # açıkça istemiyor
                 elif puan.get(alan, 0) >= 0:

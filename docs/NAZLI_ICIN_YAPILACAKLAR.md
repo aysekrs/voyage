@@ -63,3 +63,21 @@ AI, rota ve masraf bölümlerinde "Değerlendirme" alt başlığı olsun:
 - Rota: Nearest Neighbor ve 2-opt'un toplam mesafe ve süre karşılaştırması
   (88 şehirde; `rota_algoritmasi.py` ile kısa bir betik yeterli)
 - Masraf: `tests/test_masraf.py`'deki senaryolar
+
+---
+
+## Durum (Nazlıcan, 14 Aralık)
+
+| Madde | Durum |
+|---|---|
+| 1. Savunma rehberi | Yapıldı: `docs/SAVUNMA_REHBERI_NAZLI.md` |
+| 2. Hibrit yaklaşımın gerekçesi | Rehberin 2. bölümünde; rapor metnine oradan alınabilir |
+| 3. AI hataları | 10 hatanın hepsi düzeltildi (+ ölçümde çıkmayan bir hata: "Barselona" içindeki "bar" gece hayatı sayılıyordu; "4 gece" de gece hayatı sayılıyordu). 50 cümlelik set düzeltmede kullanıldığı için iyimser (%100); düzeltmelerden sonra yazılan 30 cümlelik ayrı set: **%98 alan, 26/30 cümle** (`--set yeni`). Raporda ayrı setin sonucu verilmeli. LLM ölçümü anahtarla yapılacak (`--llm --set yeni`). |
+| 4. İki öneri sistemi | Birlikte karar verilecek |
+| 5. Ücreti belirsiz 64 yer | Açık |
+| 5. Az yerli şehirler | Not alındı; demoda bu şehirlerle rota gösterilmeyecek |
+| 5. Yüklenmeyen 19 yer | Bilinçli: her biri kayıtlı bir yere 75 m'den yakın (ör. Brugge Kanal Turu = Rozenhoedkaai, Keukenhof Şatosu = Keukenhof Bahçeleri). Rotada aynı durak sayılırlar. |
+| 5. README'deki yer sayısı | Düzeltildi (914) |
+| 6. `kisi-b-kodlari/` | Toparlandı: kopyalar, log ve eski frontend silindi; veri hazırlama betikleri README ile `arsiv/veri-hazirlama/` altında. `havalimanlari_hazirla.py` artık `backend/voyageai_sehirler.csv`'yi okuyor. |
+| 6. `llm_dene.py` | README'deki modül tablosunda adı geçiyor |
+| 7. Rapor değerlendirmeleri | AI: `sonuclar/ai_kural*.md`; rota: `rota_degerlendir.py` → `sonuclar/rota.md`; masraf: `masraf_degerlendir.py` → `sonuclar/masraf.md` |

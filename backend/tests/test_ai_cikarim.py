@@ -355,3 +355,55 @@ def test_gunluk_cevap_sehir_sanilmaz(monkeypatch):
     bilgi, _, sohbet = _sohbet([ILK, "bilmiyorum"], monkeypatch)
     assert not bilgi.get("origin_city")
     assert not (sohbet and "bulamadım" in sohbet.get("cevap", ""))
+
+
+# ---------------------------------------------------------------- 9. hafta: değerlendirmede bulunan hatalar
+
+def test_kucuk_harfli_varis_seyahat_ipucuyla():
+    assert kural_tabanli_cikar("tek başıma paris", BUGUN, ["Paris"])["destination"] == "Paris"
+    assert kural_tabanli_cikar("selam, 2 kişi berlin", BUGUN, ["Berlin"])["destination"] == "Berlin"
+
+
+def test_ingilizce_sehir_yazimi():
+    b = kural_tabanli_cikar("İstanbul'dan Barcelona'ya 4 kişi", BUGUN, ["Barselona"])
+    assert b["destination"] == "Barselona"
+
+
+def test_eksiz_iki_sehirde_sonuncusu_varis():
+    assert kural_tabanli_cikar("istanbul paris 2 kişi", BUGUN, ["İstanbul", "Paris"])["destination"] == "Paris"
+
+
+def test_sehir_adinin_icindeki_kelime_ilgi_sayilmaz():
+    # "Barselona" içindeki "bar" gece hayatı değil
+    b = kural_tabanli_cikar("Barselona'ya 2 kişi, deniz istiyoruz", BUGUN, ["Barselona"])
+    assert b["nature_weight"] > b["nightlife_weight"]
+
+
+def test_kisi_turkce_karaktersiz_ve_yakinlar():
+    assert kural_tabanli_cikar("3 kisi gidecegiz", BUGUN, [])["people_count"] == 3
+    assert kural_tabanli_cikar("yanımda annem de olacak", BUGUN, [])["people_count"] == 2
+    assert kural_tabanli_cikar("annem ve babamla gideceğim", BUGUN, [])["people_count"] == 3
+
+
+def test_tarih_kelimesi_seyahat_tarihiyse_ilgi_degil():
+    assert "history_weight" not in kural_tabanli_cikar("tarih 18-21 Nisan", BUGUN, [])
+    assert kural_tabanli_cikar("tarihi yerleri gezelim", BUGUN, [])["history_weight"] == 50
+
+
+def test_kac_gece_gece_hayati_degil():
+    assert "nightlife_weight" not in kural_tabanli_cikar("3 Şubat'ta 4 gece kalacağız", BUGUN, [])
+
+
+def test_olumsuz_ifade_ve_cumlecik_siniri():
+    b = kural_tabanli_cikar("Deniz, plaj istiyoruz, müze gezmek istemiyoruz.", BUGUN, [])
+    assert b["history_weight"] == 0 and b["nature_weight"] > 0
+    b = kural_tabanli_cikar("Barlar ve konserler olsun, doğa umrumda değil.", BUGUN, [])
+    assert b["nature_weight"] == 0
+
+
+def test_yeni_ilgi_kelimeleri():
+    for cumle, alan in (("pizza yiyelim", "food_weight"), ("piramitleri görmek istiyorum", "history_weight")):
+        b = kural_tabanli_cikar(cumle, BUGUN, [])
+        assert max(AGIRLIKLAR, key=b.get) == alan
+    b = kural_tabanli_cikar("deniz ürünleri yemek istiyoruz", BUGUN, [])
+    assert b["food_weight"] > b["nature_weight"]

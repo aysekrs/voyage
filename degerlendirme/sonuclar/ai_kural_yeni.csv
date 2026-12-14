@@ -1,0 +1,31 @@
+﻿no,grup,metin,kaynak,sure_ms,origin_city,origin_airport_code,destination,people_count,budget_try,start_date,end_date,ilgi,ilgi_istemez
+1,tam,"Trabzon'dan Münih'e 2 kişi gideceğiz, 4-8 Haziran, bütçemiz 85 bin TL. Bira ve yemek kültürünü merak ediyoruz.",kural,35.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+2,tam,"Gaziantep'ten Lizbon'a 3 kişilik bir tatil planlıyoruz; 12-17 Eylül, toplam 110.000 TL, sahil ve doğa yürüyüşü istiyoruz.",kural,1.8,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+3,tam,"Eşimle Ankara'dan Floransa'ya gitmek istiyoruz, 20 Nisan'dan 25 Nisan'a kadar, bütçe 95 bin lira, sanat ve mimari bizim için önemli.",kural,1.1,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+4,tam,"İstanbul'dan Kahire'ye 5 kişi, 2-6 Mart, 150 bin TL bütçe; antik yerler ve müzeler öncelikli.",kural,1.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+5,tam,"Antalya'dan Madrid'e 2 kişi 10-13 Ekim tarihlerinde gidiyoruz, bütçe 70 bin TL, gece hayatı ve tapas barları olsun.",kural,1.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+6,tam,"Bursa'dan Zürih'e 4 kişi kayak tatili, 5-10 Ocak, bütçe 200 bin TL.",kural,3.8,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru,
+7,eksik,Viyana'ya gitmek istiyorum.,kural,3.1,dogru_bos,dogru_bos,dogru,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,
+8,eksik,"Bütçem 40 bin TL, nereye gidebilirim?",kural,35.1,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,dogru_bos,dogru_bos,dogru_bos,
+9,eksik,"İzmir'den 2 kişi yurt dışına çıkmak istiyoruz, doğası güzel bir yer olsun.",kural,46.8,dogru,dogru,dogru_bos,dogru,dogru_bos,dogru_bos,dogru_bos,dogru,
+10,eksik,"7-11 Temmuz arasında boşum, bir yerlere gitmek istiyorum.",kural,50.5,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,dogru,dogru_bos,
+11,eksik,Hamburg'a 3 kişi gideceğiz.,kural,9.3,dogru_bos,dogru_bos,dogru,dogru,dogru_bos,dogru_bos,dogru_bos,dogru_bos,
+12,eksik,"Yemek turu yapabileceğim bir şehir öner, Ankara'dan çıkacağım.",kural,32.6,dogru,dogru,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,
+13,bicim,"İstanbul'dan Napoli'ye iki kişi, 14.05.2027 - 19.05.2027, bütçe 75.000 TL.",kural,14.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru_bos,
+14,bicim,"Altı kişilik ekibimizle Ankara'dan Berlin'e gidiyoruz, 180k TL ayırdık.",kural,1.4,dogru,dogru,dogru,dogru,dogru,dogru_bos,dogru_bos,dogru_bos,
+15,bicim,"İzmir'den Prag değil de Budapeşte değil, Viyana'ya gidelim: 3 Şubat'ta 4 gece, 2 kişi.",kural,4.5,dogru,dogru,dogru,dogru,dogru_bos,dogru,dogru,fazla,
+16,bicim,"Bütçe 1.250.000 TL, 8 kişi, Antalya'dan Venedik'e 22-26 Ağustos.",kural,1.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru_bos,
+17,bicim,"28 Aralık'tan 2 Ocak'a kadar İstanbul'dan Amsterdam'a 2 kişi, yılbaşı eğlencesi için.",kural,0.5,dogru,dogru,dogru,dogru,dogru_bos,dogru,dogru,dogru,
+18,bicim,"Kayseri'den Roma'ya 3 kişi, 35 bin TL kişi başı değil toplam, 9-12 Kasım.",kural,10.0,dogru,dogru,dogru,dogru,dogru,dogru,dogru,dogru_bos,
+19,ilgi,"Kalabalık barlardan hoşlanmıyoruz, sakin bir göl kenarı ve yürüyüş rotaları istiyoruz.",kural,20.1,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,yanlis
+20,ilgi,"Doğa yürüyüşü bize göre değil; katedraller, saraylar ve müzeler görmek istiyoruz.",kural,45.3,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,yanlis
+21,ilgi,Sokak lezzetleri ve yerel pazarlar en büyük önceliğimiz.,kural,45.7,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,
+22,ilgi,"Konser ve festival takvimi olan bir şehir arıyorum, müzeler ilgimi çekmiyor.",kural,46.3,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,dogru
+23,ilgi,Tarihi yerleri severim ama en çok iyi yemek yemek istiyorum.,kural,44.7,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,
+24,ilgi,"Antik kentler ve kaleler gezelim, gece dışarı çıkmayacağız.",kural,51.0,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru_bos,dogru,yanlis
+25,gunluk,"izmirden lizbona 2 kisi gitcez mayısta, butce 80 bin",kural,15.9,dogru,dogru,dogru,dogru,dogru,yoksay,yoksay,dogru_bos,
+26,gunluk,kankalarla amsterdam'a gidelim mi 4 kişiyiz,kural,0.8,dogru_bos,dogru_bos,dogru,dogru,dogru_bos,dogru_bos,dogru_bos,dogru_bos,
+27,gunluk,"Rome trip yapmak istiyorum, Ankara çıkışlı, 50k",kural,34.3,dogru,dogru,dogru,dogru_bos,dogru,dogru_bos,dogru_bos,dogru_bos,
+28,gunluk,"babamla birlikte münihe gidecegiz, 2-5 nisan",kural,25.2,dogru_bos,dogru_bos,dogru,dogru,dogru_bos,dogru,dogru,dogru_bos,
+29,gunluk,"yaz tatili için deniz kenarı bi yer, 3 kişiyiz, antalyadan çıkarız",kural,28.7,dogru,dogru,dogru_bos,dogru,dogru_bos,dogru_bos,dogru_bos,dogru,
+30,gunluk,PARİS'E GİTMEK İSTİYORUZ 2 KİŞİ 60 BİN TL,kural,24.7,dogru_bos,dogru_bos,dogru,dogru,dogru,dogru_bos,dogru_bos,dogru_bos,
