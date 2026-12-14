@@ -17,6 +17,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import date, timedelta
 
 from fastapi import APIRouter, Cookie, HTTPException, Path, Request
@@ -95,13 +96,21 @@ def fis_sonucunu_dogrula(veri: dict, bugun: date) -> dict:
             "category": kategori, "expense_date": tarih}
 
 
-def llm_ile_oku(gorsel: str, zaman_asimi: float = 30) -> dict:
-    """Görüntüyü OpenAI uyumlu /chat/completions'a gönderir; JSON sözlük döner."""
+def llm_ile_oku(gorsel: str, zaman_asimi: float = 20) -> dict:
+    """Görüntüyü OpenAI uyumlu /chat/completions'a gönderir; JSON sözlük döner.
+
+    AI asistanla (ai_cikarim.llm_cagir) aynı kurallar:
+    * LLM_REASONING_EFFORT (Gemini için "low") isteğe eklenir; düşünen model hızlanır.
+    * Model yoğunsa (429/503 gibi geçici hata) 1 sn bekleyip bir kez daha dener,
+      yine olmazsa LLM_MODEL'deki sıradaki modele geçer.
+    * 400 alınırsa response_format / reasoning_effort olmadan tekrar dener.
+    * Hata olursa denenen bütün modellerin hatası loga yazılır.
+    """
     import httpx
 
     url = os.getenv("LLM_BASE_URL", "").rstrip("/") + "/chat/completions"
     basliklar = {"Authorization": f"Bearer {os.getenv('LLM_API_KEY')}"}
-    son_hata = "Hiçbir model cevap vermedi."
+    hatalar: list[str] = []
     for model in ai_cikarim.llm_modelleri():
         govde = {
             "model": model,
@@ -115,16 +124,34 @@ def llm_ile_oku(gorsel: str, zaman_asimi: float = 30) -> dict:
                 ]},
             ],
         }
-        try:
-            cevap = httpx.post(url, json=govde, timeout=zaman_asimi, headers=basliklar)
-            if cevap.status_code == 400:  # response_format'ı tanımayan model
-                govde.pop("response_format")
+        if os.getenv("LLM_REASONING_EFFORT"):
+            govde["reasoning_effort"] = os.getenv("LLM_REASONING_EFFORT")
+
+        cevap = None
+        for deneme in range(2):  # geçici hatada aynı modelle bir kez daha
+            try:
                 cevap = httpx.post(url, json=govde, timeout=zaman_asimi, headers=basliklar)
-        except Exception as e:
-            son_hata = f"{model}: {type(e).__name__}"
+                if cevap.status_code == 400 and ("response_format" in govde or "reasoning_effort" in govde):
+                    govde.pop("response_format", None)
+                    govde.pop("reasoning_effort", None)
+                    cevap = httpx.post(url, json=govde, timeout=zaman_asimi, headers=basliklar)
+            except httpx.TimeoutException:
+                cevap = None
+                hatalar.append(f"{model}: {zaman_asimi:.0f} saniyede cevap vermedi")
+                break
+            except Exception as e:
+                cevap = None
+                hatalar.append(f"{model}: bağlantı hatası ({type(e).__name__})")
+                break
+            if cevap.status_code in ai_cikarim.GECICI_HATALAR and deneme == 0:
+                time.sleep(1)
+                continue
+            break
+
+        if cevap is None:
             continue
         if cevap.status_code >= 400:
-            son_hata = f"{model}: HTTP {cevap.status_code}"
+            hatalar.append(f"{model}: HTTP {cevap.status_code} {cevap.text[:150]!r}")
             if cevap.status_code in (401, 403):
                 break  # anahtar yanlış: diğer modeller de aynı cevabı verir
             continue
@@ -132,8 +159,8 @@ def llm_ile_oku(gorsel: str, zaman_asimi: float = 30) -> dict:
             icerik = cevap.json()["choices"][0]["message"]["content"] or ""
             return json.loads(re.search(r"\{.*\}", icerik, re.S).group(0))
         except Exception as e:
-            son_hata = f"{model}: beklenmeyen cevap ({type(e).__name__})"
-    raise RuntimeError(son_hata)
+            hatalar.append(f"{model}: beklenmeyen cevap ({type(e).__name__})")
+    raise RuntimeError(" | ".join(hatalar) or "Hiçbir model cevap vermedi.")
 
 
 @router.post("/trips/{trip_id}/expenses/fis-oku")
