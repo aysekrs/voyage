@@ -71,7 +71,7 @@ def main(kaynak: Path) -> None:
 
     # B'nin şehir listesi: havalimanı kodu -> Türkçe şehir adı (Roma, Viyana, Münih...)
     b_sehirleri = {}
-    b_csv = VERI.parent.parent / "kisi-b-kodlari" / "backend" / "voyageai_sehirler.csv"
+    b_csv = VERI.parent / "voyageai_sehirler.csv"  # backend/voyageai_sehirler.csv
     if b_csv.is_file():
         for s in csv.DictReader(b_csv.open(encoding="utf-8-sig")):
             if s.get("havalimani_kodu", "").strip():
