@@ -1,20 +1,20 @@
 sehir,ad,osm_arama,kategori,enlem,boylam,koordinat_kaynagi,ziyaret_suresi,fiyat_turu,tutar,para_birimi,kaynak
 Trabzon,Uzungöl,Uzungöl,doğa,40.619126,40.29481,osm,180,ucretsiz,,,
 Trabzon,Trabzon Ayasofya Camii,Ayasofya Camii,tarih,41.003092,39.696108,osm,60,ucretsiz,,,
-Trabzon,Atatürk Köşkü,Atatürk Köşkü,tarih,40.979785,39.697459,osm,60,arastirilacak,,,
+Trabzon,Atatürk Köşkü,Atatürk Köşkü,tarih,40.979785,39.697459,osm,60,ucretli,100,TRY,https://61saat.com/yabanciya-aninda-ayri-tarife
 Trabzon,Boztepe Seyir Terası,Boztepe,doğa,40.998889,39.731813,osm,60,ucretsiz,,,
 Trabzon,Atatürk Alanı (Meydan Parkı),Atatürk Alanı,tarih,41.005162,39.730811,osm,45,ucretsiz,,,
 Trabzon,Trabzon Müzesi (Kostaki Konağı),Trabzon Müzesi,tarih,41.005001,39.726556,osm,60,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2244-trabzon-museum-kostaki-house/2244/4
 Trabzon,Zağnos Vadisi Parkı,Zağnos Vadisi,doğa,41.005402,39.718374,osm,45,ucretsiz,,,
 Trabzon,Trabzon Bedesteni ve Kemeraltı Çarşısı,Bedesten,yemek,41.007801,39.723656,osm,60,ucretsiz,,,
 Trabzon,Hamsiköy,Hamsiköy,yemek,40.687587,39.482189,osm,60,ucretsiz,,,
-Gaziantep,Gaziantep Kalesi ve Panorama Müzesi,Gaziantep Kalesi,tarih,37.066459,37.383206,osm,90,arastirilacak,,,
+Gaziantep,Gaziantep Kalesi ve Panorama Müzesi,Gaziantep Kalesi,tarih,37.066459,37.383206,osm,90,ucretli,100,TRY,https://yandex.com.tr/maps/org/25_aralik_panorama_muzesi/207472219136/
 Gaziantep,Bakırcılar Çarşısı,Bakırcılar Çarşısı,tarih,37.06225,37.386421,osm,60,ucretsiz,,,
 Gaziantep,Zincirli Bedesten,Zincirli Bedesten,tarih,37.062971,37.385467,osm,45,ucretsiz,,,
 Gaziantep,Tahmis Kahvesi,Tahmis Kahvesi,yemek,37.061219,37.387718,osm,45,ucretsiz,,,
 Gaziantep,Kurtuluş Camii,Kurtuluş Camii,tarih,37.060227,37.37562,osm,30,ucretsiz,,,
 Gaziantep,100. Yıl Atatürk Kültür Parkı,100. Yıl Atatürk Kültür Parkı,doğa,37.063768,37.365776,osm,60,ucretsiz,,,
-Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061316,37.377131,osm,45,arastirilacak,,,
+Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061316,37.377131,osm,45,ucretli,15,TRY,https://gazete27.com/gaziantep-te-muzelerin-guncel-giris-ucretleri/1082/
 İzmir,Kadifekale,Kadifekale,tarih,38.413784,27.144956,osm,60,ucretsiz,,,
 İzmir,Tarihi Asansör,Tarihi Asansör,tarih,38.408629,27.117479,osm,45,ucretsiz,,,
 İzmir,İzmir Agora Ören Yeri,İzmir Agorası,tarih,38.41907,27.138434,osm,60,ucretli,6,EUR,https://www.turkishmuseums.com/museum/detail/2090-izmir-agora-archaeological-site/2090/4
@@ -26,12 +26,12 @@ Gaziantep,Gaziantep Oyun ve Oyuncak Müzesi,Oyun ve Oyuncak Müzesi,tarih,37.061
 Antalya,Hadrian Kapısı,Hadrian Kapısı,tarih,36.885265,30.708548,osm,30,ucretsiz,,,
 Antalya,Yivli Minare,Yivli Minare,tarih,36.886503,30.704671,osm,30,ucretsiz,,,
 Antalya,Antalya Müzesi,Antalya Müzesi,tarih,36.885768,30.679758,osm,120,kapali,,,https://www.gazetevatan.com/galeri/antalyada-ucret-tarifesi-var-kendisi-yok-1-yil-once-yikildigi-unutuldu-saskinlik-gizlenemedi-2406007
-Antalya,Kurşunlu Şelalesi,Kurşunlu Şelalesi,doğa,37.002354,30.820154,osm,90,arastirilacak,,,
+Antalya,Kurşunlu Şelalesi,Kurşunlu Şelalesi,doğa,37.002354,30.820154,osm,90,ucretli,95,TRY,https://www.tarimorman.gov.tr/DKMP/Menu/39/Korunan-Alanlar-Ucret-Tarifesi
 Antalya,Karaalioğlu Parkı,Karaalioğlu Parkı,doğa,36.879682,30.704812,osm,45,ucretsiz,,,
 Antalya,Lara Plajı,Lara Plajı,doğa,36.849331,30.834502,osm,180,ucretsiz,,,
 Antalya,Perge Antik Kenti,Perge,tarih,36.964466,30.85487,osm,120,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/1969-antalya-perge-archaeological-site/1969/4
 Antalya,Kaleiçi Yat Limanı,Kaleiçi Yat Limanı,gece_hayati,36.884363,30.70215,osm,90,ucretsiz,,,
-Muğla,Kelebekler Vadisi,Kelebekler Vadisi,doğa,36.497469,29.127172,osm,180,arastirilacak,,,
+Muğla,Kelebekler Vadisi,Kelebekler Vadisi,doğa,36.497469,29.127172,osm,180,ucretli,250,TRY,https://www.adayachtsailing.com/tr/blog/fethiye-kelebekler-vadisi-ne-nasil-gidilir-giris-ucreti-var-mi
 Muğla,Kayaköy,Kayaköy,tarih,36.578132,29.087459,osm,90,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2187-mugla-kayakoy-archaeological-site/2187/4
 Muğla,Amintas Kaya Mezarları,Amintas Kaya Mezarı,tarih,36.618688,29.118143,osm,45,ucretli,200,TRY,https://www.turkishmuseums.com/museum/detail/2177-mugla-fethiye-amintas-orenyeri/2177/4
 Muğla,Fethiye Balık Pazarı,Fethiye Balık Pazarı,yemek,36.621041,29.111581,osm,90,ucretsiz,,,
@@ -44,7 +44,7 @@ Nevşehir,Kaymaklı Yeraltı Şehri,Kaymaklı Yeraltı Şehri,tarih,38.459927,34
 Nevşehir,Avanos Çömlek Atölyeleri,Avanos,tarih,38.718737,34.846866,osm,60,ucretsiz,,,
 Nevşehir,Güvercinlik Vadisi,Güvercinlik Vadisi,doğa,38.630378,34.813069,osm,60,ucretsiz,,,
 Nevşehir,Kızılçukur Vadisi,Kızılçukur,doğa,38.650992,34.853594,osm,90,ucretsiz,,,
-Nevşehir,Ortahisar Kalesi,Ortahisar Kalesi,tarih,38.619809,34.864431,osm,45,arastirilacak,,,
+Nevşehir,Ortahisar Kalesi,Ortahisar Kalesi,tarih,38.619809,34.864431,osm,45,ucretli,100,TRY,https://kapadokyalist.com/blogs/kapadokya-gezi-rehberi/ortahisar-kalesi
 Dresden,Semperoper,Semperoper,tarih,51.05454,13.735226,osm,60,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
 Dresden,Residenzschloss,Residenzschloss Dresden,tarih,51.052567,13.73661,osm,120,ucretli,14,EUR,tahmin - resmi siteden dogrulanmali
 Dresden,Brühl Terası,Brühlsche Terrasse,tarih,51.05341,13.740608,osm,45,ucretsiz,,,
@@ -281,11 +281,11 @@ Zaandam,Çar Petro Evi,Czaar Peterhuisje,tarih,52.437327,4.823418,osm,30,ucretli
 Zaandam,Inntel Hotel Cephesi,Inntel Hotels Amsterdam Zaandam,tarih,52.438095,4.81594,osm,20,ucretsiz,,,
 Zaandam,De Kat Boya Değirmeni,De Kat,tarih,52.474989,4.81786,osm,30,ucretli,6,EUR,tahmin - resmi siteden dogrulanmali
 Asvan,Nubya Köyü (Gharb Soheil),Gharb Soheil,tarih,24.057682,32.860194,osm,120,ucretsiz,,,
-Asvan,Asvan Yüksek Barajı,Aswan High Dam,tarih,23.97041,32.874896,osm,45,arastirilacak,,,
+Asvan,Asvan Yüksek Barajı,Aswan High Dam,tarih,23.97041,32.874896,osm,45,ucretli,200,EGP,https://travelermania.com/guides/activities/sightseeing-aswan/
 Asvan,Bitmemiş Dikilitaş,Unfinished Obelisk,tarih,24.076912,32.895412,osm,45,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/the-unfinished-obelisk
 Asvan,Fil Adası (Elephantine),Elephantine,tarih,24.091055,32.890111,osm,90,ucretli,200,EGP,https://egymonuments.gov.eg/en/archaeological-sites/elephantine-1/
 Asvan,Nubya Müzesi,Nubian Museum,tarih,24.079486,32.889153,osm,90,ucretli,400,EGP,https://egymonuments.gov.eg/en/museums/nubia-museum
-Asvan,Nil'de Felucca Turu,Aswan Corniche,doğa,24.092829,32.896395,osm,90,arastirilacak,,,
+Asvan,Nil'de Felucca Turu,Aswan Corniche,doğa,24.092829,32.896395,osm,90,ucretli,300,EGP,https://semelegantvoyage.com/en-us/aswan-felucca-sunset-ride/
 Asvan,Asvan Çarşısı,Aswan Souq,yemek,24.097844,32.901172,osm,60,ucretsiz,,,
 Dahşur,Eğri Piramit,Bent Pyramid,tarih,29.790236,31.209468,osm,60,ucretsiz,,,
 Dahşur,Kara Piramit (III. Amenemhat),Black Pyramid,tarih,29.791737,31.223906,osm,30,ucretsiz,,,
@@ -315,7 +315,7 @@ Sakkara,Mereruka Mastabası,Mastaba of Mereruka,tarih,29.875799,31.221203,osm,45
 Şarm eş-Şeyh,SOHO Meydanı,Soho Square,gece_hayati,27.962728,34.393915,osm,90,ucretsiz,,,
 Şarm eş-Şeyh,Ras Um Sid Mercan Resifi,Ras Um Sid,doğa,27.848231,34.310403,osm,120,ucretsiz,,,
 Şarm eş-Şeyh,Sahabe Camii,Al Sahaba Mosque,tarih,27.866571,34.295213,osm,30,ucretsiz,,,
-Şarm eş-Şeyh,Shark's Bay,Sharks Bay,doğa,27.951153,34.381165,osm,120,arastirilacak,,,
+Şarm eş-Şeyh,Shark's Bay,Sharks Bay,doğa,27.951153,34.381165,osm,120,ucretsiz,,,https://beachesforkings.pages.dev/sharm-el-sheikh/sharks-bay/
 Braga,Braga Katedrali,Sé de Braga,tarih,41.550001,-8.426995,osm,60,ucretli,5,EUR,tahmin - resmi siteden dogrulanmali
 Braga,Sameiro Tapınağı,Santuário do Sameiro,tarih,41.541816,-8.369537,osm,45,ucretsiz,,,
 Braga,Jardim de Santa Bárbara,Jardim de Santa Bárbara,doğa,41.551381,-8.4259,osm,30,ucretsiz,,,
@@ -529,7 +529,7 @@ Sorrento,Bagni della Regina Giovanna,Bagni della Regina Giovanna,doğa,40.634182
 Sorrento,Sorrento Katedrali,Cattedrale di Sorrento,tarih,40.625208,14.372733,osm,30,ucretsiz,,,
 Sorrento,Vallone dei Mulini,Vallone dei Mulini,doğa,40.6249,14.376265,osm,15,ucretsiz,,,
 Sorrento,Limoncello Atölyesi,Corso Italia,yemek,40.625724,14.373836,osm,45,ucretsiz,,,
-Sorrento,Capri Adası,Marina Grande Capri,doğa,40.556482,14.238162,osm,300,arastirilacak,,,
+Sorrento,Capri Adası,Marina Grande Capri,doğa,40.556482,14.238162,osm,300,ucretli,40,EUR,https://www.ferryhopper.com/en/ferry-routes/direct/ferry-sorrento-capri-traghetti
 Sorrento,Positano (Amalfi Kıyısı),Positano,doğa,40.628658,14.485496,osm,240,ucretsiz,,,
 Venedik,Murano,Murano,tarih,45.45846,12.352971,osm,150,ucretsiz,,,
 Venedik,Burano,Burano,tarih,45.485356,12.417538,osm,150,ucretsiz,,,
@@ -552,7 +552,7 @@ Barselona,Palau de la Música Catalana,Palau de la Música Catalana,tarih,41.387
 Barselona,Barselona Katedrali,Catedral de Barcelona,tarih,41.38393,2.176554,osm,45,ucretli,9,EUR,tahmin - resmi siteden dogrulanmali
 Kahire,İbn Tulun Camii,Mosque of Ibn Tulun,tarih,30.028714,31.250247,osm,45,ucretsiz,,,
 Kahire,Mısır Medeniyeti Ulusal Müzesi,National Museum of Egyptian Civilization,tarih,30.007606,31.248363,osm,120,ucretli,550,EGP,https://egymonuments.gov.eg/en/museums/national-museum-of-egyptian-civilization-nmec
-Kahire,Kahire Kulesi,Cairo Tower,gece_hayati,30.046014,31.224313,osm,45,arastirilacak,,,
+Kahire,Kahire Kulesi,Cairo Tower,gece_hayati,30.046014,31.224313,osm,45,ucretli,350,EGP,https://www.tripadvisor.ca/Attraction_Review-g294201-d459794-Reviews-Cairo_Tower-Cairo_Cairo_Governorate.html
 Kahire,Sultan Hasan Camii,Mosque-Madrassa of Sultan Hassan,tarih,30.032409,31.256236,osm,60,ucretli,220,EGP,https://egymonuments.gov.eg/en/monuments/mosque-and-madrasa-of-sultan-hasan
 Kahire,Bab Zuweyla,Bab Zuweila,tarih,30.042793,31.257874,osm,30,ucretli,100,EGP,https://egymonuments.gov.eg/en/monuments/bab-zuwayla
 Brüksel,Saint-Michel Katedrali,Cathédrale des Saints-Michel-et-Gudule,tarih,50.84778,4.36028,wikipedia,45,ucretsiz,,,
