@@ -1,4 +1,5 @@
-"""AI asistanın bilgi çıkarma başarısını ai_test_seti.py'deki 50 cümleyle ölçer.
+"""AI asistanın bilgi çıkarma başarısını ölçer: ai_test_seti.py (50 cümle) ya da
+ai_test_seti_yeni.py (30 cümle, ayrı tutulan test seti; --set yeni).
 
 Kullanım (proje kökünden):
     python degerlendirme/ai_degerlendir.py            # kural tabanlı çıkarım (anahtar gerekmez)
@@ -25,7 +26,10 @@ sys.path.insert(0, str(KOK / "backend"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import ai_cikarim  # noqa: E402
-from ai_test_seti import BUGUN, TEST_SETI  # noqa: E402
+import ai_test_seti  # noqa: E402
+import ai_test_seti_yeni  # noqa: E402
+
+SETLER = {"ilk": ai_test_seti, "yeni": ai_test_seti_yeni}
 
 ALANLAR = ["origin_city", "origin_airport_code", "destination", "people_count",
            "budget_try", "start_date", "end_date"]
@@ -82,15 +86,15 @@ def istemez_sonucu(alan: str, bilgi: dict) -> str:
     return "dogru" if agirlik.get(alan) == min(agirlik.values()) else "yanlis"
 
 
-def calistir(llm: bool):
+def calistir(llm: bool, test_seti, bugun):
     liste = sehirler()
     satirlar = []
-    for i, ornek in enumerate(TEST_SETI, 1):
+    for i, ornek in enumerate(test_seti, 1):
         bas = time.perf_counter()
         if llm:
-            bilgi, kaynak = ai_cikarim.cikar([ornek["metin"]], BUGUN, liste)
+            bilgi, kaynak = ai_cikarim.cikar([ornek["metin"]], bugun, liste)
         else:
-            bilgi, kaynak = ai_cikarim.kural_tabanli_cikar(ornek["metin"], BUGUN, liste), "kural"
+            bilgi, kaynak = ai_cikarim.kural_tabanli_cikar(ornek["metin"], bugun, liste), "kural"
         sure_ms = (time.perf_counter() - bas) * 1000
         beklenen = ornek["beklenen"]
         yoksay = set(ornek.get("yoksay", []))
@@ -111,7 +115,7 @@ def oran(pay, payda) -> str:
     return f"%{100 * pay / payda:.0f}" if payda else "-"
 
 
-def ozet_yaz(satirlar, yontem: str) -> str:
+def ozet_yaz(satirlar, yontem: str, set_adi: str = "ai_test_seti.py", bugun=None) -> str:
     sayac = defaultdict(lambda: defaultdict(int))
     for s in satirlar:
         for alan, r in s["sonuc"].items():
@@ -162,7 +166,7 @@ def ozet_yaz(satirlar, yontem: str) -> str:
     return "\n".join([
         f"# AI bilgi çıkarma değerlendirmesi ({yontem})",
         "",
-        f"Test seti: {len(satirlar)} cümle (degerlendirme/ai_test_seti.py), bugünün tarihi {BUGUN} kabul edildi.",
+        f"Test seti: {len(satirlar)} cümle (degerlendirme/{set_adi}), bugünün tarihi {bugun} kabul edildi.",
         f"Kaynak dağılımı: {dict(kaynaklar)}. Ortalama süre: {ort_sure:.1f} ms/cümle.",
         "",
         "## Alan bazında sonuç",
@@ -190,6 +194,8 @@ def ozet_yaz(satirlar, yontem: str) -> str:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", action="store_true", help="backend/.env'deki LLM ile çalıştır")
+    ap.add_argument("--set", choices=sorted(SETLER), default="ilk",
+                    help="ilk: 50 cümle (geliştirmede kullanıldı), yeni: 30 cümle (ayrı tutulan test seti)")
     args = ap.parse_args()
     if args.llm:
         from dotenv import load_dotenv
@@ -197,13 +203,16 @@ def main():
         if not ai_cikarim.llm_ayarli():
             sys.exit("LLM_API_KEY, LLM_BASE_URL ve LLM_MODEL backend/.env'de tanımlı değil.")
     yontem = "llm" if args.llm else "kural"
-    satirlar = calistir(args.llm)
+    set_modulu = SETLER[args.set]
+    satirlar = calistir(args.llm, set_modulu.TEST_SETI, set_modulu.BUGUN)
+    ek = "" if args.set == "ilk" else f"_{args.set}"
 
     klasor = Path(__file__).resolve().parent / "sonuclar"
     klasor.mkdir(exist_ok=True)
-    md = ozet_yaz(satirlar, "LLM + kural kontrolü" if args.llm else "kural tabanlı")
-    (klasor / f"ai_{yontem}.md").write_text(md, encoding="utf-8")
-    with open(klasor / f"ai_{yontem}.csv", "w", encoding="utf-8-sig", newline="") as f:
+    md = ozet_yaz(satirlar, "LLM + kural kontrolü" if args.llm else "kural tabanlı",
+                 f"{set_modulu.__name__}.py", set_modulu.BUGUN)
+    (klasor / f"ai_{yontem}{ek}.md").write_text(md, encoding="utf-8")
+    with open(klasor / f"ai_{yontem}{ek}.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["no", "grup", "metin", "kaynak", "sure_ms", *ALANLAR, "ilgi", "ilgi_istemez"])
         for s in satirlar:
