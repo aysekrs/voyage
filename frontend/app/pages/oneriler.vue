@@ -33,6 +33,10 @@ async function sehriAc(ulke: string, sehirAdi: string) {
         Doğa, yemek, tarih ve gece hayatından hangisini ne kadar sevdiğini ayarla;
         sana en uygun şehirleri sıralayalım. Bir şehre tıklayınca detayları açılır.
       </p>
+      <p class="not">
+        Bu sayfa yalnızca ilgi alanlarına bakar; bütçeni, uçuş ve konaklama maliyetini
+        hesaba katan öneriler için <NuxtLink to="/asistan">bir seyahat oluştur</NuxtLink>.
+      </p>
     </header>
 
     <p v-if="hata" class="hata">{{ hata }}</p>
@@ -74,6 +78,16 @@ async function sehriAc(ulke: string, sehirAdi: string) {
   margin: 0;
   color: #5f6a82;
   line-height: 1.7;
+}
+
+.oneri-baslik p.not {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.oneri-baslik p.not a {
+  color: var(--v-lilac-deep);
+  font-weight: 700;
 }
 
 .hata {
