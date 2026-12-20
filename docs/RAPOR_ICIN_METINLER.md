@@ -105,8 +105,8 @@ bu yöntem yeterli kabul edilmiştir.
 - Gerçek uçuş ve otel API'sine erişilemediğinde fiyatlar mesafe ve ülke fiyat
   seviyesine dayalı bir tahminle üretilir; bu tahminlerin gerçek fiyatlara
   yakınlığı ölçülmemiştir. Arayüzde bu fiyatlar "tahmini" olarak işaretlenir.
-- Gezilecek yerlerin bir kısmının (23 yer) giriş ücreti henüz araştırılmakta, bazı şehirlerde az
-  sayıda yer bulunmaktadır.
+- Ücret bilgisi olan 416 yerin 25'inde resmi kaynak bulunamadığı için ücret tahminidir
+  (veride TAHMİNİ olarak işaretli); bazı şehirlerde az sayıda yer bulunmaktadır.
 - Genel puandaki %60 ilgi / %40 bütçe oranı ekip kararıyla belirlenmiştir;
   kullanıcı verisiyle ayarlanmamıştır.
 - Rota algoritması (en yakın komşu + 2-opt) sezgiseldir; en kısa rotayı garanti
