@@ -73,8 +73,8 @@ AI, rota ve masraf bölümlerinde "Değerlendirme" alt başlığı olsun:
 | 1. Savunma rehberi | Yapıldı: `docs/SAVUNMA_REHBERI_NAZLI.md` |
 | 2. Hibrit yaklaşımın gerekçesi | Rehberin 2. bölümünde; rapor metnine oradan alınabilir |
 | 3. AI hataları | 10 hatanın hepsi düzeltildi (+ ölçümde çıkmayan bir hata: "Barselona" içindeki "bar" gece hayatı sayılıyordu; "4 gece" de gece hayatı sayılıyordu). 50 cümlelik set düzeltmede kullanıldığı için iyimser (%100); düzeltmelerden sonra yazılan 30 cümlelik ayrı set: **%98 alan, 26/30 cümle** (`--set yeni`). Raporda ayrı setin sonucu verilmeli. LLM ölçümü anahtarla yapılacak (`--llm --set yeni`). |
-| 4. İki öneri sistemi | Birlikte karar verilecek |
-| 5. Ücreti belirsiz 64 yer | Açık |
+| 4. İki öneri sistemi | Birleştirilmedi; "Bana öner" sayfasına yalnızca ilgiye baktığı ve bütçeli öneri için seyahat oluşturulması gerektiği notu eklendi (20 Aralık) |
+| 5. Ücreti belirsiz 64 yer | Tamamlandı (20 Aralık): araştırılacak yer kalmadı. 416 yerin 209'u ücretli, 202'si ücretsiz, 5'i kapalı; resmi kaynağı bulunamayan 25 yer notta TAHMİNİ olarak işaretli |
 | 5. Az yerli şehirler | Not alındı; demoda bu şehirlerle rota gösterilmeyecek |
 | 5. Yüklenmeyen 19 yer | Bilinçli: her biri kayıtlı bir yere 75 m'den yakın (ör. Brugge Kanal Turu = Rozenhoedkaai, Keukenhof Şatosu = Keukenhof Bahçeleri). Rotada aynı durak sayılırlar. |
 | 5. README'deki yer sayısı | Düzeltildi (914) |

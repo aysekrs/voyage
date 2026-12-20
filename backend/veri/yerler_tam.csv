@@ -276,7 +276,7 @@ yer_id,sehir_id,ad,kategori,enlem,boylam,ziyaret_suresi,ortalama_ucret,veri_duru
 275,88,Melk Manastırı,tarih,48.1472662,15.2642197,90,16,,,https://www.stiftmelk.at/en/visit-experience/opening-hours-prices-guided-tours/,EUR,ucretli,2026-12-01,
 276,1,Miniatürk Müzesi,tarih,41.059005,28.9490675,90,330,,,https://www.yenicaggazetesi.com/ibbden-muzelere-ozel-yaz-kampanyasi-1044916h.htm,TRY,ucretli,2026-12-01,tahmini
 277,82,Albertina,tarih,48.2046365,16.3682605,90,20.9,,,https://shop.albertina.at/en/tickets/admission/,EUR,ucretli,2026-12-01,tahmini
-278,1,ARTER,tarih,41.0409,28.97876,90,450,,,,TRY,prototip_butce_tahmini,,tahmini
+278,1,ARTER,tarih,41.0409,28.97876,90,350,,,https://www.timeout.com/istanbul/art/phantom-quartet,TRY,ucretli,2026-12-20,tahmini
 279,24,Museum für Naturkunde,tarih,52.5304903,13.3791152,90,11,,,https://www.museumfuernaturkunde.berlin/en/plan-your-visit/,EUR,ucretli,2026-12-01,tahmini
 280,1,Masumiyet Müzesi,tarih,41.0308716,28.9797952,90,375,,,https://www.ekonomist.com.tr/kultur/masumiyet-muzesi-gercek-mi-iste-muzenin-ucret-bilgileri-ve-ziyaret-saatleri-71143,TRY,ucretli,2026-12-01,tahmini
 281,8,Conciergerie,tarih,48.8559492,2.3460263,90,13,,,https://www.paris-conciergerie.fr/en/,EUR,ucretli,2026-12-01,tahmini
@@ -290,14 +290,14 @@ yer_id,sehir_id,ad,kategori,enlem,boylam,ziyaret_suresi,ortalama_ucret,veri_duru
 289,39,Wereldmuseum Amsterdam,tarih,52.362688,4.9224397,90,18,,,https://amsterdam.wereldmuseum.nl/en/plan-your-visit/hours-and-admission,EUR,ucretli,2026-12-01,tahmini
 290,82,Jüdisches Museum Wien,tarih,48.2071298,16.3692931,90,12,,,http://www.jmw.at/de/besucherinfo,EUR,ucretli,2026-12-01,tahmini
 291,8,Maison de Victor Hugo,tarih,48.854799,2.3661358,90,0,,,https://www.maisonsvictorhugo.paris.fr/paris/le-musee,,ucretsiz,2026-12-01,tahmini
-292,24,Deutschlandmuseum,tarih,52.5087884,13.378434,90,12,,,,EUR,prototip_butce_tahmini,,tahmini
+292,24,Deutschlandmuseum,tarih,52.5087884,13.378434,90,21.5,,,https://www.deutschlandmuseum.de/en/tickets,EUR,ucretli,2026-12-20,tahmini
 293,24,Museum für Kommunikation,tarih,52.5099308,13.3872552,90,8,,,https://www.mfk-berlin.de/besuch/,EUR,ucretli,2026-12-01,tahmini
 294,82,Sisi Museum,tarih,48.2076988,16.3656104,90,0,,,https://www.sisimuseum-hofburg.at/en/,,ucretsiz,2026-12-01,tahmini
 295,39,foam,tarih,52.3639884,4.8932631,90,16,,,https://www.foam.org/visit,EUR,ucretli,2026-12-01,tahmini
 296,8,Catacombes de Paris,tarih,48.8337439,2.3322925,90,31,,,https://www.catacombes.paris.fr/en,EUR,ucretli,2026-12-01,tahmini
 297,1,Adam Mickiewicz Müzesi,tarih,41.0387821,28.9771474,90,0,,,,,ucretsiz,2026-12-01,tahmini
 298,24,FHXB Friedrichshain-Kreuzberg Museum,tarih,52.5006018,13.4182215,90,0,,,,,ucretsiz,2026-12-01,tahmini
-299,82,Architekturzentrum Wien,tarih,48.2041786,16.3576164,90,12,,,https://www.azw.at/en/articles/visit/,EUR,yetişkin sergi günlük bilet,2026-10-25,tahmini
+299,82,Architekturzentrum Wien,tarih,48.2041786,16.3576164,90,12,,,https://www.azw.at/en/visit/,EUR,ucretli,2026-12-20,tahmini
 300,24,Gedenkstätte Deutscher Widerstand,tarih,52.5076051,13.3629858,90,0,,,,,ucretsiz,2026-12-01,tahmini
 301,24,Anti-Kriegs-Museum,tarih,52.5460206,13.3479549,90,0,,,,,ucretsiz,2026-12-01,tahmini
 302,24,"Dokumentationszentrum Flucht, Vertreibung, Versöhnung",tarih,52.5048708,13.3822143,90,0,,,,,ucretsiz,2026-12-01,tahmini
@@ -309,66 +309,66 @@ yer_id,sehir_id,ad,kategori,enlem,boylam,ziyaret_suresi,ortalama_ucret,veri_duru
 308,8,Robinier du square René Viviani,doğa,48.852191,2.3472869,75,0,,,,,ucretsiz,2026-12-01,tahmini
 309,8,Point zéro des Routes de France,tarih,48.8534015,2.3487885,90,0,,,,,ucretsiz,2026-12-01,tahmini
 310,82,Kaiserliche Schatzkammer,tarih,48.20674,16.3658462,90,16,,,https://www.kaiserliche-schatzkammer.at/en/visit/visitors-information/entrance-fees/,EUR,ucretli,2026-12-01,tahmini
-311,39,Theo Thijssen Museum,tarih,52.3755212,4.8826878,90,19,aday,42,,EUR,prototip_butce_tahmini,,tahmini
-312,82,Literaturmuseum,tarih,48.2047655,16.3726084,90,16,aday,37,,EUR,prototip_butce_tahmini,,tahmini
+311,39,Theo Thijssen Museum,tarih,52.3755212,4.8826878,90,5,aday,42,https://www.amsterdam.info/museums/theo-thijssen-museum,EUR,ucretli,2026-12-20,tahmini
+312,82,Literaturmuseum,tarih,48.2047655,16.3726084,90,8,aday,37,https://webarchiv.onb.ac.at/web/20230101155738/https://www.onb.ac.at/en/visitors-information/fees,EUR,ucretli,2026-12-20,tahmini
 313,82,Café Central,yemek,48.2103671,16.3653873,60,0,ozel_inceleme,32,,,ucretsiz,2026-12-01,tahmini
 314,8,Musée national Gustave Moreau,tarih,48.8778955,2.3345468,90,8,aday,6,https://musee-moreau.fr/en/opening-hours-and-prices,EUR,ucretli,2026-12-01,tahmini
 315,8,Musée Grévin,tarih,48.8718365,2.3420974,90,28,aday,7,https://www.grevin-paris.com/en/prices,EUR,ucretli,2026-12-01,tahmini
 316,39,Amsterdam Museum,tarih,52.3704312,4.8904288,90,20,aday,43,https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/amsterdam-museum-at-the-amstel/1495,EUR,ucretli,2026-12-01,tahmini
-317,82,Arnold Schönberg Center,tarih,48.1991054,16.3776481,90,16,aday,35,,EUR,prototip_butce_tahmini,,tahmini
-318,8,Maison européenne de la Photographie,tarih,48.8551205,2.3589562,90,17,aday,13,,EUR,prototip_butce_tahmini,,tahmini
+317,82,Arnold Schönberg Center,tarih,48.1991054,16.3776481,90,6,aday,35,https://wien.info/en/arnold-schoenberg-center-131664,EUR,ucretli,2026-12-20,tahmini
+318,8,Maison européenne de la Photographie,tarih,48.8551205,2.3589562,90,13,aday,13,https://parisjetaime.com/musee-monument-paris/71120/Maison-europeenne-de-la-photographie,EUR,ucretli,2026-12-20,tahmini
 319,39,Durgerdam - Vogelkijkscherm,doğa,52.3825369,5.002857,75,0,aday,51,,,ucretsiz,2026-12-01,tahmini
 320,82,Wiener Kriminalmuseum,tarih,48.2182253,16.3784885,90,12.5,aday,33,https://wien.kriminalmuseum.at/de/besucherinformation/,EUR,ucretli,2026-10-24,tahmini
 321,8,Cité des Enfants (5-12 ans),tarih,48.8957352,2.3886935,90,15,ozel_inceleme,15,https://www.cite-sciences.fr/fr/au-programme/expos-permanentes/cite-des-enfants/cite-des-enfants-5-10-ans,EUR,ucretli,2026-12-01,tahmini
-322,82,Museum des Blindenwesens,tarih,48.2063691,16.3992724,90,16,aday,24,,EUR,prototip_butce_tahmini,,tahmini
+322,82,Museum des Blindenwesens,tarih,48.2063691,16.3992724,90,0,aday,24,https://www.bbi.at/,,ucretsiz,2026-12-20,tahmini
 323,1,Bayram Paşa Külliyesi,tarih,41.0087737,28.9423415,90,0,aday,74,,,ucretsiz,2026-12-01,tahmini
 324,24,Çarli Kontrol Noktası,tarih,52.5074321,13.3903814,90,0,ozel_inceleme,88,,,ucretsiz,2026-12-01,tahmini
 325,24,Fontäne im Fennpfuhl,doğa,52.5282874,13.4739939,75,0,ozel_inceleme,81,,,ucretsiz,2026-12-01,tahmini
 326,1,Kara Mustafa Paşa Külliyesi,tarih,41.0087157,28.9677599,90,0,ozel_inceleme,72,,,ucretsiz,2026-12-01,tahmini
-327,82,Museum of Art Fakes Fälschermuseum,tarih,48.2078674,16.393502,90,16,ozel_inceleme,22,,EUR,prototip_butce_tahmini,,tahmini
+327,82,Museum of Art Fakes Fälschermuseum,tarih,48.2078674,16.393502,90,8.5,ozel_inceleme,22,https://whichmuseum.com/museum/museum-of-art-fakes-vienna-5303/tickets-prices,EUR,ucretli,2026-12-20,tahmini
 328,1,Osmanlı Bankası Müzesi,tarih,41.0238356,28.9736169,90,0,ozel_inceleme,64,,,ucretsiz,2026-12-01,tahmini
 329,8,Musée de l'Assistance Publique Hôpitaux de Paris,tarih,48.8091747,2.3524371,90,0,aday,3,https://www.aphp.fr/departement-des-patrimoines-culturels,,kapali,2026-12-01,tahmini
 330,39,Verzetsmuseum,tarih,52.3678083,4.912728,90,17.5,aday,49,https://www.verzetsmuseum.org/en/tickets,EUR,ucretli,2026-12-01,tahmini
-331,39,Museum Suriname,tarih,52.3661534,4.927969,90,19,aday,41,,EUR,prototip_butce_tahmini,,tahmini
+331,39,Museum Suriname,tarih,52.3661534,4.927969,90,17.5,aday,41,https://www.fijnuit.nl/6565/suriname-museum,EUR,ucretli,2026-12-20,tahmini
 332,24,Galerie Zandi,tarih,52.5031345,13.3136309,90,0,aday,86,,,ucretsiz,2026-12-01,tahmini
 333,1,Atik Ali Paşa Medresesi,tarih,41.0084081,28.9699808,90,0,aday,73,,,ucretsiz,2026-12-01,tahmini
-334,1,Çemberlitaş Hamamı,tarih,41.0085416,28.9716244,90,950,ozel_inceleme,60,,TRY,prototip_butce_tahmini,,tahmini
+334,1,Çemberlitaş Hamamı,tarih,41.0085416,28.9716244,90,3200,ozel_inceleme,60,https://www.cemberlitashamami.com/en/,TRY,ucretli,2026-12-20,tahmini
 335,8,Cité des Sciences et de l'Industrie,tarih,48.8957518,2.3879761,90,15,aday,10,https://www.cite-sciences.fr/fr/infos-pratiques/nos-tarifs,EUR,ucretli,2026-12-01,tahmini
 336,1,SALT Galata,tarih,41.0238724,28.9734736,90,0,ozel_inceleme,76,,,ucretsiz,2026-12-01,tahmini
 337,8,Espace Dali,tarih,48.88648,2.3399022,90,16,aday,9,https://www.daliparis.com/en/,EUR,ucretli,2026-12-01,tahmini
-338,82,Bank Austria Kunstforum,tarih,48.2114411,16.3662578,90,16,aday,27,,EUR,prototip_butce_tahmini,,tahmini
+338,82,Bank Austria Kunstforum,tarih,48.2114411,16.3662578,90,0,aday,27,https://www.viennapass.de/en/sights/bank-austria-kunstforum-vienna,,kapali,2026-12-20,tahmini
 339,39,The Amsterdam Dungeon,tarih,52.3701984,4.892168,90,24,aday,47,https://www.thedungeons.com/amsterdam/en/tickets-prices/,EUR,ucretli,2026-12-01,tahmini
 340,39,Amsterdam Cheese Museum,tarih,52.3763849,4.8842327,90,0,ozel_inceleme,56,https://cheesemuseumamsterdam.com/,,ucretsiz,2026-10-24,tahmini
-341,24,Puppentheater-Museum Berlin,tarih,52.4772885,13.4390108,90,12,aday,90,,EUR,prototip_butce_tahmini,,tahmini
+341,24,Puppentheater-Museum Berlin,tarih,52.4772885,13.4390108,90,6,aday,90,https://www.museumsportal-berlin.de/de/museen/puppentheater-museum-berlin/,EUR,ucretli,2026-12-20,tahmini
 342,82,Denkmal der Republik,tarih,48.2070025,16.3592374,90,0,aday,29,,,ucretsiz,2026-12-01,tahmini
-343,39,Multatuli Museum,tarih,52.3774872,4.8911258,90,19,aday,54,,EUR,prototip_butce_tahmini,,tahmini
+343,39,Multatuli Museum,tarih,52.3774872,4.8911258,90,5,aday,54,https://www.multatuli-museum.nl/overig/Multatuli%20nieuwsbrief%20juli%202022.pdf,EUR,ucretli,2026-12-20,tahmini
 344,39,Hollandsche Schouwburg,tarih,52.3664388,4.911154,90,0,aday,48,https://jck.nl/en/location/hollandsche-schouwburg,,ucretsiz,2026-12-01,tahmini
 345,1,Milyon Taşı,tarih,41.0080674,28.9780181,90,0,aday,66,,,ucretsiz,2026-12-01,tahmini
 346,1,Hatice Turhan Sultan Türbesi,tarih,41.0162025,28.9719047,90,0,aday,63,,,ucretsiz,2026-12-01,tahmini
 347,24,Die Mauer | The Wall,tarih,52.5093664,13.3797713,90,14,aday,91,https://www.die-mauer.de/ihr-besuch,EUR,ucretli,2026-12-01,tahmini
 348,39,Museum Het Schip,tarih,52.3904885,4.8737264,90,17.5,aday,50,https://www.hetschip.nl/en/visitors/admission-fees-tickets,EUR,ucretli,2026-12-01,tahmini
 349,1,Koca Sinan Paşa Külliyesi,tarih,41.0088088,28.9690637,90,0,ozel_inceleme,71,,,ucretsiz,2026-12-01,tahmini
-350,24,Mori-Ôgai-Gedenkstätte,tarih,52.5219182,13.3799981,90,12,aday,89,,EUR,prototip_butce_tahmini,,tahmini
+350,24,Mori-Ôgai-Gedenkstätte,tarih,52.5219182,13.3799981,90,0,aday,89,https://www.museumsportal-berlin.de/de/museen/mori-ogai-gedenkstaette/,,ucretsiz,2026-12-20,tahmini
 351,24,Nationaldenkmal für die Befreiungskriege,tarih,52.4876488,13.3814783,90,0,aday,80,,,ucretsiz,2026-12-01,tahmini
 352,8,Belvédère de la Sibylle,doğa,48.8810863,2.3830748,75,0,aday,12,,,ucretsiz,2026-12-01,tahmini
-353,82,Pfadfindermuseum,tarih,48.1999357,16.3258805,90,16,aday,30,,EUR,prototip_butce_tahmini,,tahmini
+353,82,Pfadfindermuseum,tarih,48.1999357,16.3258805,90,0,aday,30,https://pfadfindermuseum.org/,,ucretsiz,2026-12-20,tahmini
 354,1,Askeri Müze,tarih,41.0488755,28.9882427,90,0,aday,61,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,,kapali,2026-12-01,tahmini
 355,39,Huis Marseille,tarih,52.3676412,4.8848369,90,12.5,aday,53,https://tickets.huismarseille.nl/en/tickets,EUR,ucretli,2026-12-01,tahmini
 356,1,Yılanlı Sütun,tarih,41.0056649,28.9751101,90,0,aday,58,,,ucretsiz,2026-12-01,tahmini
 357,39,Amsterdamse Bos - Oeverlanden - Uitkijkpunt,doğa,52.3281737,4.8357511,75,0,aday,52,,,ucretsiz,2026-12-01,tahmini
-358,24,Hugenottenmuseum Berlin,tarih,52.514289,13.3924292,90,12,aday,94,,EUR,prototip_butce_tahmini,,tahmini
-359,1,Yıldız Seramik Fabrikası,tarih,41.0482849,29.0188194,90,450,ozel_inceleme,68,,TRY,prototip_butce_tahmini,,tahmini
-360,1,İstanbul Fotoğraf Müzesi,tarih,41.0046397,28.967754,90,450,aday,65,,TRY,prototip_butce_tahmini,,tahmini
+358,24,Hugenottenmuseum Berlin,tarih,52.514289,13.3924292,90,8,aday,94,https://www.museumsportal-berlin.de/de/museen/hugenottenmuseum/,EUR,ucretli,2026-12-20,tahmini
+359,1,Yıldız Seramik Fabrikası,tarih,41.0482849,29.0188194,90,100,ozel_inceleme,68,https://whichmuseum.com/museum/yildiz-seramik-fabrikasi-besiktas-24211/tickets-prices,TRY,ucretli,2026-12-20,tahmini
+360,1,İstanbul Fotoğraf Müzesi,tarih,41.0046397,28.967754,90,0,aday,65,https://www.timeout.com/istanbul/art/istanbul-photography-museum,,ucretsiz,2026-12-20,tahmini
 361,39,Allard Pierson Museum,tarih,52.3688053,4.8930549,90,15.5,aday,44,https://www.allardpierson.nl/en/visit/,EUR,ucretli,2026-10-24,tahmini
 362,8,Musée des Arts Décoratifs,tarih,48.8631692,2.3329513,90,15,aday,4,https://madparis.fr/General-admission,EUR,ucretli,2026-12-01,tahmini
-363,24,Geschichtsspeicher Fichtebunker,tarih,52.4903373,13.4129011,90,25,aday,97,,EUR,prototip_butce_tahmini,,tahmini
+363,24,Geschichtsspeicher Fichtebunker,tarih,52.4903373,13.4129011,90,17,aday,97,https://www.berliner-unterwelten.de/en/guided-tours/public-tours/the-fichtebunker-kreuzberg.html,EUR,ucretli,2026-12-20,tahmini
 364,24,Luisenbad,tarih,52.5532806,13.3786323,90,0,aday,87,,,ucretsiz,2026-12-01,tahmini
-365,1,Binbirdirek Sarnıcı,tarih,41.007606,28.9744173,90,450,aday,67,,TRY,prototip_butce_tahmini,,tahmini
+365,1,Binbirdirek Sarnıcı,tarih,41.007606,28.9744173,90,0,aday,67,,,kapali,2026-12-20,tahmini
 366,8,Fontaine Médicis,doğa,48.8480587,2.3392944,75,0,aday,17,,,ucretsiz,2026-12-01,tahmini
 367,39,Amsterdam Tulip Museum,tarih,52.3763169,4.8841751,90,7,aday,57,https://amsterdamtulipmuseum.com/pages/visit-faq,EUR,ucretli,2026-10-24,tahmini
-368,82,Bezirksmuseum Hernals,tarih,48.2179678,16.3330132,90,16,aday,34,,EUR,prototip_butce_tahmini,,tahmini
+368,82,Bezirksmuseum Hernals,tarih,48.2179678,16.3330132,90,0,aday,34,https://hungeraufkunstundkultur.at/jart/prj3/hakuk_ci/data/uploads/Wurlitzer_Bezirksmuseum_Hernals.pdf,,ucretsiz,2026-12-20,tahmini
 369,1,Ortaköy Sanat Galerisi,tarih,41.0491901,29.0263591,90,0,ozel_inceleme,59,,,ucretsiz,2026-12-01,tahmini
-370,24,Polizeimuseum,tarih,52.4829875,13.3869139,90,12,aday,95,,EUR,prototip_butce_tahmini,,tahmini
+370,24,Polizeimuseum,tarih,52.4829875,13.3869139,90,2,aday,95,https://www.museumsportal-berlin.de/de/museen/polizeihistorische-sammlung/,EUR,ucretli,2026-12-20,tahmini
 371,8,Musée Edith Piaf,tarih,48.8662368,2.3817367,90,10,aday,8,https://en.parisinfo.com/paris-museum-monument/71402/Musee-Edith-Piaf,EUR,ucretli,2026-12-01,tahmini
 372,82,Hundertwasserhaus,tarih,48.2073844,16.3939411,90,0,aday,21,,,ucretsiz,2026-12-01,tahmini
 373,24,Panoramapunkt,doğa,52.5089912,13.3751245,75,9,ozel_inceleme,98,https://panoramapunkt.de/en/prices-tickets/,EUR,ucretli,2026-12-01,tahmini

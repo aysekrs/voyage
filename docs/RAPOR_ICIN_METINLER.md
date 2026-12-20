@@ -24,51 +24,89 @@ commit edilmiştir.
 ## Değerlendirme
 
 ### Otomatik testler
-Backend'de 210 test fonksiyonu bulunmaktadır; parametreli testlerle birlikte 440 test durumu çalıştırılır (son çalıştırmada 431 geçti, 9'u dış servis gerektirdiği için atlandı). Saf hesap modülleri (maliyet
-ve puan hesabı, fiyat tahmini, rota algoritması, masraf bölüşümü, AI bilgi
-çıkarma) veritabanı olmadan; erişim kontrolü, seyahat API'si, masraf API'si
-ve uçtan uca akış testleri ise geçici bir PostgreSQL veritabanında çalışır.
-Erişim testleri, seyahate bağlı 26 uç noktayı sahibi olmayan, katılımcı ve
-oturumsuz kullanıcıyla dener. Testler her çekme isteğinde GitHub Actions
-üzerinde otomatik çalıştırılmaktadır.
+Backend'de 251 test fonksiyonu bulunmaktadır; parametreli testlerle birlikte 505 test
+durumu vardır. Son çalıştırmada (20 Aralık 2026) 492 test geçmiş, başarısız test
+olmamıştır; 13 durum, ilgili kullanıcı rolü için anlamlı olmadığından atlanmıştır
+(ör. katılımcının zaten yapabildiği bir işlemin "yapamaz" senaryosu). Saf hesap
+modülleri (maliyet ve puan hesabı, fiyat tahmini, rota algoritması, masraf
+bölüşümü, AI bilgi çıkarma) veritabanı olmadan; erişim kontrolü, seyahat API'si,
+masraf API'si ve uçtan uca akış testleri ise geçici bir PostgreSQL veritabanında
+çalışır. Erişim testleri, seyahate bağlı uç noktaları sahibi olmayan, katılımcı ve
+oturumsuz kullanıcıyla dener. Testler her çekme isteğinde GitHub Actions üzerinde
+otomatik çalıştırılmaktadır.
 
-### AI asistanın bilgi çıkarma başarısı
-Asistanın kullanıcı cümlesinden seyahat bilgilerini çıkarma başarısı, beş
-gruptan oluşan 50 cümlelik bir test setiyle ölçülmüştür (tam cümleler, eksik
-bilgili cümleler, farklı sayı/tarih yazımları, ilgi alanı ve olumsuz ifadeler,
-günlük dil ve yazım hataları). Kural tabanlı çıkarımın sonuçları:
+### Yapay zekâ asistanının bilgi çıkarma başarısı
+Bilgi çıkarma iki katmanlıdır: dil modeli tanımlıysa bilgileri o çıkarır, boş
+bıraktığı alanları kurallar tamamlar; dil modeline ulaşılamazsa yalnızca kural
+tabanlı çıkarım çalışır. Aşağıdaki ölçümler kural tabanlı çıkarım içindir.
+
+Önce beş gruptan oluşan 50 cümlelik bir geliştirme seti hazırlanmıştır (tam
+cümleler, eksik bilgili cümleler, farklı sayı/tarih yazımları, ilgi alanı ve
+olumsuz ifadeler, günlük dil ve yazım hataları). İlk ölçümde alan doğruluğu %98,
+bütün alanları doğru çıkarılan cümle 40/50'dir. Bulunan hatalar (küçük harfle
+yazılan şehir adları, "Barcelona" gibi yabancı yazımlar, Türkçe karakter
+kullanılmayan metinler, "tarih 18-21 Nisan" ifadesindeki "tarih" kelimesinin
+ilgi alanı sanılması, olumsuz ifadeler) düzeltilmiştir. Bu set düzeltmelerde
+kullanıldığı için üzerindeki sonuç artık %100'dür ve genelleme başarısını
+göstermez.
+
+Genelleme başarısı, düzeltmeler bittikten sonra yazılan ve sonucuna göre
+kurallarda değişiklik yapılmayan 30 cümlelik ayrı bir test setiyle ölçülmüştür:
 
 | Alan | Doğruluk | Kesinlik | Duyarlılık |
 |---|---|---|---|
 | Kalkış şehri | %100 | %100 | %100 |
 | Havalimanı kodu | %100 | %100 | %100 |
-| Varış şehri | %94 | %100 | %92 |
-| Kişi sayısı | %96 | %100 | %94 |
+| Varış şehri | %100 | %100 | %100 |
+| Kişi sayısı | %100 | %100 | %100 |
 | Bütçe | %100 | %100 | %100 |
 | Başlangıç / bitiş tarihi | %100 | %100 | %100 |
-| Baskın ilgi alanı | %94 | %96 | %92 |
-| İstenmeyen ilgi alanı | %60 | %60 | %60 |
+| Baskın ilgi alanı | %97 | %94 | %100 |
+| İstenmeyen ilgi alanı | %25 | %25 | %25 |
 
-Genel alan doğruluğu %98, bütün alanları doğru çıkarılan cümle oranı %80'dir
-(40/50). Düzgün yazılmış ve eksik bilgili cümlelerde başarı %100 iken günlük
-dil ve yazım hatası içeren cümlelerde 12 cümlenin 5'i tamamen doğru
-çıkarılmıştır. Hataların başlıcaları küçük harfle yazılan şehir adları,
-yabancı yazımlar ("Barcelona"), Türkçe karakter kullanılmayan metinler ve
-olumsuz ifadelerdir. "tarih 18-21 Nisan" ifadesindeki "tarih" kelimesinin ilgi
-alanı olarak algılanması, Türkçedeki çok anlamlılığın kural tabanlı
-yaklaşımdaki etkisine bir örnektir. [LLM ile ölçüm yapıldıysa sonucu buraya
-ekleyin: `python degerlendirme/ai_degerlendir.py --llm`.]
+Genel alan doğruluğu %98 (238/242 alan), bütün alanları doğru çıkarılan cümle
+oranı %87'dir (26/30). Hataların biri "4 gece" ifadesinin gece hayatı ilgisi
+sanılmasıdır; bu hata ölçümden sonra düzeltilmiştir (tablo düzeltmeden önceki
+ölçümdür). Kalan üç hata, kural listesinde bulunmayan olumsuzluk kalıplarıdır
+("hoşlanmıyoruz", "bize göre değil", "dışarı çıkmayacağız"). İstenmeyen ilgi
+alanı yalnızca dört cümlede geçtiği için bu oran küçük bir örneklemle
+hesaplanmıştır; kural tabanlı yaklaşımın sınırını gösterir. Bu nedenle çıkarılan
+bilgiler kullanıcıya onay ekranında gösterilir ve kullanıcı bunları
+düzeltebilir. [Dil modeliyle ölçüm yapıldıysa sonucu buraya ekleyin:
+`python degerlendirme/ai_degerlendir.py --llm --set yeni`.]
 
-Test seti ekip tarafından hazırlandığı için sonuçların gerçek kullanıcı
+Test setleri ekip tarafından hazırlandığı için sonuçların gerçek kullanıcı
 cümlelerine göre iyimser olabileceği göz önünde bulundurulmalıdır.
+
+### Rota algoritması
+Rota algoritması en az üç gezilecek yeri olan 86 şehirde (909 yer) kuş uçuşu
+mesafelerle değerlendirilmiştir (`degerlendirme/rota_degerlendir.py`). Bütün
+yerlerin tek turunda en yakın komşu yöntemi toplam mesafeyi sırasız (veritabanı
+sırası) hâline göre şehir ortalamasında %37 kısaltmış, 2-opt iyileştirmesi buna ek
+olarak %5,1 kısaltma sağlamıştır. 2-opt, 86 şehrin 62'sinde rotayı kısaltmış,
+hiçbirinde uzatmamıştır. En fazla dokuz yeri olan 44 şehirde bütün sıralamalar
+denenerek en kısa yol bulunmuş; en kısa yoldan ortalama sapma en yakın komşu için
+%5,8, en yakın komşu + 2-opt için %1,5'tir ve 2-opt 44 şehrin 36'sında en kısa yolu
+bulmuştur. Şehir başına hesaplama süresi ortalama 8 ms'dir.
+
+### Ortak masraf
+Masraf bölüşümü, sabit tohumla üretilen 1000 rastgele seyahatte (2-8 kişi, 3-15
+masraf, masrafların %30'u özel bölüşümlü) değerlendirilmiştir
+(`degerlendirme/masraf_degerlendir.py`). Hiçbir masrafta payların toplamı tutardan
+farklı çıkmamış, hiçbir seyahatte kuruş kaybolmamıştır. Borç sadeleştirme, ödeme
+sayısını ortalama 20,8'den 3,95'e indirmiş (%81 azalma) ve 1000 seyahatin
+hepsinde gerçek en az ödeme sayısına ulaşmıştır. Kullanılan açgözlü yöntem her
+zaman en fazla (kişi − 1) ödeme üretir; ancak her durumda en azı garanti etmez
+(gerçek en azı bulmak NP-zor bir problemdir). Seyahat grupları küçük olduğu için
+bu yöntem yeterli kabul edilmiştir.
 
 ## Sınırlılıklar
 
 - Gerçek uçuş ve otel API'sine erişilemediğinde fiyatlar mesafe ve ülke fiyat
   seviyesine dayalı bir tahminle üretilir; bu tahminlerin gerçek fiyatlara
   yakınlığı ölçülmemiştir. Arayüzde bu fiyatlar "tahmini" olarak işaretlenir.
-- Gezilecek yerlerin bir kısmının giriş ücreti bilinmemekte, bazı şehirlerde az
-  sayıda yer bulunmaktadır.
+- Ücret bilgisi olan 416 yerin 25'inde resmi kaynak bulunamadığı için ücret tahminidir
+  (veride TAHMİNİ olarak işaretli); bazı şehirlerde az sayıda yer bulunmaktadır.
 - Genel puandaki %60 ilgi / %40 bütçe oranı ekip kararıyla belirlenmiştir;
   kullanıcı verisiyle ayarlanmamıştır.
 - Rota algoritması (en yakın komşu + 2-opt) sezgiseldir; en kısa rotayı garanti
