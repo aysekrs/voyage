@@ -15,14 +15,14 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 289,Amsterdam,Wereldmuseum Amsterdam,ucretli,18,EUR,https://amsterdam.wereldmuseum.nl/en/plan-your-visit/hours-and-admission,2026-12-01,Online (gişede 20 €)
 295,Amsterdam,foam,ucretli,16,EUR,https://www.foam.org/visit,2026-12-01,Yetişkin
 307,Amsterdam,Willet-Holthuysen,ucretli,15,EUR,https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/huis-willet-holthuysen/3632,2026-12-01,Yetişkin 18+
-311,Amsterdam,Theo Thijssen Museum,arastirilacak,,,,,
+311,Amsterdam,Theo Thijssen Museum,ucretli,5,EUR,https://www.amsterdam.info/museums/theo-thijssen-museum,2026-12-20,"TAHMİNİ (resmi kaynak yok): yetişkin 5 €, rehber siteleri (amsterdam.info, whichmuseum)"
 316,Amsterdam,Amsterdam Museum,ucretli,20,EUR,https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/amsterdam-museum-at-the-amstel/1495,2026-12-01,Yetişkin 18+
 319,Amsterdam,Durgerdam - Vogelkijkscherm,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık gözlem noktası
 330,Amsterdam,Verzetsmuseum,ucretli,17.5,EUR,https://www.verzetsmuseum.org/en/tickets,2026-12-01,Yetişkin
-331,Amsterdam,Museum Suriname,arastirilacak,,,,,
+331,Amsterdam,Museum Suriname,ucretli,17.50,EUR,https://www.fijnuit.nl/6565/suriname-museum,2026-12-20,"TAHMİNİ (resmi siteye erişilemedi): 18+ giriş 17,50 €; 2025 sonunda açılan yeni müze"
 339,Amsterdam,The Amsterdam Dungeon,ucretli,24,EUR,https://www.thedungeons.com/amsterdam/en/tickets-prices/,2026-12-01,Online (kapıda 27 €)
 340,Amsterdam,Amsterdam Cheese Museum,ucretsiz,0,,https://cheesemuseumamsterdam.com/,2026-10-24,"Giriş ücretsiz (kaynak: cheesemuseumamsterdam.com, kontrol: 2026-10-24)"
-343,Amsterdam,Multatuli Museum,arastirilacak,,,,,
+343,Amsterdam,Multatuli Museum,ucretli,5,EUR,https://www.multatuli-museum.nl/overig/Multatuli%20nieuwsbrief%20juli%202022.pdf,2026-12-20,Müzenin kendi bülteni: müze ziyareti 5 € (2022; güncel olmayabilir)
 344,Amsterdam,Hollandsche Schouwburg,ucretsiz,0,EUR,https://jck.nl/en/location/hollandsche-schouwburg,2026-12-01,"Anıt; giriş ücretsiz, bilet gerekmez"
 348,Amsterdam,Museum Het Schip,ucretli,17.5,EUR,https://www.hetschip.nl/en/visitors/admission-fees-tickets,2026-12-01,Normal bilet
 355,Amsterdam,Huis Marseille,ucretli,12.5,EUR,https://tickets.huismarseille.nl/en/tickets,2026-12-01,Normal bilet
@@ -59,7 +59,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 279,Berlin,Museum für Naturkunde,ucretli,11,EUR,https://www.museumfuernaturkunde.berlin/en/plan-your-visit/,2026-12-01,Yetişkin
 284,Berlin,Stasimuseum,ucretli,12,EUR,https://www.stasimuseum.de/en/enbesuch.htm,2026-12-01,Yetişkin
 288,Berlin,Berliner Unterwelten-Museum,ucretli,17,EUR,https://www.berliner-unterwelten.de/fileadmin/user_upload/berlinerunterwelten/F%C3%BChrungen_Ausstellungen/BUeV_Flyer_DT_2025-01_WEB.pdf,2026-12-01,Tur 1-3 (rehberli); Tour M 20 €
-292,Berlin,Deutschlandmuseum,arastirilacak,,,,,
+292,Berlin,Deutschlandmuseum,ucretli,21.50,EUR,https://www.deutschlandmuseum.de/en/tickets,2026-12-20,"Yetişkin; dinamik fiyat 11–21,50 €, üst sınır alındı"
 293,Berlin,Museum für Kommunikation,ucretli,8,EUR,https://www.mfk-berlin.de/besuch/,2026-12-01,Yetişkin
 298,Berlin,FHXB Friedrichshain-Kreuzberg Museum,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: ilçe müzesi, giriş ücretsiz"
 300,Berlin,Gedenkstätte Deutscher Widerstand,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: anma yeri, giriş ücretsiz"
@@ -68,14 +68,14 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 324,Berlin,Çarli Kontrol Noktası,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava (sınır kapısı noktası)
 325,Berlin,Fontäne im Fennpfuhl,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park çeşmesi
 332,Berlin,Galerie Zandi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: galeri
-341,Berlin,Puppentheater-Museum Berlin,arastirilacak,,,,,
+341,Berlin,Puppentheater-Museum Berlin,ucretli,6,EUR,https://www.museumsportal-berlin.de/de/museen/puppentheater-museum-berlin/,2026-12-20,Yetişkin (Berlin müze portalı)
 347,Berlin,Die Mauer | The Wall,ucretli,14,EUR,https://www.die-mauer.de/ihr-besuch,2026-12-01,"asisi Panorama, yetişkin"
-350,Berlin,Mori-Ôgai-Gedenkstätte,arastirilacak,,,,,
+350,Berlin,Mori-Ôgai-Gedenkstätte,ucretsiz,0,,https://www.museumsportal-berlin.de/de/museen/mori-ogai-gedenkstaette/,2026-12-20,Eintritt frei (Berlin müze portalı)
 351,Berlin,Nationaldenkmal für die Befreiungskriege,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park içi anıt
-358,Berlin,Hugenottenmuseum Berlin,arastirilacak,,,,,
-363,Berlin,Geschichtsspeicher Fichtebunker,arastirilacak,,,,,
+358,Berlin,Hugenottenmuseum Berlin,ucretli,8,EUR,https://www.museumsportal-berlin.de/de/museen/hugenottenmuseum/,2026-12-20,Yetişkin; 18 yaş altı ücretsiz (Berlin müze portalı)
+363,Berlin,Geschichtsspeicher Fichtebunker,ucretli,17,EUR,https://www.berliner-unterwelten.de/en/guided-tours/public-tours/the-fichtebunker-kreuzberg.html,2026-12-20,"Yalnızca rehberli tur (Tour F), yetişkin; işletmenin kendi broşürü"
 364,Berlin,Luisenbad,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: kütüphane
-370,Berlin,Polizeimuseum,arastirilacak,,,,,
+370,Berlin,Polizeimuseum,ucretli,2,EUR,https://www.museumsportal-berlin.de/de/museen/polizeihistorische-sammlung/,2026-12-20,"Polizeihistorische Sammlung, yetişkin (Berlin müze portalı); kimlik gerekli"
 373,Berlin,Panoramapunkt,ucretli,9,EUR,https://panoramapunkt.de/en/prices-tickets/,2026-12-01,Standart
 166,Bern,Zytglogge Saat Kulesi,ucretli,20,CHF,https://www.myswitzerland.com/en-ch/experiences/events/tour-of-the-zytglogge-clock-tower/,2026-12-14,Yetişkin rehberli kule turu (dışarıdan izlemek ücretsiz)
 167,Bern,Bern Eski Şehir,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: tarihi şehir merkezi
@@ -232,7 +232,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 309,Paris,Point zéro des Routes de France,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan işareti
 314,Paris,Musée national Gustave Moreau,ucretli,8,EUR,https://musee-moreau.fr/en/opening-hours-and-prices,2026-12-01,Henner Müzesi dahil tek bilet
 315,Paris,Musée Grévin,ucretli,28,EUR,https://www.grevin-paris.com/en/prices,2026-12-01,Klasik yetişkin bileti; tarihli online bilet 21 €dan başlıyor
-318,Paris,Maison européenne de la Photographie,arastirilacak,,,,,
+318,Paris,Maison européenne de la Photographie,ucretli,13,EUR,https://parisjetaime.com/musee-monument-paris/71120/Maison-europeenne-de-la-photographie,2026-12-20,Tam bilet (Paris resmi turizm sitesi)
 321,Paris,Cité des Enfants (5-12 ans),ucretli,15,EUR,https://www.cite-sciences.fr/fr/au-programme/expos-permanentes/cite-des-enfants/cite-des-enfants-5-10-ans,2026-12-01,Çocuk ve yetişkin ayrı bilet alır
 329,Paris,Musée de l'Assistance Publique Hôpitaux de Paris,kapali,,,https://www.aphp.fr/departement-des-patrimoines-culturels,2026-12-01,"KAPALI: 2012den beri ziyarete kapalı, rotadan çıkarılmalı"
 335,Paris,Cité des Sciences et de l'Industrie,ucretli,15,EUR,https://www.cite-sciences.fr/fr/infos-pratiques/nos-tarifs,2026-12-01,Sergiler bileti tam fiyat
@@ -304,20 +304,20 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 285,Viyana,Spanische Hofreitschule,ucretli,17,EUR,https://www.srs.at/en/,2026-12-01,"Sabah antrenmanı izleme, en düşük (""from"")"
 290,Viyana,Jüdisches Museum Wien,ucretli,12,EUR,http://www.jmw.at/de/besucherinfo,2026-12-01,Tek bilet iki mekânı kapsar (4 gün geçerli)
 294,Viyana,Sisi Museum,ucretsiz,0,EUR,https://www.sisimuseum-hofburg.at/en/,2026-12-01,Hofburg (254) ile aynı bilet (Sisi Müzesi + İmparatorluk Daireleri); çift sayılmasın diye 0
-299,Viyana,Architekturzentrum Wien,arastirilacak,,,,,
+299,Viyana,Architekturzentrum Wien,ucretli,12,EUR,https://www.azw.at/en/visit/,2026-12-20,Regular ticket (müzenin kendi sitesi)
 303,Viyana,Kaisergruft,ucretli,15,EUR,https://www.kaisergruft.at/en/,2026-12-01,Yetişkin giriş
 306,Viyana,Heldenplatz,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: meydan
 310,Viyana,Kaiserliche Schatzkammer,ucretli,16,EUR,https://www.kaiserliche-schatzkammer.at/en/visit/visitors-information/entrance-fees/,2026-12-01,Online fiyat (gişede 18 €)
-312,Viyana,Literaturmuseum,arastirilacak,,,,,
+312,Viyana,Literaturmuseum,ucretli,8,EUR,https://webarchiv.onb.ac.at/web/20230101155738/https://www.onb.ac.at/en/visitors-information/fees,2026-12-20,"Yetişkin; Avusturya Milli Kütüphanesi resmi tarifesi (2023 arşivi, güncel olmayabilir); 19 yaş altı ücretsiz"
 313,Viyana,Café Central,ucretsiz,0,EUR,,2026-12-01,"Kafe; giriş ücreti yok, yeme-içme ayrı harcama"
-317,Viyana,Arnold Schönberg Center,arastirilacak,,,,,
+317,Viyana,Arnold Schönberg Center,ucretli,6,EUR,https://wien.info/en/arnold-schoenberg-center-131664,2026-12-20,Standart bilet (Viyana resmi turizm sitesi)
 320,Viyana,Wiener Kriminalmuseum,ucretli,12.5,EUR,https://wien.kriminalmuseum.at/de/besucherinformation/,2026-10-24,Yetişkin (kontrol: 2026-10-24)
-322,Viyana,Museum des Blindenwesens,arastirilacak,,,,,
-327,Viyana,Museum of Art Fakes Fälschermuseum,arastirilacak,,,,,
-338,Viyana,Bank Austria Kunstforum,arastirilacak,,,,,
+322,Viyana,Museum des Blindenwesens,ucretsiz,0,,https://www.bbi.at/,2026-12-20,"TAHMİNİ (resmi kaynakta ücret yok): Bundes-Blindeninstitut içindeki müze, randevuyla gezilir"
+327,Viyana,Museum of Art Fakes Fälschermuseum,ucretli,8.50,EUR,https://whichmuseum.com/museum/museum-of-art-fakes-vienna-5303/tickets-prices,2026-12-20,"TAHMİNİ (müzenin sitesinde fiyat yok): yetişkin 8,50 €"
+338,Viyana,Bank Austria Kunstforum,kapali,,,https://www.viennapass.de/en/sights/bank-austria-kunstforum-vienna,2026-12-20,"KAPALI: Ağustos 2025te faaliyetini sonlandırdı, rotadan çıkarılmalı"
 342,Viyana,Denkmal der Republik,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
-353,Viyana,Pfadfindermuseum,arastirilacak,,,,,
-368,Viyana,Bezirksmuseum Hernals,arastirilacak,,,,,
+353,Viyana,Pfadfindermuseum,ucretsiz,0,,https://pfadfindermuseum.org/,2026-12-20,"TAHMİNİ (resmi kaynakta ücret yok): dernek müzesi, Perşembe-Cuma akşamları açık"
+368,Viyana,Bezirksmuseum Hernals,ucretsiz,0,,https://hungeraufkunstundkultur.at/jart/prj3/hakuk_ci/data/uploads/Wurlitzer_Bezirksmuseum_Hernals.pdf,2026-12-20,Eintritt gratis (Viyana bölge müzeleri ücretsiz)
 372,Viyana,Hundertwasserhaus,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: bina dış cephesi
 275,Wachau,Melk Manastırı,ucretli,16,EUR,https://www.stiftmelk.at/en/visit-experience/opening-hours-prices-guided-tours/,2026-12-01,"Yetişkin, 2026"
 150,Zaandam,Zaanse Schans,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: açık hava köy alanı (içindeki müzeler ayrıca ücretli)
@@ -339,7 +339,7 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 9,İstanbul,Yıldız Parkı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: park
 10,İstanbul,Kadıköy Çarşısı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: çarşı
 276,İstanbul,Miniatürk Müzesi,ucretli,330,TRY,https://www.yenicaggazetesi.com/ibbden-muzelere-ozel-yaz-kampanyasi-1044916h.htm,2026-12-01,"Yerli tekil giriş (İBB açıklaması, haber kaynağı)"
-278,İstanbul,ARTER,arastirilacak,,,,,
+278,İstanbul,ARTER,ucretli,350,TRY,https://www.timeout.com/istanbul/art/phantom-quartet,2026-12-20,TAHMİNİ (resmi siteye erişilemedi): tam bilet 350 TL; Perşembe 18-21 ücretsiz
 280,İstanbul,Masumiyet Müzesi,ucretli,375,TRY,https://www.ekonomist.com.tr/kultur/masumiyet-muzesi-gercek-mi-iste-muzenin-ucret-bilgileri-ve-ziyaret-saatleri-71143,2026-12-01,T.C. vatandaşı tam bilet (haber kaynağı)
 297,İstanbul,Adam Mickiewicz Müzesi,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: müze evi, giriş ücretsiz"
 304,İstanbul,Yıldız Sarayı,ucretli,850,TRY,https://www.gazetebirlik.com/kultur-sanat/miili-saraylarda-yeni-tarife-donemi-basladi/288202,2026-12-01,"Milli Saraylar tarifesi (2025; Mayıs 2026da güncellendi, kontrol edilmeli)"
@@ -347,16 +347,16 @@ yer_id,sehir,ad,fiyat_turu,tutar,para_birimi,kaynak,kontrol_tarihi,not
 326,İstanbul,Kara Mustafa Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
 328,İstanbul,Osmanlı Bankası Müzesi,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: SALT Galata içinde, giriş ücretsiz"
 333,İstanbul,Atik Ali Paşa Medresesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: medrese
-334,İstanbul,Çemberlitaş Hamamı,arastirilacak,,,,,
+334,İstanbul,Çemberlitaş Hamamı,ucretli,3200,TRY,https://www.cemberlitashamami.com/en/,2026-12-20,Hamam girişi (kese-köpük hariç); hamamın kendi sitesi
 336,İstanbul,SALT Galata,ucretsiz,0,,,2026-12-01,"Giriş ücreti yok: kültür merkezi, giriş ücretsiz"
 345,İstanbul,Milyon Taşı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
 346,İstanbul,Hatice Turhan Sultan Türbesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: türbe
 349,İstanbul,Koca Sinan Paşa Külliyesi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: külliye
 354,İstanbul,Askeri Müze,kapali,,,https://www.turkishmuseums.com/museum/detail/22335-istanbul-harbiye-askeri-muzesi/22335/4,2026-12-01,DİKKAT: 1 Haziran 2026dan itibaren restorasyon için kapalı
 356,İstanbul,Yılanlı Sütun,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: anıt
-359,İstanbul,Yıldız Seramik Fabrikası,arastirilacak,,,,,
-360,İstanbul,İstanbul Fotoğraf Müzesi,arastirilacak,,,,,
-365,İstanbul,Binbirdirek Sarnıcı,arastirilacak,,,,2026-12-01,Yalnızca özel etkinliklerde açık; düzenli bilet yok
+359,İstanbul,Yıldız Seramik Fabrikası,ucretli,100,TRY,https://whichmuseum.com/museum/yildiz-seramik-fabrikasi-besiktas-24211/tickets-prices,2026-12-20,"TAHMİNİ (resmi kaynak yok): yerli ziyaretçi 100 TL, güncel olmayabilir"
+360,İstanbul,İstanbul Fotoğraf Müzesi,ucretsiz,0,,https://www.timeout.com/istanbul/art/istanbul-photography-museum,2026-12-20,TAHMİNİ (resmi kaynakta ücret yok): Fatih Belediyesi ve FDD işbirliğindeki müze
+365,İstanbul,Binbirdirek Sarnıcı,kapali,,,,2026-12-20,"KAPALI: yalnızca özel etkinliklerde açık, düzenli ziyaret yok; rotadan çıkarılmalı"
 369,İstanbul,Ortaköy Sanat Galerisi,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: galeri
 11,İzmir,Efes Antik Kenti,ucretli,200,TRY,https://turkishmuseums.com/museum/detail/2094-izmir-ephesus/2094/4,2026-12-01,T.C. vatandaşı yetişkin; Yamaç Evler ayrıca ücretli
 12,İzmir,Kemeraltı Çarşısı,ucretsiz,0,,,2026-12-01,Giriş ücreti yok: çarşı
